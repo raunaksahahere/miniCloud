@@ -1,7 +1,6 @@
 Task: GATE-1 (every PostgreSQL test runs in some standard target, and the DB URL is resolved one way)
 Branch: agent/claude/GATE-1 (base origin/main f2a3251)
 Work tip (last commit before this report): 3e0d5c6
-Date: 2026-12-02
 
 # Handoff GATE-1
 

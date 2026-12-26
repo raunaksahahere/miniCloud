@@ -2,7 +2,6 @@ Task: GATE-3 (V2 release gate `v1.4.0`: burst and worker-saturation stress tests
 Branch: agent/claude/GATE-3
 Base: `origin/main` at `340061b` (fetched at start; it is the merge of PR #115, `agent/gemini/DOC-SYNC-18`). During the session `origin/main` moved to `6e89147` (PR #116, FLAKY-5-investigate, docs only, touches `docs/agents/TASKS.md`); not rebased.
 Work tip (last commit before this report): 9247a3f
-Date: 2026-12-08
 
 # Handoff GATE-3
 

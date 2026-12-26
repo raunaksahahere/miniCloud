@@ -1,7 +1,6 @@
 Task: GATE-3-followups (Two pre-v1.4.0 investigations: `two_workers_never_share` flake and `round_robin` vs `fifo_pull` throughput)
 Branch: agent/gemini/GATE-3-followups
 Work tip (last commit before this report): 5c626ed
-Date: 2026-12-08
 
 # GATE-3 follow-ups (investigations only; no code edited)
 
