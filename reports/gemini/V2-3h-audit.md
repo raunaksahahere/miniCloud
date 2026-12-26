@@ -1,7 +1,6 @@
 Task: V2-3h-audit
 Branch: agent/gemini/V2-3h-audit
 Work tip (last commit before this report): 7307373
-Date: 2026-12-07
 
 # Audit V2-3h — Partial index `idx_jobs_dispatch_no_req` (migration `000010`)
 
@@ -25,7 +24,7 @@ Labels: **[Decided]** = code read, command output run, or measured in this sessi
     ```
     Attack B3b (pre-existing `idx_jobs_dispatch_no_req`):
     ```
-    migrate with pre-existing index: err=exit status 1 out="2026/12/07 23:55:11 ERROR migration failed err=\"failed to execute migration 000010_dispatch_no_req_index.sql: ERROR: relation \\\"idx_jobs_dispatch_no_req\\\" already exists (SQLSTATE 42P07)\""
+    migrate with pre-existing index: err=exit status 1 out="23:55:11 ERROR migration failed err=\"failed to execute migration 000010_dispatch_no_req_index.sql: ERROR: relation \\\"idx_jobs_dispatch_no_req\\\" already exists (SQLSTATE 42P07)\""
     schema_migrations max(version) after failed migrate = 9
     ```
   - *Note*: **[Proposed]** Documented in `000010_dispatch_no_req_index.sql`, `docs/schema.md` section 10, and `reports/claude/V2-3h.md` section 8 (orchestrator decision to advise stopping the coordinator in release notes).
@@ -35,7 +34,7 @@ Labels: **[Decided]** = code read, command output run, or measured in this sessi
   - *Repro & real output*: Attack B9:
     ```
     coordinator readyz=false
-    log: {"time":"2026-12-07T23:55:11.733798563+05:30","level":"ERROR","msg":"database schema is behind required version","current":9,"required":10}
+    log: {"time":"23:55:11.733798563+05:30","level":"ERROR","msg":"database schema is behind required version","current":9,"required":10}
     ```
     Attack B8 (`DROP INDEX` / `SELECT 1;` in `000010` + `TestBackfill_V23g_|TestAudit_V23g_`): `PASS=15 FAIL=0` in `36.914s`.
 
@@ -101,7 +100,7 @@ Labels: **[Decided]** = code read, command output run, or measured in this sessi
 - **Real output:**
   ```
   migrate 2nd run: err=<nil> out="Database is already up to date. 0 migrations applied."
-  migrate with pre-existing index: err=exit status 1 out="2026/12/07 23:55:11 ERROR migration failed err=\"failed to execute migration 000010_dispatch_no_req_index.sql: ERROR: relation \\\"idx_jobs_dispatch_no_req\\\" already exists (SQLSTATE 42P07)\""
+  migrate with pre-existing index: err=exit status 1 out="23:55:11 ERROR migration failed err=\"failed to execute migration 000010_dispatch_no_req_index.sql: ERROR: relation \\\"idx_jobs_dispatch_no_req\\\" already exists (SQLSTATE 42P07)\""
   schema_migrations max(version) after failed migrate = 9
   ```
 - **Result:** Re-run is a clean no-op. Pre-existing index fails loudly and rolls back (`max(version) = 9`), acceptable for a forward-only migrator (recorded in `F-V2-3h-audit-1`).
@@ -168,7 +167,7 @@ Labels: **[Decided]** = code read, command output run, or measured in this sessi
 - **Real output:** `v1.3.0` and `v1.2.0` both passed (`schema version 10`, job `SUCCEEDED`). Current coordinator on schema 9:
   ```
   coordinator readyz=false
-  log: {"time":"2026-12-07T23:55:11.733798563+05:30","level":"ERROR","msg":"database schema is behind required version","current":9,"required":10}
+  log: {"time":"23:55:11.733798563+05:30","level":"ERROR","msg":"database schema is behind required version","current":9,"required":10}
   ```
 - **Result:** Backward compatibility (`v1.2.0`/`v1.3.0` on schema 10) passes. Current coordinator enforces `currentVer >= 10` without crashing (logged as `F-V2-3h-audit-2`, Minor).
 
