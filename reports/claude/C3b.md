@@ -1,7 +1,6 @@
 Task: C3b
 Branch: agent/claude/C3b
 Work tip (last commit before this report): b8a82fb
-Date: 2026-12-03
 
 # Handoff C3b
 
@@ -13,7 +12,7 @@ Date: 2026-12-03
 - `internal/api/json_decode_characterization_test.go`: the submit row `invalid_utf8_in_string` is flipped, and 4 submit rows are added.
 - `tests/integration/submit_utf8_pg_test.go` (new): `TestPostgresSubmit_InvalidUTF8NotStored`. `tests/db-integration-tests.list` is regenerated with the Makefile command (one line added).
 - `tests/abuse/oversize_worker_test.go`: `TestAbuse_WorkerResult_InvalidUTF8ViaBuiltinEcho` is rewritten under the same name. **This file is outside the owned list. The owner approved the scope extension in this session** (see Deviations).
-- Rules: one AGENTS.md sentence (the proposed wording, verbatim) and the ADR-0004 amendment 2026-12-03 [Proposed until merged].
+- Rules: one AGENTS.md sentence (the proposed wording, verbatim) and the ADR-0004 amendment [Proposed until merged].
 - Docs: `docs/protocol.md` (request body rules, payload UTF-8 sentence), the CHANGELOG `[Unreleased]` "Behaviour change", and `docs/security/findings.md` **SEC-071** (Low, fixed by C3b for new jobs; existing rows still return it).
 
 ## Design decisions and deviations
@@ -48,9 +47,9 @@ The other six paths' invalid-UTF-8 rows, compared base against HEAD with `cmp`: 
 ```
 "HandleRegisterWorker_POST_v1_workers_register/invalid_utf8_in_string": "200  | id=\"worker-1\" version=\"bad�byte\" total_slots=2 node_id=\"abc00001-0000-4000-8000-000000000001\"",
 "HandleRegisterWorker_POST_v1_workers_register/inner_node_id_invalid_utf8": "400 INVALID_REQUEST | no worker",
-"HandleWorkerHeartbeat_POST_v1_workers_id_heartbeat/invalid_utf8_in_string": "200  | last_heartbeat_at=\"2026-01-01T12:00:01Z\"",
+"HandleWorkerHeartbeat_POST_v1_workers_id_heartbeat/invalid_utf8_in_string": "200  | last_heartbeat_at=\"12:00:01Z\"",
 "HandleReportResult_POST_v1_jobs_id_attempts_attempt_id_result/invalid_utf8_in_string": "200  | state=\"COMPLETED\" exit_code=0 output=\"bad�byte\"",
-"HandleRenewLease_POST_v1_jobs_id_attempts_attempt_id_renew/invalid_utf8_in_string": "409 STALE_ATTEMPT_REJECTED | state=\"RUNNING\" lease_expires_at=\"2026-01-01T12:00:30Z\"",
+"HandleRenewLease_POST_v1_jobs_id_attempts_attempt_id_renew/invalid_utf8_in_string": "409 STALE_ATTEMPT_REJECTED | state=\"RUNNING\" lease_expires_at=\"12:00:30Z\"",
 "HandleRegisterNode_POST_v1_nodes_register/invalid_utf8_in_string": "200  | display_name=\"bad�byte\" hardware.os=\"linux\" hardware.memory_total_bytes=1024",
 "HandleNodeTelemetry_POST_v1_nodes_node_id_telemetry/invalid_utf8_in_string": "400 INVALID_REQUEST | telemetry.cpu_load_1m_milli=null telemetry.memory_available_bytes=null",
 ```
@@ -65,7 +64,7 @@ index d03b40e..7f00a42 100644
 @@ -213,7 +213,7 @@ func (h *Handler) HandleSubmitJob(w http.ResponseWriter, r *http.Request) {
  	var req SubmitJobRequest
  	// Invalid UTF-8 anywhere, including inside the raw payload, is rejected here only: payload is stored
- 	// and echoed byte for byte, so accepting it made GET /v1/jobs/{id} invalid JSON (OD 2026-12-03, C3b).
+    // and echoed byte for byte, so accepting it made GET /v1/jobs/{id} invalid JSON (OD, C3b).
 -	if err := decodeJSONBody(r, &req, jsontext.AllowInvalidUTF8(false)); err != nil {
 +	if err := decodeJSONBody(r, &req); err != nil {
  		writeError(w, http.StatusBadRequest, "MALFORMED_JSON", "malformed JSON request body")
@@ -74,7 +73,7 @@ index d03b40e..7f00a42 100644
 ```
 `go test -count=1 -run TestAPI_JSONDecodeCharacterization ./internal/api/` (INFO lines filtered):
 ```
-2026/12/03 00:41:53 WARN lease renewal rejected job_id=job_37_944109c215d5 attempt_id=att_1_6fa7b593848f reporting_worker=worker-1 reason="stale attempt: attempt ID or lease token does not match active attempt"
+00:41:53 WARN lease renewal rejected job_id=job_37_944109c215d5 attempt_id=att_1_6fa7b593848f reporting_worker=worker-1 reason="stale attempt: attempt ID or lease token does not match active attempt"
 --- FAIL: TestAPI_JSONDecodeCharacterization (7.49s)
     --- FAIL: TestAPI_JSONDecodeCharacterization/HandleSubmitJob_POST_v1_jobs/invalid_utf8_in_string (0.00s)
         json_decode_characterization_test.go:368: HandleSubmitJob_POST_v1_jobs/invalid_utf8_in_string
@@ -99,7 +98,7 @@ FAIL
 `go test -count=1 -run TestPostgresSubmit_InvalidUTF8NotStored ./tests/integration/`:
 ```
 --- FAIL: TestPostgresSubmit_InvalidUTF8NotStored (0.21s)
-    submit_utf8_pg_test.go:51: payload: got 201 {"id":"job_1_6cc940cbfe91","task_type":"echo","payload":{"message":"bad�byte"},"state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"2026-12-02T19:11:57.203505877Z","updated_at":"2026-12-02T19:11:57.203516296Z","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null}
+    submit_utf8_pg_test.go:51: payload: got 201 {"id":"job_1_6cc940cbfe91","task_type":"echo","payload":{"message":"bad�byte"},"state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"19:11:57.203505877Z","updated_at":"19:11:57.203516296Z","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null}
         , want 400 MALFORMED_JSON
     submit_utf8_pg_test.go:54: payload: 1 jobs rows after a rejected submit, want 0
 FAIL
@@ -115,9 +114,9 @@ Same mutation on `4d58c68`, for the rewritten abuse test:
 ```
 --- FAIL: TestAbuse_WorkerResult_InvalidUTF8ViaBuiltinEcho (0.19s)
     --- FAIL: TestAbuse_WorkerResult_InvalidUTF8ViaBuiltinEcho/memory (0.00s)
-        oversize_worker_test.go:287: [memory] submit with invalid UTF-8: 201 {"id":"job_1_c74fc1371819","task_type":"echo","payload":"a�b","state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"2026-10-29T09:00:00Z","updated_at":"2026-12-02T19:22:12.310351712Z","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null}, want 400 MALFORMED_JSON
+        oversize_worker_test.go:287: [memory] submit with invalid UTF-8: 201 {"id":"job_1_c74fc1371819","task_type":"echo","payload":"a�b","state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"09:00:00Z","updated_at":"19:22:12.310351712Z","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null}, want 400 MALFORMED_JSON
     --- FAIL: TestAbuse_WorkerResult_InvalidUTF8ViaBuiltinEcho/postgres (0.19s)
-        oversize_worker_test.go:287: [postgres] submit with invalid UTF-8: 201 {"id":"job_2_02e27a0e3dbb","task_type":"echo","payload":"a�b","state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"2026-12-02T19:22:12.435860699Z","updated_at":"2026-12-02T19:22:12.435872402Z","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null}, want 400 MALFORMED_JSON
+        oversize_worker_test.go:287: [postgres] submit with invalid UTF-8: 201 {"id":"job_2_02e27a0e3dbb","task_type":"echo","payload":"a�b","state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"19:22:12.435860699Z","updated_at":"19:22:12.435872402Z","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null}, want 400 MALFORMED_JSON
 FAIL
 FAIL	github.com/BlaZe08-Dev/MiniCloud/tests/abuse	0.192s
 FAIL
@@ -137,7 +136,7 @@ HTTP 400
 $ psql: SELECT count(*) FROM c3b_live.jobs
 0
 $ printf '{"task_type":"echo","payload":{"m":["é","日本"]}}' | curl -sS -w "\nHTTP %{http_code}\n" -X POST --data-binary @- http://127.0.0.1:18431/v1/jobs
-{"id":"job_1_6d46ccf79f0b","task_type":"echo","payload":{"m":["é","日本"]},"state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"2026-12-02T19:27:42.806203304Z","updated_at":"2026-12-02T19:27:42.806210448Z","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null}
+{"id":"job_1_6d46ccf79f0b","task_type":"echo","payload":{"m":["é","日本"]},"state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"19:27:42.806203304Z","updated_at":"19:27:42.806210448Z","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null}
 
 HTTP 201
 $ curl -sS http://127.0.0.1:18431/v1/jobs/job_1_6d46ccf79f0b | python3 -I -c 'import sys,json; d=json.loads(sys.stdin.buffer.read()); print(json.dumps(d["payload"],ensure_ascii=False).encode().hex())'
@@ -154,13 +153,13 @@ Transcript note: the echoed `python3` command line leaves out `separators=(",","
 **Existing rows (positive control for the count query).** A coordinator built from base `c844a4b` stored a `\xff` job in the same schema. The C3b coordinator then served it:
 ```
 == base coordinator (origin/main c844a4b) ==
-{"id":"job_1_9edc8a2c233d","task_type":"echo","payload":{"message":"badM-^?byte"},"state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"2026-12-02T19:28:07.168180278Z","updated_at":"2026-12-02T19:28:07.168193122Z","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null}
+{"id":"job_1_9edc8a2c233d","task_type":"echo","payload":{"message":"badM-^?byte"},"state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"19:28:07.168180278Z","updated_at":"19:28:07.168193122Z","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null}
 
 HTTP 201
 == C3b coordinator (4d58c68), same database ==
-$ curl -sS http://127.0.0.1:18431/v1/jobs/job_1_9edc8a2c233d�byte"},"state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"2026-12-02T19:28:07.168180278Z","updated_at":"2026-12-02T19:28:07.168193122Z","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null} | grep -o '"payload":[^}]*}' | od -An -tx1
+$ curl -sS http://127.0.0.1:18431/v1/jobs/job_1_9edc8a2c233d�byte"},"state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"19:28:07.168180278Z","updated_at":"19:28:07.168193122Z","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null} | grep -o '"payload":[^}]*}' | od -An -tx1
 curl: (3) unmatched close brace/bracket in URL position 56:
-http://127.0.0.1:18431/v1/jobs/job_1_9edc8a2c233d�byte"},"state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"2026-12-02T19:28:07.168180278Z","updated_at":"2026-12-02T19:28:07.168193122Z","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null}
+http://127.0.0.1:18431/v1/jobs/job_1_9edc8a2c233d�byte"},"state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"19:28:07.168180278Z","updated_at":"19:28:07.168193122Z","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null}
                                                        ^
 == read-only count query ==
 SET
