@@ -354,8 +354,8 @@ Job Details:
   Task:         sleep
   State:        SUCCEEDED
   Attempt ID:   att_1_97e2936ccc4d
-  Created At:   2026-10-28T14:21:46Z
-  Updated At:   2026-10-28T14:21:56Z
+  Created At:   14:21:46Z
+  Updated At:   14:21:56Z
   Result:
     Exit Code:  0
     Output:     {"slept_ms":10000}
@@ -392,19 +392,19 @@ Job Details:
   Task:         sleep
   State:        RETRYING
   Attempt ID:   att_2_1227413b0ad9
-  Created At:   2026-10-28T14:22:03Z
-  Updated At:   2026-10-28T14:22:11Z
+  Created At:   14:22:03Z
+  Updated At:   14:22:11Z
 Attempts for Job job_2_ec1ca1390354 (1 total):
 NO   ATTEMPT ID           WORKER     STATE   EXIT   STARTED
 1    att_2_1227413b0ad9   smoke-w1   LOST    0      14:22:03
 
 == coordinator log, result and sweeper lines (grep of coordinator.log)
-{"time":"2026-10-28T19:51:56.920438787+05:30","level":"INFO","msg":"job result committed","job_id":"job_1_111fadab3e11","attempt_id":"att_1_97e2936ccc4d","final_state":"SUCCEEDED","exit_code":0}
-{"time":"2026-10-28T19:52:11.389565905+05:30","level":"INFO","msg":"lease sweeper closed an expired attempt","job_id":"job_2_ec1ca1390354","attempt_id":"att_2_1227413b0ad9","attempt_state":"LOST","job_state":"RETRYING"}
+{"time":"19:51:56.920438787+05:30","level":"INFO","msg":"job result committed","job_id":"job_1_111fadab3e11","attempt_id":"att_1_97e2936ccc4d","final_state":"SUCCEEDED","exit_code":0}
+{"time":"19:52:11.389565905+05:30","level":"INFO","msg":"lease sweeper closed an expired attempt","job_id":"job_2_ec1ca1390354","attempt_id":"att_2_1227413b0ad9","attempt_state":"LOST","job_state":"RETRYING"}
 == worker log, tail
-{"time":"2026-10-28T19:51:46.917412313+05:30","level":"INFO","msg":"executing job assignment","job_id":"job_1_111fadab3e11","attempt_id":"att_1_97e2936ccc4d","task_type":"sleep","timeout_seconds":30}
-{"time":"2026-10-28T19:51:56.92108144+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_1_111fadab3e11","attempt_id":"att_1_97e2936ccc4d","exit_code":0}
-{"time":"2026-10-28T19:52:03.367826578+05:30","level":"INFO","msg":"executing job assignment","job_id":"job_2_ec1ca1390354","attempt_id":"att_2_1227413b0ad9","task_type":"sleep","timeout_seconds":30}
+{"time":"19:51:46.917412313+05:30","level":"INFO","msg":"executing job assignment","job_id":"job_1_111fadab3e11","attempt_id":"att_1_97e2936ccc4d","task_type":"sleep","timeout_seconds":30}
+{"time":"19:51:56.92108144+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_1_111fadab3e11","attempt_id":"att_1_97e2936ccc4d","exit_code":0}
+{"time":"19:52:03.367826578+05:30","level":"INFO","msg":"executing job assignment","job_id":"job_2_ec1ca1390354","attempt_id":"att_2_1227413b0ad9","task_type":"sleep","timeout_seconds":30}
 == processes after the run
 no bin/worker or bin/coordinator process remained; port 18080 closed
 ```
