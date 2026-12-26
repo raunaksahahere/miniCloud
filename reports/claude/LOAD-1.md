@@ -1,7 +1,6 @@
 Task: LOAD-1 (part 1: the tool; part 2: the measurement)
 Branch: agent/claude/LOAD-1
 Work tip (last commit before this report): 5b2886b
-Date: 2026-12-24
 
 # Handoff LOAD-1, part 1
 
@@ -106,7 +105,6 @@ GATE PASSED (281 skipped; a skip is not a pass, AGENTS.md section 5) (full log: 
 # Part 2: the measurement
 
 Work tip (last commit before this part): 4f2fa05
-Date: 2026-12-25
 
 **One coordinator on this laptop serves 100 workers without users noticing (a new job starts in 0.2 s). From 200 workers on it is slow, and 25 is the largest measured size inside every limit of the plan.** No worker lost a job in any cell. Numbers: `docs/benchmarks/README.md` (load results) and the files next to it.
 
@@ -130,7 +128,7 @@ Date: 2026-12-25
 
 ## The run
 
-- 2026-12-24 22:55 to 2026-12-25 00:48 (local time), first start, no restart needed, sleep blocked by `systemd-inhibit`, heavy lock held. 108 cells: 100 valid and not broken, 2 void, 6 broken (all mTLS with 1,000 workers).
+- 22:55 to 00:48 (local time), first start, no restart needed, sleep blocked by `systemd-inhibit`, heavy lock held. 108 cells: 100 valid and not broken, 2 void, 6 broken (all mTLS with 1,000 workers).
 - Command: `mcbench -scenario load -allowed-db minicloud_claude_test -out <dir>`, then the same with `-load-limits`. No setting changed.
 - 1,000 workers were run because no cell at 500 was void.
 - Nothing was left behind: no `mcload_*` schema and no temporary directory (checked).
