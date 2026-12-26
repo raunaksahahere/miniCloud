@@ -1,7 +1,6 @@
 Task: V3-1c-audit
 Branch: agent/gemini/V3-1c-audit
 Work tip (last commit before this report): f9454d0
-Date: 2026-12-14
 
 # Review V3-1c
 
@@ -46,15 +45,15 @@ Real wrapper output (`TestDocker_*` on `9519a10`):
     docker_test.go:273: Execute returned 3.093803547s after the cancel: err context canceled
 --- PASS: TestDocker_StopIgnoresSIGTERM (5.16s)
 === RUN   TestDocker_DeadlineReaper
-time=2026-12-14T13:58:01.964+05:30 level=INFO msg="INFO container: deadline reaper removed containers count=2"
+time=13:58:01.964+05:30 level=INFO msg="INFO container: deadline reaper removed containers count=2"
     docker_test.go:318: second pass: removed 2, err <nil>
 --- PASS: TestDocker_DeadlineReaper (4.19s)
 === RUN   TestDocker_StartupReaper
-time=2026-12-14T13:58:02.431+05:30 level=INFO msg="INFO container: startup reaper removed containers count=1"
+time=13:58:02.431+05:30 level=INFO msg="INFO container: startup reaper removed containers count=1"
     docker_test.go:337: startup reaper: removed 1, err <nil>
 --- PASS: TestDocker_StartupReaper (0.44s)
 === RUN   TestDocker_SelfCheck
-time=2026-12-14T13:58:02.846+05:30 level=INFO msg="INFO container self-check: canary AppArmor profile apparmor_profile=\"\""
+time=13:58:02.846+05:30 level=INFO msg="INFO container self-check: canary AppArmor profile apparmor_profile=\"\""
 --- PASS: TestDocker_SelfCheck (0.37s)
 === RUN   TestDocker_ZZEndCheck
     docker_test.go:363: docker ps -a --filter label=io.minicloud.test_run=v3-1c: "" err <nil>
