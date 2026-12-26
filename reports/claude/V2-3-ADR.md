@@ -1,7 +1,6 @@
 Task: V2-3-ADR
 Branch: agent/claude/V2-3-ADR
 Work tip (last commit before this report): 050b0e9
-Date: 2026-12-03
 
 # Handoff V2-3-ADR
 
@@ -152,7 +151,7 @@ gates were run: the change is docs only.
 
 ## Fix round 1
 
-Date 2026-12-03. Commits `fa7a6bd` (owner answers applied) and `51a3b5a` (EGM review fixes), on top of
+Date. Commits `fa7a6bd` (owner answers applied) and `51a3b5a` (EGM review fixes), on top of
 `2824f01`. Design only; no code, no migration.
 
 ### Owner and orchestrator answers, and where they landed
@@ -295,7 +294,7 @@ because the change is docs only.
 
 ## Fix round 2
 
-Date 2026-12-03. Commits `7bd449d` (ADR-0023 revision 4) and `02ef5b1` (review evidence), on top of `63f054b`.
+Date. Commits `7bd449d` (ADR-0023 revision 4) and `02ef5b1` (review evidence), on top of `63f054b`.
 Design only; no code, no migration.
 
 ### Owner answers, and where they landed
@@ -379,8 +378,8 @@ No Go gates were run, because the change is docs only.
 
 ## Fix round 3
 
-Date 2026-12-03. Commit `5a41db5` (ADR-0023), on top of `b391cf3`. It records the owner's clarifications of
-2026-12-03 10:24 and one orchestrator decision. As instructed, only Sections 6.1 and 16 changed, and no EGM review
+Date. Commit `5a41db5` (ADR-0023), on top of `b391cf3`. It records the owner's clarifications of
+10:24 and one orchestrator decision. As instructed, only Sections 6.1 and 16 changed, and no EGM review
 was run, because the Gemini audit comes next.
 
 | Item | Decision | Where in ADR-0023 |
@@ -409,7 +408,7 @@ No Go gates were run, because the change is docs only.
 
 ## Fix round 4
 
-Date 2026-12-03. Commit `628c94d` (ADR-0023, revision 5), on top of `69495e2`. It applies the Gemini audit
+Date. Commit `628c94d` (ADR-0023, revision 5), on top of `69495e2`. It applies the Gemini audit
 (`reports/gemini/V2-3-ADR-audit.md` on `origin/agent/gemini/V2-3-ADR-audit`, `8ba84b0`; verdict: changes required,
 no blockers). No EGM review was run.
 
@@ -418,7 +417,7 @@ no blockers). No EGM review was run.
 | F1: `not_admitted` missing where `FAILED` reasons are listed | `JOB_FAILED` lists `not_admitted` next to `declined_cap` and `unplaceable`. The job view keeps `unplaceable` on a job that failed with `unplaceable` or `not_admitted`. The `QUEUED -> FAILED` edge names both reasons. The `JOB_FAILED` details carry `reason` `"unplaceable"` or `"not_admitted"`. | 10 (job view, events, job states), 6.1.5 |
 | F1: columns on a `not_admitted` failure | The failing transaction sets `unplaceable_since = waiting_since`, `unplaceable_reason = 'not_admitted'` and the detail, and leaves `unplaceable_episode_at` NULL. This satisfies `chk_jobs_unplaceable` (all three set, episode column allowed NULL). The deadline fires only when `waiting_since <= now - limit`, so the view's `fails_at` (`since` + limit) is never after the failure time. The event's `unplaceable_since` is the same value. | 6.1.5, 10 |
 | F2: `int4` overflow | `min_mb::bigint * 1048576`, with a note on why. It was the only MiB-to-bytes expression: Section 9.1 has no byte arithmetic, and Section 9.3 queries compare columns and timestamps only. The Go side (Section 5.2) is already integer bytes in one domain function. | 6.1.1 |
-| Wording drift | P10, L-4 and the Section 17 bullet now say the timer start is Decided (orchestrator, 2026-12-03). The Status line adds revision 5 (fix rounds 3 and 4). The Section 16 header reads "after fix round 4, revision 5". | Status, 2, 12, 16, 17 |
+| Wording drift | P10, L-4 and the Section 17 bullet now say the timer start is Decided (orchestrator). The Status line adds revision 5 (fix rounds 3 and 4). The Section 16 header reads "after fix round 4, revision 5". | Status, 2, 12, 16, 17 |
 | AM-12 nit (a) | The cap runs inside the decline of the active `RUNNING` attempt, which becomes `DECLINED`. Only the deadline involves no attempt. | 14 |
 
 Not changed: AM-12 nit (b). `max_attempts + MINICLOUD_PLACEMENT_MAX_DECLINES` is kept as a safe upper bound on
