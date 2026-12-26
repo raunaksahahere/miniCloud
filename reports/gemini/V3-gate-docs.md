@@ -1,7 +1,6 @@
 Task: V3-GATE-DOCS
 Branch: agent/gemini/V3-gate-docs
 Work tip (last commit before this report): b39854f
-Date: 2026-12-23
 
 # V3-GATE-DOCS Report
 
@@ -20,12 +19,12 @@ Docs-only task (no product code changed; branched from `agent/gemini/V3-5k-audit
 | Migrations `000012`–`000017` (`000015` unused) and lock order (`ADR-0025 AM-6`) | `docs/schema.md` | `internal/storage/postgres/migrations/000012_*.sql` .. `000017_*.sql` |
 | V3 trust boundaries, Docker isolation, rate/conn limits (`ADR-0025 AM-9`, `ADR-0028 AM-4`) | `docs/security/threat-model.md` | `internal/api/auth.go`, `internal/api/limits.go`, `internal/executor/container/`, `scripts/backup-db.sh`, `scripts/restore-drill.sh` |
 | Network Partition / Split-Brain & Backup/Restore rows (`ADR-0027 AM-1`, `ADR-0028 AM-4`) | `docs/security/test-plan.md` | `tests/faultinject/tls_realproc_test.go` (`TestFault_TLS_*`), `tests/integration/backup_mover_test.go`, `internal/storage/postgres/` |
-| F7 machine 1 sleeps (`ADR-0027 AM-2`) | `docs/fault-injection-plan.md` | `docs/runs/2026-12-18-two-machine.md` (T6b), `internal/worker/` (`TestWorker_CertRenew_ClockJump`) |
+| F7 machine 1 sleeps (`ADR-0027 AM-2`) | `docs/fault-injection-plan.md` | `docs/runs/two-machine.md` (T6b), `internal/worker/` (`TestWorker_CertRenew_ClockJump`) |
 | RPO 6 h / RTO per OD-57 (`ADR-0028 AM-1`) | `docs/post-v1/ROADMAP.md`, `docs/roadmap.md` | `docs/post-v1/OPEN_DECISIONS.md` (OD-26, OD-57) |
 | `0.0.0.0:8443` + per-interface `ufw` + Tailscale/loopback (`ADR-0028 AM-9, AM-10, AM-11`) | `docs/adr/0027-multi-machine.md`, `docs/runbooks/remote-worker.md` | `docs/runbooks/coordinator.md`, `docs/runbooks/two-place-network.md`, `docs/adr/0028-operations-backup-metrics.md` |
 | No credential/token cache; direct DB reads (`ADR-0025` Section 5.3) | `docs/adr/0025-authentication-and-transport-security.md` | `internal/api/auth.go` (`authenticate`, `authenticateNode`) |
 | Measured rate/open-job/conn defaults (`ADR-0025` Section 8) | `docs/adr/0025-authentication-and-transport-security.md` | `internal/config/config.go`, `internal/api/limits.go` (`DefaultRateLimitRPS=200`, `DefaultRateLimitBurst=400`, `DefaultClientMaxOpenJobs=1000`, `DefaultGlobalMaxOpenJobs=10000`, `DefaultMaxConns=256`) |
-| `remote-worker.md` Step 17+ run labels | `docs/runbooks/remote-worker.md` | `docs/runs/2026-12-18-two-machine.md`, `docs/runs/2026-12-23-two-places.md` |
+| `remote-worker.md` Step 17+ run labels | `docs/runbooks/remote-worker.md` | `docs/runs/two-machine.md`, `docs/runs/two-places.md` |
 | Missing known limits (no failover coordinator; unencrypted backups on stolen machine) | `docs/runbooks/coordinator.md`, `docs/runbooks/backup.md` | `deployments/systemd/minicloud-coordinator.service`, `scripts/backup-db.sh`, `docs/adr/0028-operations-backup-metrics.md` |
 | README security boundary, known limits, status, runbook links (leaving "From a clean checkout" and release badge alone) | `README.md` | `internal/config/config.go`, `docs/runbooks/README.md` |
 | Open decisions OD-06, OD-13, OD-25/OD-29, cross-ref for OD-30..46 and OD-52..56 | `docs/post-v1/OPEN_DECISIONS.md` | `docs/adr/0024-docker-executor.md`, `docs/adr/0025-authentication-and-transport-security.md`, `docs/adr/0027-multi-machine.md` |
@@ -53,7 +52,7 @@ Merged `origin/main` (containing V3-5k, PR #190) and fixed all 8 items from revi
 | # | Item | File Updated | Code / Record Line Compared With |
 |---|---|---|---|
 | 1 | `limits.pids` default `256` (not `64`); re-checked all other Section 5 container limits | `docs/security/field-limits.md` | `internal/executor/container/container.go:31-93` (`DefaultPIDs = 256` at line 72; `MaxImageBytes`, `MinCommandArgs`..`MaxTmpfsMB`, `MinMemoryMB`, `TmpfsReserveMB`) |
-| 2 | F7 rewrite: try 1 slept 18 s (too short), try 2 slept 35 s (20–49 s required); sweeper opened outage grace, no lease expired, attempt 1 (`job_6_59f418892505`) committed after wake-up; `TestWorker_CertRenew_ClockJump` noted as separate automated test | `docs/fault-injection-plan.md` | `docs/runs/2026-12-18-two-machine.md:328-354`; `internal/worker/` (`TestWorker_CertRenew_ClockJump`) |
+| 2 | F7 rewrite: try 1 slept 18 s (too short), try 2 slept 35 s (20–49 s required); sweeper opened outage grace, no lease expired, attempt 1 (`job_6_59f418892505`) committed after wake-up; `TestWorker_CertRenew_ClockJump` noted as separate automated test | `docs/fault-injection-plan.md` | `docs/runs/two-machine.md:328-354`; `internal/worker/` (`TestWorker_CertRenew_ClockJump`) |
 | 3 | Step 12 `mc-coord`: two lines kept (Wi-Fi first, Tailscale second), nothing edited on travel except case F3; `grep -q` command adds only the first line, point to `two-place-network.md` Section 3 for the second | `docs/runbooks/remote-worker.md` | `docs/runbooks/two-place-network.md` Section 3 & F3; `docs/post-v1/OPEN_DECISIONS.md` (OD-63 A) |
 | 4 | Section 7 SEC-028: conflicting background sweeper/reaper loops and process-local lease sweeper startup grace / database outage grace state | `docs/runbooks/coordinator.md` | `docs/security/findings.md:523-532` (SEC-028) |
 | 5 | Known limits: backups on a second machine are not encrypted by MiniCloud, protected only by `0600` file permissions (use full-disk encryption yourself) | `README.md` | `scripts/backup-db.sh`, `docs/post-v1/OPEN_DECISIONS.md` (OD-60) |
