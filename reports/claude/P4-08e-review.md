@@ -1,7 +1,6 @@
 Task: P4-08e-review (independent audit of P4-08e)
 Branch: agent/claude/P4-08e-review
 Work tip (last commit before this report): 7a5c008
-Date: 2026-11-02
 
 Verdict: **CHANGES REQUIRED**. The diff has no blocker or major defect. The changes required are the orchestrator's fix-round decisions Q1 to Q3, each backed by a surviving mutant. Review: `docs/agents/reviews/P4-08e.md`. Evidence: `docs/agents/handoffs/P4-08e-evidence/audit*`.
 
