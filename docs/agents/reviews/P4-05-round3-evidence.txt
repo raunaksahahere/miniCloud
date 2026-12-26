@@ -232,12 +232,12 @@ func DefaultRetryPolicy() RetryPolicy {
 // BackoffFunc maps the number of the attempt that just failed to the delay before the job is
 // eligible for re-dispatch.
 == run in-memory API test
-2026/10/29 18:14:28 INFO job result committed job_id=job_1_8df8598e4b35 attempt_id=att_1_110ced24f527 final_state=SUCCEEDED exit_code=0 error_class=""
-2026/10/29 18:14:28 WARN lease renewal rejected job_id=job_1_8df8598e4b35 attempt_id=att_1_110ced24f527 reporting_worker=worker-1 reason="job is already in a terminal state"
+18:14:28 INFO job result committed job_id=job_1_8df8598e4b35 attempt_id=att_1_110ced24f527 final_state=SUCCEEDED exit_code=0 error_class=""
+18:14:28 WARN lease renewal rejected job_id=job_1_8df8598e4b35 attempt_id=att_1_110ced24f527 reporting_worker=worker-1 reason="job is already in a terminal state"
 === RUN   TestAPI_RenewLease_SuccessAndStaleRejection/swept_attempt
-2026/10/29 18:14:28 INFO job submitted and queued job_id=job_2_ac21ba4c495d task_type=echo state=QUEUED max_attempts=3
-2026/10/29 18:14:28 INFO job dispatched to worker job_id=job_2_ac21ba4c495d attempt_id=att_2_fe0f9a33df4a attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 18:14:28 WARN lease renewal rejected job_id=job_2_ac21ba4c495d attempt_id=att_2_fe0f9a33df4a reporting_worker=worker-1 reason="attempt lease expired and was marked lost"
+18:14:28 INFO job submitted and queued job_id=job_2_ac21ba4c495d task_type=echo state=QUEUED max_attempts=3
+18:14:28 INFO job dispatched to worker job_id=job_2_ac21ba4c495d attempt_id=att_2_fe0f9a33df4a attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+18:14:28 WARN lease renewal rejected job_id=job_2_ac21ba4c495d attempt_id=att_2_fe0f9a33df4a reporting_worker=worker-1 reason="attempt lease expired and was marked lost"
 --- PASS: TestAPI_RenewLease_SuccessAndStaleRejection (0.01s)
     --- PASS: TestAPI_RenewLease_SuccessAndStaleRejection/wrong_worker (0.00s)
     --- PASS: TestAPI_RenewLease_SuccessAndStaleRejection/wrong_token (0.00s)

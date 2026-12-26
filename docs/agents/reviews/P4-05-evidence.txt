@@ -369,7 +369,7 @@ index 6f4d578..acefa3c 100644
 +++ b/docs/adr/0015-retry-policy-and-failure-classification.md
 @@ -3,7 +3,7 @@
  ## Status
- Accepted by Owner (2026-10-26)
+ Accepted by Owner
  - **Accepted Owner Decisions**:
 -  - Exponential backoff with base 1 s, cap 30 s, full jitter ([0.5, 1.5]), default `max_attempts` 3 (range 1..20).
 +  - Exponential backoff with base 1 s, cap 30 s (effective maximum backoff delay 45 s after jitter in [0.5, 1.5]), default `max_attempts` 3 (range 1..20).
@@ -1283,7 +1283,7 @@ $ grep -n "Jobs assigned to dead workers\|^## 8\|Date:\|PASS: 90\|Proposed Phase
 255:5. **Phase 4 Lease Expiry & Requeue:** Unacknowledged in-flight queue items and dead workers' `RUNNING` jobs are handled in Phase 4 (leases and automated requeue).
 282:  - Jobs assigned to dead workers remain `RUNNING` until Phase 4 implements lease expiry and automatic requeue.
 287:## 8. Last Verified Commands & Actual Results
-288:- **Date:** 2026-10-28 (go version, gofmt, go vet, make test-docs and the final count line from the P4-02 tree; per-package race timings are the 2026-10-26 P4-01 output; make test-db was not run i
+288:- **Date:** (go version, gofmt, go vet, make test-docs and the final count line from the P4-02 tree; per-package race timings are the P4-01 output; make test-db was not run i
 320:PASS: 90, SKIP: 28, FAIL: 0 (with MINICLOUD_TEST_DATABASE_URL unset)
 0
 [rc=1]
