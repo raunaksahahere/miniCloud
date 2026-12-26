@@ -1,7 +1,6 @@
 Task: V2-3e-audit (Audit of `mcbench -scenario s6`, PR #99)
 Branch: agent/gemini/V2-3e-audit
 Work tip (last commit before this report): d0c2ffd
-Date: 2026-12-06
 
 # Review V2-3e
 
@@ -27,7 +26,7 @@ Date: 2026-12-06
 ## The 15 attacks
 
 1. **Scope [Decided: executed]:** Nothing found. `git diff --stat 0a94405 f6571a0` touches only `Makefile` (+2), `cmd/mcbench/{client.go,main.go,report.go,s6.go,s6_test.go,s6run.go,scenarios.go}`, `docs/agents/TASKS.md`, `docs/benchmarks/README.md`, and `reports/claude/V2-3e.md`. Nothing under `internal/**`, no `go.mod`/`go.sum`, no migration.
-2. **s1 to s5 unchanged [Decided: executed]:** Nothing found. `TestAudit_V23e_Attack2_CoordinatorEnvS1ToS5` verifies `coordinatorEnv` for s1–s4 and s5 byte-for-byte. Short `-dry-run` runs of s1 (`-m 5 -repeats 1`) and s5 (`-node-interval 2s -duration 6s -poll 200ms`) produced JSON with identical top-level keys and `params` keys to `docs/benchmarks/s1-20261119-deaa293.json` and `docs/benchmarks/s5-2s-none-20261130-a5192b1.json` (only `source` is `"dry run"`).
+2. **s1 to s5 unchanged [Decided: executed]:** Nothing found. `TestAudit_V23e_Attack2_CoordinatorEnvS1ToS5` verifies `coordinatorEnv` for s1–s4 and s5 byte-for-byte. Short `-dry-run` runs of s1 (`-m 5 -repeats 1`) and s5 (`-node-interval 2s -duration 6s -poll 200ms`) produced JSON with identical top-level keys and `params` keys to `docs/benchmarks/s1-deaa293.json` and `docs/benchmarks/s5-2s-none-a5192b1.json` (only `source` is `"dry run"`).
 3. **Guards [Decided: executed]:** `F-V2-3e-audit-1` (symlink bypasses `CheckOutDir`). `TestAudit_V23e_Attack3_CheckOutDir` confirms `docs/benchmarks`, `docs/benchmarks/`, `./docs/benchmarks`, `docs/../docs/benchmarks`, `docs/benchmarks/.`, `docs/benchmarks/sub`, absolute path, and relative path from `docs/` are all refused for `"dry run"` and allowed for `"real run"`. CLI checks confirmed `-coordinator-url http://example.com` and `-allowed-db minicloud_test` are refused before any s6 code.
 4. **Verdict against the domain [Decided: executed]:** Nothing found. `TestAudit_V23e_Attack4_VerdictDifferential` tests `Verdict` against an independent model of ADR-0023 Section 5.2 rules 4 and 5 across 12 boundary cases and 10,000 random inputs, plus `domain.Admit` where applicable, with 0 differences.
 5. **`heldSet` against the real worker [Decided: executed]:** `F-V2-3e-audit-3` (no `copies` counter for duplicate `attempt_id`). `TestAudit_V23e_Attack5_HeldSetVsRealWorker` drives `worker.Agent.Run` with `SetProbeFactory` against `httptest.Server` and confirms `heldSet.Check` matches `Agent` accept/decline (`memory`) decisions and `recent` expiration across interval boundaries. Both `s6.go:318` and `internal/worker/resource_check.go:150` use strict `r.at.After(cutoff)`.
