@@ -1,7 +1,6 @@
 Task: P4-08b fix round 1 (review of tip 37110db)
 Branch: agent/claude/P4-08b
 Work tip (last commit before this report): 588c9ca
-Date: 2026-10-31
 
 This follow-up does not replace `reports/claude/P4-08b.md`. That report is kept as written, and this one is authoritative where they differ. Its mutation count of "25 runs" was wrong (see item 2).
 

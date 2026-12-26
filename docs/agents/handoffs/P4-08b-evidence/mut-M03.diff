@@ -1,5 +1,5 @@
---- /home/blazeee/MiniCloud-claude/internal/storage/inmemory_assignment.go	2026-10-31 14:19:46.353975063 +0530
-+++ -	2026-10-31 14:19:46.727195532 +0530
+--- /home/blazeee/MiniCloud-claude/internal/storage/inmemory_assignment.go
++++ -
 @@ -253,7 +253,7 @@
  		if j == nil || !r.isDispatchableLocked(j) || !worker.SupportsTask(j.TaskType) {
  			continue

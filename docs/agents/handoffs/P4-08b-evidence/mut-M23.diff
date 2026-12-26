@@ -1,5 +1,5 @@
---- /home/blazeee/MiniCloud-claude/internal/coordinator/assignment.go	2026-10-31 14:58:22.011492332 +0530
-+++ -	2026-10-31 14:58:32.417672606 +0530
+--- /home/blazeee/MiniCloud-claude/internal/coordinator/assignment.go
++++ -
 @@ -41,7 +41,7 @@
  	if !domain.IsValidDispatchPolicy(name) {
  		return fmt.Errorf("%w: dispatch policy %q", domain.ErrInvalidRequest, name)

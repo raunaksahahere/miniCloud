@@ -1903,8 +1903,8 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	7.141s
 === RUN   TestAbuse_OversizeOutput_BuiltinEchoMidRuneTruncation/memory
     oversize_worker_test.go:140: [memory] T+0.00s job/attempts: RUNNING a1=RUNNING
     oversize_worker_test.go:140: [memory] T+0.10s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:140: [memory] worker log: {"time":"2026-10-31T15:31:00.720449316+05:30","level":"INFO","msg":"job result committed","job_id":"job_21_bc59f9be56da","attempt_id":"att_1_c17f65793661","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:140: [memory] worker log: {"time":"2026-10-31T15:31:00.721034392+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_21_bc59f9be56da","attempt_id":"att_1_c17f65793661","exit_code":0}
+    oversize_worker_test.go:140: [memory] worker log: {"time":"15:31:00.720449316+05:30","level":"INFO","msg":"job result committed","job_id":"job_21_bc59f9be56da","attempt_id":"att_1_c17f65793661","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:140: [memory] worker log: {"time":"15:31:00.721034392+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_21_bc59f9be56da","attempt_id":"att_1_c17f65793661","exit_code":0}
     oversize_worker_test.go:141: [memory] attempt 1: COMPLETED class= exit=0 output=65535 bytes error=""
     oversize_worker_test.go:141: [memory] final: job SUCCEEDED after 0.10s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_OversizeOutput_BuiltinEchoMidRuneTruncation (0.39s)
@@ -1913,8 +1913,8 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	7.141s
 === RUN   TestAbuse_OversizeOutput_ErrorPathUncapped/memory
     oversize_worker_test.go:156: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:156: [memory] T+0.10s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:156: [memory] worker log: {"time":"2026-10-31T15:31:00.993868956+05:30","level":"INFO","msg":"job result committed","job_id":"job_22_96ff4368acea","attempt_id":"att_1_90dcde2a592d","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:156: [memory] worker log: {"time":"2026-10-31T15:31:00.994374705+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_22_96ff4368acea","attempt_id":"att_1_90dcde2a592d","exit_code":1}
+    oversize_worker_test.go:156: [memory] worker log: {"time":"15:31:00.993868956+05:30","level":"INFO","msg":"job result committed","job_id":"job_22_96ff4368acea","attempt_id":"att_1_90dcde2a592d","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:156: [memory] worker log: {"time":"15:31:00.994374705+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_22_96ff4368acea","attempt_id":"att_1_90dcde2a592d","exit_code":1}
     oversize_worker_test.go:157: [memory] attempt 1: FAILED class=PERMANENT exit=1 output=65536 bytes error="invalid request payload or parameters: eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
     oversize_worker_test.go:157: [memory] final: job FAILED after 0.10s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_OversizeOutput_ErrorPathUncapped (0.27s)
@@ -1923,8 +1923,8 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	7.141s
 === RUN   TestAbuse_OversizeOutput_PlainASCII/memory
     oversize_worker_test.go:170: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:170: [memory] T+0.10s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:170: [memory] worker log: {"time":"2026-10-31T15:31:01.226022566+05:30","level":"INFO","msg":"job result committed","job_id":"job_23_2ea1efb12361","attempt_id":"att_1_3642d8983960","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:170: [memory] worker log: {"time":"2026-10-31T15:31:01.226546602+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_23_2ea1efb12361","attempt_id":"att_1_3642d8983960","exit_code":0}
+    oversize_worker_test.go:170: [memory] worker log: {"time":"15:31:01.226022566+05:30","level":"INFO","msg":"job result committed","job_id":"job_23_2ea1efb12361","attempt_id":"att_1_3642d8983960","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:170: [memory] worker log: {"time":"15:31:01.226546602+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_23_2ea1efb12361","attempt_id":"att_1_3642d8983960","exit_code":0}
     oversize_worker_test.go:171: [memory] attempt 1: COMPLETED class= exit=0 output=65536 bytes error=""
     oversize_worker_test.go:171: [memory] final: job SUCCEEDED after 0.10s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_OversizeOutput_PlainASCII (0.23s)
@@ -1933,8 +1933,8 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	7.141s
 === RUN   TestAbuse_WorkerResult_NULEscapeInEchoPayload/memory
     oversize_worker_test.go:185: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:185: [memory] T+0.10s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:185: [memory] worker log: {"time":"2026-10-31T15:31:01.437780128+05:30","level":"INFO","msg":"job result committed","job_id":"job_24_432c23ccee79","attempt_id":"att_1_e9f2a0a1592a","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:185: [memory] worker log: {"time":"2026-10-31T15:31:01.438715744+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_24_432c23ccee79","attempt_id":"att_1_e9f2a0a1592a","exit_code":0}
+    oversize_worker_test.go:185: [memory] worker log: {"time":"15:31:01.437780128+05:30","level":"INFO","msg":"job result committed","job_id":"job_24_432c23ccee79","attempt_id":"att_1_e9f2a0a1592a","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:185: [memory] worker log: {"time":"15:31:01.438715744+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_24_432c23ccee79","attempt_id":"att_1_e9f2a0a1592a","exit_code":0}
     oversize_worker_test.go:186: [memory] attempt 1: COMPLETED class= exit=0 output=25 bytes error=""
     oversize_worker_test.go:186: [memory] final: job SUCCEEDED after 0.10s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_WorkerResult_NULEscapeInEchoPayload (0.21s)
@@ -1943,8 +1943,8 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	7.141s
 === RUN   TestAbuse_WorkerResult_NULByteInOutput/memory
     oversize_worker_test.go:198: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:198: [memory] T+0.10s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:198: [memory] worker log: {"time":"2026-10-31T15:31:01.647255398+05:30","level":"INFO","msg":"job result committed","job_id":"job_25_a4db38f5ec70","attempt_id":"att_1_8bb3a69ca37e","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:198: [memory] worker log: {"time":"2026-10-31T15:31:01.647638161+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_25_a4db38f5ec70","attempt_id":"att_1_8bb3a69ca37e","exit_code":0}
+    oversize_worker_test.go:198: [memory] worker log: {"time":"15:31:01.647255398+05:30","level":"INFO","msg":"job result committed","job_id":"job_25_a4db38f5ec70","attempt_id":"att_1_8bb3a69ca37e","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:198: [memory] worker log: {"time":"15:31:01.647638161+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_25_a4db38f5ec70","attempt_id":"att_1_8bb3a69ca37e","exit_code":0}
     oversize_worker_test.go:199: [memory] attempt 1: COMPLETED class= exit=0 output=5 bytes error=""
     oversize_worker_test.go:199: [memory] final: job SUCCEEDED after 0.10s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_WorkerResult_NULByteInOutput (0.21s)
@@ -1953,8 +1953,8 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	7.141s
 === RUN   TestAbuse_WorkerResult_InvalidUTF8InOutput/memory
     oversize_worker_test.go:210: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:210: [memory] T+0.10s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:210: [memory] worker log: {"time":"2026-10-31T15:31:01.857515782+05:30","level":"INFO","msg":"job result committed","job_id":"job_26_c2f05900ad14","attempt_id":"att_1_66afd69a7b38","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:210: [memory] worker log: {"time":"2026-10-31T15:31:01.858071998+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_26_c2f05900ad14","attempt_id":"att_1_66afd69a7b38","exit_code":0}
+    oversize_worker_test.go:210: [memory] worker log: {"time":"15:31:01.857515782+05:30","level":"INFO","msg":"job result committed","job_id":"job_26_c2f05900ad14","attempt_id":"att_1_66afd69a7b38","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:210: [memory] worker log: {"time":"15:31:01.858071998+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_26_c2f05900ad14","attempt_id":"att_1_66afd69a7b38","exit_code":0}
     oversize_worker_test.go:211: [memory] attempt 1: COMPLETED class= exit=0 output=8 bytes error=""
     oversize_worker_test.go:211: [memory] final: job SUCCEEDED after 0.10s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_WorkerResult_InvalidUTF8InOutput (0.21s)
@@ -1964,32 +1964,32 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	7.141s
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=10140/memory
     oversize_worker_test.go:228: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:228: [memory] T+0.10s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:02.077906856+05:30","level":"INFO","msg":"job result committed","job_id":"job_27_3787b62568c4","attempt_id":"att_1_8d82e5ce5834","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:02.078297993+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_27_3787b62568c4","attempt_id":"att_1_8d82e5ce5834","exit_code":1}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:02.077906856+05:30","level":"INFO","msg":"job result committed","job_id":"job_27_3787b62568c4","attempt_id":"att_1_8d82e5ce5834","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:02.078297993+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_27_3787b62568c4","attempt_id":"att_1_8d82e5ce5834","exit_code":1}
     oversize_worker_test.go:229: [memory] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="invalid request payload or parameters: ��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x�"
     oversize_worker_test.go:229: [memory] final: job FAILED after 0.10s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=10240
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=10240/memory
     oversize_worker_test.go:228: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:228: [memory] T+0.10s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:02.301184153+05:30","level":"INFO","msg":"job result committed","job_id":"job_28_56461354981d","attempt_id":"att_1_fe119247d4ca","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:02.301811859+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_28_56461354981d","attempt_id":"att_1_fe119247d4ca","exit_code":1}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:02.301184153+05:30","level":"INFO","msg":"job result committed","job_id":"job_28_56461354981d","attempt_id":"att_1_fe119247d4ca","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:02.301811859+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_28_56461354981d","attempt_id":"att_1_fe119247d4ca","exit_code":1}
     oversize_worker_test.go:229: [memory] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="invalid request payload or parameters: ��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x�"
     oversize_worker_test.go:229: [memory] final: job FAILED after 0.10s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=10241
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=10241/memory
     oversize_worker_test.go:228: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:228: [memory] T+0.10s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:02.527658524+05:30","level":"INFO","msg":"job result committed","job_id":"job_29_0f27c0903853","attempt_id":"att_1_8151bd987d13","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:02.528273431+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_29_0f27c0903853","attempt_id":"att_1_8151bd987d13","exit_code":1}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:02.527658524+05:30","level":"INFO","msg":"job result committed","job_id":"job_29_0f27c0903853","attempt_id":"att_1_8151bd987d13","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:02.528273431+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_29_0f27c0903853","attempt_id":"att_1_8151bd987d13","exit_code":1}
     oversize_worker_test.go:229: [memory] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="invalid request payload or parameters: ��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x�"
     oversize_worker_test.go:229: [memory] final: job FAILED after 0.10s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=40960
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=40960/memory
     oversize_worker_test.go:228: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:228: [memory] T+0.10s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:02.758474943+05:30","level":"INFO","msg":"job result committed","job_id":"job_30_960976a001c7","attempt_id":"att_1_f89b08937b84","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:02.759061293+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_30_960976a001c7","attempt_id":"att_1_f89b08937b84","exit_code":1}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:02.758474943+05:30","level":"INFO","msg":"job result committed","job_id":"job_30_960976a001c7","attempt_id":"att_1_f89b08937b84","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:02.759061293+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_30_960976a001c7","attempt_id":"att_1_f89b08937b84","exit_code":1}
     oversize_worker_test.go:229: [memory] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="invalid request payload or parameters: ��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x�"
     oversize_worker_test.go:229: [memory] final: job FAILED after 0.10s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_WorkerResult_ErrorTextHostile (0.90s)
@@ -2005,9 +2005,9 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	7.141s
 === RUN   TestAbuse_WorkerResult_RejectedResultBecomesFailedJob/memory
     oversize_worker_test.go:262: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:262: [memory] T+0.10s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:262: [memory] worker log: {"time":"2026-10-31T15:31:02.97600544+05:30","level":"WARN","msg":"coordinator rejected the result as invalid; sending one fallback failure report","job_id":"job_31_a678e8611a5f","attempt_id":"att_1_f156590cad2c","status":400,"cod
-    oversize_worker_test.go:262: [memory] worker log: {"time":"2026-10-31T15:31:02.977488579+05:30","level":"INFO","msg":"job result committed","job_id":"job_31_a678e8611a5f","attempt_id":"att_1_f156590cad2c","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:262: [memory] worker log: {"time":"2026-10-31T15:31:02.978595696+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_31_a678e8611a5f","attempt_id":"att_1_f156590cad2c","exit_code":1}
+    oversize_worker_test.go:262: [memory] worker log: {"time":"15:31:02.97600544+05:30","level":"WARN","msg":"coordinator rejected the result as invalid; sending one fallback failure report","job_id":"job_31_a678e8611a5f","attempt_id":"att_1_f156590cad2c","status":400,"cod
+    oversize_worker_test.go:262: [memory] worker log: {"time":"15:31:02.977488579+05:30","level":"INFO","msg":"job result committed","job_id":"job_31_a678e8611a5f","attempt_id":"att_1_f156590cad2c","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:262: [memory] worker log: {"time":"15:31:02.978595696+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_31_a678e8611a5f","attempt_id":"att_1_f156590cad2c","exit_code":1}
     oversize_worker_test.go:263: [memory] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="result rejected by coordinator: HTTP 400 INVALID_REQUEST"
     oversize_worker_test.go:263: [memory] final: job FAILED after 0.10s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_WorkerResult_RejectedResultBecomesFailedJob (0.22s)
@@ -2016,8 +2016,8 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	7.141s
 === RUN   TestAbuse_WorkerResult_InvalidUTF8ViaBuiltinEcho/memory
     oversize_worker_test.go:284: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:284: [memory] T+0.10s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:284: [memory] worker log: {"time":"2026-10-31T15:31:03.189401877+05:30","level":"INFO","msg":"job result committed","job_id":"job_32_2b8e556c4808","attempt_id":"att_1_f0ffff4d18f9","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:284: [memory] worker log: {"time":"2026-10-31T15:31:03.189931749+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_32_2b8e556c4808","attempt_id":"att_1_f0ffff4d18f9","exit_code":0}
+    oversize_worker_test.go:284: [memory] worker log: {"time":"15:31:03.189401877+05:30","level":"INFO","msg":"job result committed","job_id":"job_32_2b8e556c4808","attempt_id":"att_1_f0ffff4d18f9","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:284: [memory] worker log: {"time":"15:31:03.189931749+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_32_2b8e556c4808","attempt_id":"att_1_f0ffff4d18f9","exit_code":0}
     oversize_worker_test.go:285: [memory] attempt 1: COMPLETED class= exit=0 output=7 bytes error=""
     oversize_worker_test.go:285: [memory] final: job SUCCEEDED after 0.10s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_WorkerResult_InvalidUTF8ViaBuiltinEcho (0.21s)
@@ -2329,14 +2329,14 @@ ok  	github.com/BlaZe08-Dev/Minicloud/tests/integration	9.561s
 === RUN   TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot
 === RUN   TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot/memory
     sec022_probe_test.go:57: register worker (1 slot): HTTP 200 {"heartbeat_interval_seconds":2,"status":"REGISTERED"}
-    sec022_probe_test.go:61: poll #1: HTTP 200 {"assignment":{"job_id":"job_1_1d0aacbc0b85","attempt_id":"att_1_2d6815005ce0","attempt_no":1,"lease_token":"PgnQRdKkzkwGHVRD14dDl7ayTfYh8VoBdWceJwlJ8rI","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60,"lease_expires_at":"2026-10-31T10:01:38.157046912Z","lease_duration_seconds":30,"policy":"fifo_pull"}}
+    sec022_probe_test.go:61: poll #1: HTTP 200 {"assignment":{"job_id":"job_1_1d0aacbc0b85","attempt_id":"att_1_2d6815005ce0","attempt_no":1,"lease_token":"PgnQRdKkzkwGHVRD14dDl7ayTfYh8VoBdWceJwlJ8rI","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60,"lease_expires_at":"10:01:38.157046912Z","lease_duration_seconds":30,"policy":"fifo_pull"}}
     sec022_probe_test.go:71: cancel #1: HTTP 200 {"job_id":"job_1_1d0aacbc0b85","message":"cancellation processed","state":"CANCEL_REQUESTED"}
     sec022_probe_test.go:73: cancel #2: HTTP 200 {"job_id":"job_1_1d0aacbc0b85","message":"cancellation processed","state":"CANCEL_REQUESTED"}
     sec022_probe_test.go:77: late worker commit: HTTP 200 {"job_state":"SUCCEEDED","status":"COMMITTED"}
-    sec022_probe_test.go:80: job A after commit: HTTP 200 {"id":"job_1_1d0aacbc0b85","task_type":"echo","payload":{"message":"probe"},"state":"SUCCEEDED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_1_2d6815005ce0","created_at":"2026-10-31T10:01:08.15446969Z","updated_at":"2026-10-31T10:01:08.162623532Z","cancel_requested_at":"2026-10-31T10:01:08.159574311Z","result":{"exit_code":0,"output":"done"},"assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null}
-    sec022_probe_test.go:84: attempts of job A: HTTP 200 {"attempts":[{"id":"att_1_2d6815005ce0","job_id":"job_1_1d0aacbc0b85","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"9c837c0fdfa19b098f8158954465477b5e9be155abc571b2cb462f760eace206","state":"COMPLETED","started_at":"2026-10-31T10:01:08.15698762Z","finished_at":"2026-10-31T10:01:08.162623532Z","lease_expires_at":"2026-10-31T10:01:38.157046912Z","exit_code":0,"output":"done"}],"job_id":"job_1_1d0aacbc0b85"}
-    sec022_probe_test.go:94: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":1,"supported_tasks":["echo"],"last_heartbeat_at":"2026-10-31T10:01:08.1522469Z","registered_at":"2026-10-31T10:01:08.1522469Z"}]}
-    sec022_probe_test.go:111: poll #2 (job job_2_f0041eb95cfe queued): HTTP 200 {"assignment":{"job_id":"job_2_f0041eb95cfe","attempt_id":"att_2_8af67f4d95eb","attempt_no":1,"lease_token":"TfeG4f7H1WOGZhMnGOaldNqT2j1jkWnzZh1eYqq-iLI","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60,"lease_expires_at":"2026-10-31T10:01:38.170294227Z","lease_duration_seconds":30,"policy":"fifo_pull"}}
+    sec022_probe_test.go:80: job A after commit: HTTP 200 {"id":"job_1_1d0aacbc0b85","task_type":"echo","payload":{"message":"probe"},"state":"SUCCEEDED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_1_2d6815005ce0","created_at":"10:01:08.15446969Z","updated_at":"10:01:08.162623532Z","cancel_requested_at":"10:01:08.159574311Z","result":{"exit_code":0,"output":"done"},"assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null}
+    sec022_probe_test.go:84: attempts of job A: HTTP 200 {"attempts":[{"id":"att_1_2d6815005ce0","job_id":"job_1_1d0aacbc0b85","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"9c837c0fdfa19b098f8158954465477b5e9be155abc571b2cb462f760eace206","state":"COMPLETED","started_at":"10:01:08.15698762Z","finished_at":"10:01:08.162623532Z","lease_expires_at":"10:01:38.157046912Z","exit_code":0,"output":"done"}],"job_id":"job_1_1d0aacbc0b85"}
+    sec022_probe_test.go:94: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":1,"supported_tasks":["echo"],"last_heartbeat_at":"10:01:08.1522469Z","registered_at":"10:01:08.1522469Z"}]}
+    sec022_probe_test.go:111: poll #2 (job job_2_f0041eb95cfe queued): HTTP 200 {"assignment":{"job_id":"job_2_f0041eb95cfe","attempt_id":"att_2_8af67f4d95eb","attempt_no":1,"lease_token":"TfeG4f7H1WOGZhMnGOaldNqT2j1jkWnzZh1eYqq-iLI","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60,"lease_expires_at":"10:01:38.170294227Z","lease_duration_seconds":30,"policy":"fifo_pull"}}
 === RUN   TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot/postgres
     sec022_probe_test.go:44: skipping postgres probe: MINICLOUD_TEST_DATABASE_URL is unset
 --- PASS: TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot (0.03s)

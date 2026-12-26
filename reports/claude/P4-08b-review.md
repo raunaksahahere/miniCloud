@@ -1,7 +1,6 @@
 Task: P4-08b-review (independent audit of ADR-0017 slice 5a, builder tip 46ca30a)
 Branch: agent/claude/P4-08b-review
 Work tip (last commit before this report): b88af1d
-Date: 2026-10-31
 
 ## Verdict
 

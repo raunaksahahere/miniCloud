@@ -207,16 +207,16 @@ ok  	github.com/BlaZe08-Dev/Minicloud/tests/faultinject	156.422s
 === RUN   TestAbuse_OversizeOutput_BuiltinEchoMidRuneTruncation/memory
     oversize_worker_test.go:140: [memory] T+0.00s job/attempts: RUNNING a1=RUNNING
     oversize_worker_test.go:140: [memory] T+0.21s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:140: [memory] worker log: {"time":"2026-10-31T15:31:46.160165919+05:30","level":"INFO","msg":"job result committed","job_id":"job_41_6c62993fdcec","attempt_id":"att_1_02138d02394e","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:140: [memory] worker log: {"time":"2026-10-31T15:31:46.161734195+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_41_6c62993fdcec","attempt_id":"att_1_02138d02394e","exit_code":0}
+    oversize_worker_test.go:140: [memory] worker log: {"time":"15:31:46.160165919+05:30","level":"INFO","msg":"job result committed","job_id":"job_41_6c62993fdcec","attempt_id":"att_1_02138d02394e","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:140: [memory] worker log: {"time":"15:31:46.161734195+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_41_6c62993fdcec","attempt_id":"att_1_02138d02394e","exit_code":0}
     oversize_worker_test.go:141: [memory] attempt 1: COMPLETED class= exit=0 output=65535 bytes error=""
     oversize_worker_test.go:141: [memory] final: job SUCCEEDED after 0.21s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_OversizeOutput_BuiltinEchoMidRuneTruncation/postgres
     oversize_worker_test.go:140: [postgres] T+0.03s job/attempts: QUEUED
     oversize_worker_test.go:140: [postgres] T+0.25s job/attempts: RUNNING a1=RUNNING
     oversize_worker_test.go:140: [postgres] T+0.36s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:140: [postgres] worker log: {"time":"2026-10-31T15:31:47.085348174+05:30","level":"INFO","msg":"job result committed","job_id":"job_42_9dabeb7daffe","attempt_id":"att_job_42_9dabeb7daffe_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:140: [postgres] worker log: {"time":"2026-10-31T15:31:47.085848677+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_42_9dabeb7daffe","attempt_id":"att_job_42_9dabeb7daffe_1","exit_code":0}
+    oversize_worker_test.go:140: [postgres] worker log: {"time":"15:31:47.085348174+05:30","level":"INFO","msg":"job result committed","job_id":"job_42_9dabeb7daffe","attempt_id":"att_job_42_9dabeb7daffe_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:140: [postgres] worker log: {"time":"15:31:47.085848677+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_42_9dabeb7daffe","attempt_id":"att_job_42_9dabeb7daffe_1","exit_code":0}
     oversize_worker_test.go:141: [postgres] attempt 1: COMPLETED class= exit=0 output=65535 bytes error=""
     oversize_worker_test.go:141: [postgres] final: job SUCCEEDED after 0.36s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_OversizeOutput_BuiltinEchoMidRuneTruncation (1.42s)
@@ -226,16 +226,16 @@ ok  	github.com/BlaZe08-Dev/Minicloud/tests/faultinject	156.422s
 === RUN   TestAbuse_OversizeOutput_ErrorPathUncapped/memory
     oversize_worker_test.go:156: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:156: [memory] T+0.10s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:156: [memory] worker log: {"time":"2026-10-31T15:31:47.440947977+05:30","level":"INFO","msg":"job result committed","job_id":"job_43_78281104e5f7","attempt_id":"att_1_765083aa1aa7","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:156: [memory] worker log: {"time":"2026-10-31T15:31:47.442459042+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_43_78281104e5f7","attempt_id":"att_1_765083aa1aa7","exit_code":1}
+    oversize_worker_test.go:156: [memory] worker log: {"time":"15:31:47.440947977+05:30","level":"INFO","msg":"job result committed","job_id":"job_43_78281104e5f7","attempt_id":"att_1_765083aa1aa7","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:156: [memory] worker log: {"time":"15:31:47.442459042+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_43_78281104e5f7","attempt_id":"att_1_765083aa1aa7","exit_code":1}
     oversize_worker_test.go:157: [memory] attempt 1: FAILED class=PERMANENT exit=1 output=65536 bytes error="invalid request payload or parameters: eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
     oversize_worker_test.go:157: [memory] final: job FAILED after 0.10s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_OversizeOutput_ErrorPathUncapped/postgres
     oversize_worker_test.go:156: [postgres] T+0.03s job/attempts: QUEUED
     oversize_worker_test.go:156: [postgres] T+0.27s job/attempts: RUNNING a1=RUNNING
     oversize_worker_test.go:156: [postgres] T+0.48s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:156: [postgres] worker log: {"time":"2026-10-31T15:31:48.372543373+05:30","level":"INFO","msg":"job result committed","job_id":"job_44_1e0a3abd9521","attempt_id":"att_job_44_1e0a3abd9521_1","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:156: [postgres] worker log: {"time":"2026-10-31T15:31:48.373115933+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_44_1e0a3abd9521","attempt_id":"att_job_44_1e0a3abd9521_1","exit_code":1}
+    oversize_worker_test.go:156: [postgres] worker log: {"time":"15:31:48.372543373+05:30","level":"INFO","msg":"job result committed","job_id":"job_44_1e0a3abd9521","attempt_id":"att_job_44_1e0a3abd9521_1","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:156: [postgres] worker log: {"time":"15:31:48.373115933+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_44_1e0a3abd9521","attempt_id":"att_job_44_1e0a3abd9521_1","exit_code":1}
     oversize_worker_test.go:157: [postgres] attempt 1: FAILED class=PERMANENT exit=1 output=65536 bytes error="invalid request payload or parameters: eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
     oversize_worker_test.go:157: [postgres] final: job FAILED after 0.48s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_OversizeOutput_ErrorPathUncapped (1.28s)
@@ -245,8 +245,8 @@ ok  	github.com/BlaZe08-Dev/Minicloud/tests/faultinject	156.422s
 === RUN   TestAbuse_OversizeOutput_PlainASCII/memory
     oversize_worker_test.go:170: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:170: [memory] T+0.10s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:170: [memory] worker log: {"time":"2026-10-31T15:31:48.724876077+05:30","level":"INFO","msg":"job result committed","job_id":"job_45_d964ac36f911","attempt_id":"att_1_67b817a92062","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:170: [memory] worker log: {"time":"2026-10-31T15:31:48.726249311+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_45_d964ac36f911","attempt_id":"att_1_67b817a92062","exit_code":0}
+    oversize_worker_test.go:170: [memory] worker log: {"time":"15:31:48.724876077+05:30","level":"INFO","msg":"job result committed","job_id":"job_45_d964ac36f911","attempt_id":"att_1_67b817a92062","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:170: [memory] worker log: {"time":"15:31:48.726249311+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_45_d964ac36f911","attempt_id":"att_1_67b817a92062","exit_code":0}
     oversize_worker_test.go:171: [memory] attempt 1: COMPLETED class= exit=0 output=65536 bytes error=""
     oversize_worker_test.go:171: [memory] final: job SUCCEEDED after 0.10s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_OversizeOutput_PlainASCII/postgres
@@ -254,8 +254,8 @@ ok  	github.com/BlaZe08-Dev/Minicloud/tests/faultinject	156.422s
     oversize_worker_test.go:170: [postgres] T+0.13s job/attempts: RUNNING a1=RUNNING
     oversize_worker_test.go:170: [postgres] T+0.24s job/attempts: RUNNING a1=COMPLETED
     oversize_worker_test.go:170: [postgres] T+0.35s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:170: [postgres] worker log: {"time":"2026-10-31T15:31:49.589796025+05:30","level":"INFO","msg":"job result committed","job_id":"job_46_59356fb591dd","attempt_id":"att_job_46_59356fb591dd_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:170: [postgres] worker log: {"time":"2026-10-31T15:31:49.590445053+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_46_59356fb591dd","attempt_id":"att_job_46_59356fb591dd_1","exit_code":0}
+    oversize_worker_test.go:170: [postgres] worker log: {"time":"15:31:49.589796025+05:30","level":"INFO","msg":"job result committed","job_id":"job_46_59356fb591dd","attempt_id":"att_job_46_59356fb591dd_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:170: [postgres] worker log: {"time":"15:31:49.590445053+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_46_59356fb591dd","attempt_id":"att_job_46_59356fb591dd_1","exit_code":0}
     oversize_worker_test.go:171: [postgres] attempt 1: COMPLETED class= exit=0 output=65536 bytes error=""
     oversize_worker_test.go:171: [postgres] final: job SUCCEEDED after 0.35s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_OversizeOutput_PlainASCII (1.38s)
@@ -265,15 +265,15 @@ ok  	github.com/BlaZe08-Dev/Minicloud/tests/faultinject	156.422s
 === RUN   TestAbuse_WorkerResult_NULEscapeInEchoPayload/memory
     oversize_worker_test.go:185: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:185: [memory] T+0.10s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:185: [memory] worker log: {"time":"2026-10-31T15:31:50.1013883+05:30","level":"INFO","msg":"job result committed","job_id":"job_47_c3db49d2d641","attempt_id":"att_1_e41648b45d0c","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:185: [memory] worker log: {"time":"2026-10-31T15:31:50.101848525+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_47_c3db49d2d641","attempt_id":"att_1_e41648b45d0c","exit_code":0}
+    oversize_worker_test.go:185: [memory] worker log: {"time":"15:31:50.1013883+05:30","level":"INFO","msg":"job result committed","job_id":"job_47_c3db49d2d641","attempt_id":"att_1_e41648b45d0c","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:185: [memory] worker log: {"time":"15:31:50.101848525+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_47_c3db49d2d641","attempt_id":"att_1_e41648b45d0c","exit_code":0}
     oversize_worker_test.go:186: [memory] attempt 1: COMPLETED class= exit=0 output=25 bytes error=""
     oversize_worker_test.go:186: [memory] final: job SUCCEEDED after 0.10s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_NULEscapeInEchoPayload/postgres
     oversize_worker_test.go:185: [postgres] T+0.02s job/attempts: QUEUED
     oversize_worker_test.go:185: [postgres] T+0.24s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:185: [postgres] worker log: {"time":"2026-10-31T15:31:50.867965743+05:30","level":"INFO","msg":"job result committed","job_id":"job_48_8213a9bc7851","attempt_id":"att_job_48_8213a9bc7851_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:185: [postgres] worker log: {"time":"2026-10-31T15:31:50.868737766+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_48_8213a9bc7851","attempt_id":"att_job_48_8213a9bc7851_1","exit_code":0}
+    oversize_worker_test.go:185: [postgres] worker log: {"time":"15:31:50.867965743+05:30","level":"INFO","msg":"job result committed","job_id":"job_48_8213a9bc7851","attempt_id":"att_job_48_8213a9bc7851_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:185: [postgres] worker log: {"time":"15:31:50.868737766+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_48_8213a9bc7851","attempt_id":"att_job_48_8213a9bc7851_1","exit_code":0}
     oversize_worker_test.go:186: [postgres] attempt 1: COMPLETED class= exit=0 output=25 bytes error=""
     oversize_worker_test.go:186: [postgres] final: job SUCCEEDED after 0.24s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_WorkerResult_NULEscapeInEchoPayload (1.19s)
@@ -283,16 +283,16 @@ ok  	github.com/BlaZe08-Dev/Minicloud/tests/faultinject	156.422s
 === RUN   TestAbuse_WorkerResult_NULByteInOutput/memory
     oversize_worker_test.go:198: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:198: [memory] T+0.10s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:198: [memory] worker log: {"time":"2026-10-31T15:31:51.279762059+05:30","level":"INFO","msg":"job result committed","job_id":"job_49_d0dacb903275","attempt_id":"att_1_5e59687cf521","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:198: [memory] worker log: {"time":"2026-10-31T15:31:51.280267031+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_49_d0dacb903275","attempt_id":"att_1_5e59687cf521","exit_code":0}
+    oversize_worker_test.go:198: [memory] worker log: {"time":"15:31:51.279762059+05:30","level":"INFO","msg":"job result committed","job_id":"job_49_d0dacb903275","attempt_id":"att_1_5e59687cf521","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:198: [memory] worker log: {"time":"15:31:51.280267031+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_49_d0dacb903275","attempt_id":"att_1_5e59687cf521","exit_code":0}
     oversize_worker_test.go:199: [memory] attempt 1: COMPLETED class= exit=0 output=5 bytes error=""
     oversize_worker_test.go:199: [memory] final: job SUCCEEDED after 0.10s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_NULByteInOutput/postgres
     oversize_worker_test.go:198: [postgres] T+0.03s job/attempts: QUEUED
     oversize_worker_test.go:198: [postgres] T+0.13s job/attempts: RUNNING a1=COMPLETED
     oversize_worker_test.go:198: [postgres] T+0.24s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:198: [postgres] worker log: {"time":"2026-10-31T15:31:51.926144236+05:30","level":"INFO","msg":"job result committed","job_id":"job_50_8e3801e433c7","attempt_id":"att_job_50_8e3801e433c7_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:198: [postgres] worker log: {"time":"2026-10-31T15:31:51.926928785+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_50_8e3801e433c7","attempt_id":"att_job_50_8e3801e433c7_1","exit_code":0}
+    oversize_worker_test.go:198: [postgres] worker log: {"time":"15:31:51.926144236+05:30","level":"INFO","msg":"job result committed","job_id":"job_50_8e3801e433c7","attempt_id":"att_job_50_8e3801e433c7_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:198: [postgres] worker log: {"time":"15:31:51.926928785+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_50_8e3801e433c7","attempt_id":"att_job_50_8e3801e433c7_1","exit_code":0}
     oversize_worker_test.go:199: [postgres] attempt 1: COMPLETED class= exit=0 output=5 bytes error=""
     oversize_worker_test.go:199: [postgres] final: job SUCCEEDED after 0.24s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_WorkerResult_NULByteInOutput (1.07s)
@@ -302,15 +302,15 @@ ok  	github.com/BlaZe08-Dev/Minicloud/tests/faultinject	156.422s
 === RUN   TestAbuse_WorkerResult_InvalidUTF8InOutput/memory
     oversize_worker_test.go:210: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:210: [memory] T+0.10s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:210: [memory] worker log: {"time":"2026-10-31T15:31:52.351219698+05:30","level":"INFO","msg":"job result committed","job_id":"job_51_3afd8e21d2b0","attempt_id":"att_1_813ba8b7d30f","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:210: [memory] worker log: {"time":"2026-10-31T15:31:52.351839175+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_51_3afd8e21d2b0","attempt_id":"att_1_813ba8b7d30f","exit_code":0}
+    oversize_worker_test.go:210: [memory] worker log: {"time":"15:31:52.351219698+05:30","level":"INFO","msg":"job result committed","job_id":"job_51_3afd8e21d2b0","attempt_id":"att_1_813ba8b7d30f","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:210: [memory] worker log: {"time":"15:31:52.351839175+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_51_3afd8e21d2b0","attempt_id":"att_1_813ba8b7d30f","exit_code":0}
     oversize_worker_test.go:211: [memory] attempt 1: COMPLETED class= exit=0 output=8 bytes error=""
     oversize_worker_test.go:211: [memory] final: job SUCCEEDED after 0.10s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_InvalidUTF8InOutput/postgres
     oversize_worker_test.go:210: [postgres] T+0.03s job/attempts: QUEUED
     oversize_worker_test.go:210: [postgres] T+0.25s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:210: [postgres] worker log: {"time":"2026-10-31T15:31:53.221881667+05:30","level":"INFO","msg":"job result committed","job_id":"job_52_d0941664ad9f","attempt_id":"att_job_52_d0941664ad9f_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:210: [postgres] worker log: {"time":"2026-10-31T15:31:53.222466583+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_52_d0941664ad9f","attempt_id":"att_job_52_d0941664ad9f_1","exit_code":0}
+    oversize_worker_test.go:210: [postgres] worker log: {"time":"15:31:53.221881667+05:30","level":"INFO","msg":"job result committed","job_id":"job_52_d0941664ad9f","attempt_id":"att_job_52_d0941664ad9f_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:210: [postgres] worker log: {"time":"15:31:53.222466583+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_52_d0941664ad9f","attempt_id":"att_job_52_d0941664ad9f_1","exit_code":0}
     oversize_worker_test.go:211: [postgres] attempt 1: COMPLETED class= exit=0 output=8 bytes error=""
     oversize_worker_test.go:211: [postgres] final: job SUCCEEDED after 0.25s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_WorkerResult_InvalidUTF8InOutput (1.30s)
@@ -321,62 +321,62 @@ ok  	github.com/BlaZe08-Dev/Minicloud/tests/faultinject	156.422s
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=10140/memory
     oversize_worker_test.go:228: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:228: [memory] T+0.10s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:53.661360013+05:30","level":"INFO","msg":"job result committed","job_id":"job_53_0b6c58934dff","attempt_id":"att_1_a818b5991463","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:53.662145795+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_53_0b6c58934dff","attempt_id":"att_1_a818b5991463","exit_code":1}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:53.661360013+05:30","level":"INFO","msg":"job result committed","job_id":"job_53_0b6c58934dff","attempt_id":"att_1_a818b5991463","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:53.662145795+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_53_0b6c58934dff","attempt_id":"att_1_a818b5991463","exit_code":1}
     oversize_worker_test.go:229: [memory] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="invalid request payload or parameters: ��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x�"
     oversize_worker_test.go:229: [memory] final: job FAILED after 0.10s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=10140/postgres
     oversize_worker_test.go:228: [postgres] T+0.01s job/attempts: QUEUED
     oversize_worker_test.go:228: [postgres] T+0.23s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:228: [postgres] worker log: {"time":"2026-10-31T15:31:54.395321633+05:30","level":"INFO","msg":"job result committed","job_id":"job_54_3c36158f19c5","attempt_id":"att_job_54_3c36158f19c5_1","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:228: [postgres] worker log: {"time":"2026-10-31T15:31:54.39619941+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_54_3c36158f19c5","attempt_id":"att_job_54_3c36158f19c5_1","exit_code":1}
+    oversize_worker_test.go:228: [postgres] worker log: {"time":"15:31:54.395321633+05:30","level":"INFO","msg":"job result committed","job_id":"job_54_3c36158f19c5","attempt_id":"att_job_54_3c36158f19c5_1","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:228: [postgres] worker log: {"time":"15:31:54.39619941+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_54_3c36158f19c5","attempt_id":"att_job_54_3c36158f19c5_1","exit_code":1}
     oversize_worker_test.go:229: [postgres] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="invalid request payload or parameters: ��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x�"
     oversize_worker_test.go:229: [postgres] final: job FAILED after 0.23s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=10240
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=10240/memory
     oversize_worker_test.go:228: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:228: [memory] T+0.10s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:54.820608681+05:30","level":"INFO","msg":"job result committed","job_id":"job_55_cbe8076ec2e7","attempt_id":"att_1_9f4d6c791969","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:54.821271046+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_55_cbe8076ec2e7","attempt_id":"att_1_9f4d6c791969","exit_code":1}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:54.820608681+05:30","level":"INFO","msg":"job result committed","job_id":"job_55_cbe8076ec2e7","attempt_id":"att_1_9f4d6c791969","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:54.821271046+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_55_cbe8076ec2e7","attempt_id":"att_1_9f4d6c791969","exit_code":1}
     oversize_worker_test.go:229: [memory] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="invalid request payload or parameters: ��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x�"
     oversize_worker_test.go:229: [memory] final: job FAILED after 0.10s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=10240/postgres
     oversize_worker_test.go:228: [postgres] T+0.01s job/attempts: QUEUED
     oversize_worker_test.go:228: [postgres] T+0.12s job/attempts: RUNNING a1=RUNNING
     oversize_worker_test.go:228: [postgres] T+0.22s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:228: [postgres] worker log: {"time":"2026-10-31T15:31:55.585557351+05:30","level":"INFO","msg":"job result committed","job_id":"job_56_b36b98d67638","attempt_id":"att_job_56_b36b98d67638_1","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:228: [postgres] worker log: {"time":"2026-10-31T15:31:55.586156508+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_56_b36b98d67638","attempt_id":"att_job_56_b36b98d67638_1","exit_code":1}
+    oversize_worker_test.go:228: [postgres] worker log: {"time":"15:31:55.585557351+05:30","level":"INFO","msg":"job result committed","job_id":"job_56_b36b98d67638","attempt_id":"att_job_56_b36b98d67638_1","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:228: [postgres] worker log: {"time":"15:31:55.586156508+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_56_b36b98d67638","attempt_id":"att_job_56_b36b98d67638_1","exit_code":1}
     oversize_worker_test.go:229: [postgres] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="invalid request payload or parameters: ��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x�"
     oversize_worker_test.go:229: [postgres] final: job FAILED after 0.22s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=10241
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=10241/memory
     oversize_worker_test.go:228: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:228: [memory] T+0.10s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:55.95390248+05:30","level":"INFO","msg":"job result committed","job_id":"job_57_1116142b23b5","attempt_id":"att_1_ebd20aca3047","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:55.954476077+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_57_1116142b23b5","attempt_id":"att_1_ebd20aca3047","exit_code":1}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:55.95390248+05:30","level":"INFO","msg":"job result committed","job_id":"job_57_1116142b23b5","attempt_id":"att_1_ebd20aca3047","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:55.954476077+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_57_1116142b23b5","attempt_id":"att_1_ebd20aca3047","exit_code":1}
     oversize_worker_test.go:229: [memory] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="invalid request payload or parameters: ��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x�"
     oversize_worker_test.go:229: [memory] final: job FAILED after 0.10s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=10241/postgres
     oversize_worker_test.go:228: [postgres] T+0.02s job/attempts: QUEUED
     oversize_worker_test.go:228: [postgres] T+0.23s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:228: [postgres] worker log: {"time":"2026-10-31T15:31:56.919219685+05:30","level":"INFO","msg":"job result committed","job_id":"job_58_b8bc4cc8dc98","attempt_id":"att_job_58_b8bc4cc8dc98_1","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:228: [postgres] worker log: {"time":"2026-10-31T15:31:56.919903517+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_58_b8bc4cc8dc98","attempt_id":"att_job_58_b8bc4cc8dc98_1","exit_code":1}
+    oversize_worker_test.go:228: [postgres] worker log: {"time":"15:31:56.919219685+05:30","level":"INFO","msg":"job result committed","job_id":"job_58_b8bc4cc8dc98","attempt_id":"att_job_58_b8bc4cc8dc98_1","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:228: [postgres] worker log: {"time":"15:31:56.919903517+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_58_b8bc4cc8dc98","attempt_id":"att_job_58_b8bc4cc8dc98_1","exit_code":1}
     oversize_worker_test.go:229: [postgres] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="invalid request payload or parameters: ��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x�"
     oversize_worker_test.go:229: [postgres] final: job FAILED after 0.23s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=40960
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=40960/memory
     oversize_worker_test.go:228: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:228: [memory] T+0.10s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:57.343984972+05:30","level":"INFO","msg":"job result committed","job_id":"job_59_2c3e6c64958b","attempt_id":"att_1_efe7f1fc83b5","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:228: [memory] worker log: {"time":"2026-10-31T15:31:57.344516798+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_59_2c3e6c64958b","attempt_id":"att_1_efe7f1fc83b5","exit_code":1}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:57.343984972+05:30","level":"INFO","msg":"job result committed","job_id":"job_59_2c3e6c64958b","attempt_id":"att_1_efe7f1fc83b5","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:228: [memory] worker log: {"time":"15:31:57.344516798+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_59_2c3e6c64958b","attempt_id":"att_1_efe7f1fc83b5","exit_code":1}
     oversize_worker_test.go:229: [memory] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="invalid request payload or parameters: ��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x�"
     oversize_worker_test.go:229: [memory] final: job FAILED after 0.10s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_ErrorTextHostile/n=40960/postgres
     oversize_worker_test.go:228: [postgres] T+0.21s job/attempts: QUEUED
     oversize_worker_test.go:228: [postgres] T+0.41s job/attempts: RUNNING a1=RUNNING
     oversize_worker_test.go:228: [postgres] T+0.72s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:228: [postgres] worker log: {"time":"2026-10-31T15:31:59.563712556+05:30","level":"INFO","msg":"job result committed","job_id":"job_60_0feefb95daea","attempt_id":"att_job_60_0feefb95daea_1","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:228: [postgres] worker log: {"time":"2026-10-31T15:31:59.564668867+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_60_0feefb95daea","attempt_id":"att_job_60_0feefb95daea_1","exit_code":1}
+    oversize_worker_test.go:228: [postgres] worker log: {"time":"15:31:59.563712556+05:30","level":"INFO","msg":"job result committed","job_id":"job_60_0feefb95daea","attempt_id":"att_job_60_0feefb95daea_1","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:228: [postgres] worker log: {"time":"15:31:59.564668867+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_60_0feefb95daea","attempt_id":"att_job_60_0feefb95daea_1","exit_code":1}
     oversize_worker_test.go:229: [postgres] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="invalid request payload or parameters: ��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x��x�"
     oversize_worker_test.go:229: [postgres] final: job FAILED after 0.72s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_WorkerResult_ErrorTextHostile (6.75s)
@@ -396,17 +396,17 @@ ok  	github.com/BlaZe08-Dev/Minicloud/tests/faultinject	156.422s
 === RUN   TestAbuse_WorkerResult_RejectedResultBecomesFailedJob/memory
     oversize_worker_test.go:262: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:262: [memory] T+0.10s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:262: [memory] worker log: {"time":"2026-10-31T15:32:00.408371366+05:30","level":"WARN","msg":"coordinator rejected the result as invalid; sending one fallback failure report","job_id":"job_61_19b4db50c3d6","attempt_id":"att_1_65136ab2caeb","status":400,"co
-    oversize_worker_test.go:262: [memory] worker log: {"time":"2026-10-31T15:32:00.409466734+05:30","level":"INFO","msg":"job result committed","job_id":"job_61_19b4db50c3d6","attempt_id":"att_1_65136ab2caeb","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:262: [memory] worker log: {"time":"2026-10-31T15:32:00.410089382+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_61_19b4db50c3d6","attempt_id":"att_1_65136ab2caeb","exit_code":1}
+    oversize_worker_test.go:262: [memory] worker log: {"time":"15:32:00.408371366+05:30","level":"WARN","msg":"coordinator rejected the result as invalid; sending one fallback failure report","job_id":"job_61_19b4db50c3d6","attempt_id":"att_1_65136ab2caeb","status":400,"co
+    oversize_worker_test.go:262: [memory] worker log: {"time":"15:32:00.409466734+05:30","level":"INFO","msg":"job result committed","job_id":"job_61_19b4db50c3d6","attempt_id":"att_1_65136ab2caeb","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:262: [memory] worker log: {"time":"15:32:00.410089382+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_61_19b4db50c3d6","attempt_id":"att_1_65136ab2caeb","exit_code":1}
     oversize_worker_test.go:263: [memory] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="result rejected by coordinator: HTTP 400 INVALID_REQUEST"
     oversize_worker_test.go:263: [memory] final: job FAILED after 0.10s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_RejectedResultBecomesFailedJob/postgres
     oversize_worker_test.go:262: [postgres] T+0.02s job/attempts: QUEUED
     oversize_worker_test.go:262: [postgres] T+0.12s job/attempts: FAILED a1=FAILED
-    oversize_worker_test.go:262: [postgres] worker log: {"time":"2026-10-31T15:32:01.422738242+05:30","level":"WARN","msg":"coordinator rejected the result as invalid; sending one fallback failure report","job_id":"job_62_786354d91e0e","attempt_id":"att_job_62_786354d91e0e_1","status":
-    oversize_worker_test.go:262: [postgres] worker log: {"time":"2026-10-31T15:32:01.435411483+05:30","level":"INFO","msg":"job result committed","job_id":"job_62_786354d91e0e","attempt_id":"att_job_62_786354d91e0e_1","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
-    oversize_worker_test.go:262: [postgres] worker log: {"time":"2026-10-31T15:32:01.436183443+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_62_786354d91e0e","attempt_id":"att_job_62_786354d91e0e_1","exit_code":1}
+    oversize_worker_test.go:262: [postgres] worker log: {"time":"15:32:01.422738242+05:30","level":"WARN","msg":"coordinator rejected the result as invalid; sending one fallback failure report","job_id":"job_62_786354d91e0e","attempt_id":"att_job_62_786354d91e0e_1","status":
+    oversize_worker_test.go:262: [postgres] worker log: {"time":"15:32:01.435411483+05:30","level":"INFO","msg":"job result committed","job_id":"job_62_786354d91e0e","attempt_id":"att_job_62_786354d91e0e_1","final_state":"FAILED","exit_code":1,"error_class":"PERMANENT"}
+    oversize_worker_test.go:262: [postgres] worker log: {"time":"15:32:01.436183443+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_62_786354d91e0e","attempt_id":"att_job_62_786354d91e0e_1","exit_code":1}
     oversize_worker_test.go:263: [postgres] attempt 1: FAILED class=PERMANENT exit=1 output=0 bytes error="result rejected by coordinator: HTTP 400 INVALID_REQUEST"
     oversize_worker_test.go:263: [postgres] final: job FAILED after 0.12s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_WorkerResult_RejectedResultBecomesFailedJob (1.39s)
@@ -416,15 +416,15 @@ ok  	github.com/BlaZe08-Dev/Minicloud/tests/faultinject	156.422s
 === RUN   TestAbuse_WorkerResult_InvalidUTF8ViaBuiltinEcho/memory
     oversize_worker_test.go:284: [memory] T+0.00s job/attempts: QUEUED
     oversize_worker_test.go:284: [memory] T+0.10s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:284: [memory] worker log: {"time":"2026-10-31T15:32:01.797312433+05:30","level":"INFO","msg":"job result committed","job_id":"job_63_62f19e7217e3","attempt_id":"att_1_f045aec34e7b","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:284: [memory] worker log: {"time":"2026-10-31T15:32:01.797725556+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_63_62f19e7217e3","attempt_id":"att_1_f045aec34e7b","exit_code":0}
+    oversize_worker_test.go:284: [memory] worker log: {"time":"15:32:01.797312433+05:30","level":"INFO","msg":"job result committed","job_id":"job_63_62f19e7217e3","attempt_id":"att_1_f045aec34e7b","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:284: [memory] worker log: {"time":"15:32:01.797725556+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_63_62f19e7217e3","attempt_id":"att_1_f045aec34e7b","exit_code":0}
     oversize_worker_test.go:285: [memory] attempt 1: COMPLETED class= exit=0 output=7 bytes error=""
     oversize_worker_test.go:285: [memory] final: job SUCCEEDED after 0.10s, 1 attempt(s), 1 result row(s)
 === RUN   TestAbuse_WorkerResult_InvalidUTF8ViaBuiltinEcho/postgres
     oversize_worker_test.go:284: [postgres] T+0.02s job/attempts: QUEUED
     oversize_worker_test.go:284: [postgres] T+0.13s job/attempts: SUCCEEDED a1=COMPLETED
-    oversize_worker_test.go:284: [postgres] worker log: {"time":"2026-10-31T15:32:02.441616692+05:30","level":"INFO","msg":"job result committed","job_id":"job_64_d171d1e90f17","attempt_id":"att_job_64_d171d1e90f17_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-    oversize_worker_test.go:284: [postgres] worker log: {"time":"2026-10-31T15:32:02.44205655+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_64_d171d1e90f17","attempt_id":"att_job_64_d171d1e90f17_1","exit_code":0}
+    oversize_worker_test.go:284: [postgres] worker log: {"time":"15:32:02.441616692+05:30","level":"INFO","msg":"job result committed","job_id":"job_64_d171d1e90f17","attempt_id":"att_job_64_d171d1e90f17_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+    oversize_worker_test.go:284: [postgres] worker log: {"time":"15:32:02.44205655+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_64_d171d1e90f17","attempt_id":"att_job_64_d171d1e90f17_1","exit_code":0}
     oversize_worker_test.go:285: [postgres] attempt 1: COMPLETED class= exit=0 output=7 bytes error=""
     oversize_worker_test.go:285: [postgres] final: job SUCCEEDED after 0.13s, 1 attempt(s), 1 result row(s)
 --- PASS: TestAbuse_WorkerResult_InvalidUTF8ViaBuiltinEcho (0.98s)

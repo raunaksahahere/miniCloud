@@ -1,5 +1,5 @@
---- /home/blazeee/MiniCloud-claude/internal/scheduler/round_robin_rule.go	2026-10-31 14:19:50.624944762 +0530
-+++ -	2026-10-31 14:19:51.137501725 +0530
+--- /home/blazeee/MiniCloud-claude/internal/scheduler/round_robin_rule.go
++++ -
 @@ -38,6 +38,7 @@
  // new cursor for that type. It reports false, and leaves the cursor unchanged, when there are no
  // candidates.

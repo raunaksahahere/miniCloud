@@ -1,7 +1,6 @@
 Task: P4-08b fix round 2 (audit of tip 46ca30a, verdict CHANGES REQUIRED)
 Branch: agent/claude/P4-08b
 Work tip (last commit before this report): 20e6c18
-Date: 2026-10-31
 
 I read the audit on `origin/agent/claude/P4-08b-review` (`docs/agents/reviews/P4-08b.md` and the `audit_probe_*.go.txt` files on that branch) without merging, cherry-picking or copying anything from it. I rewrote the probes I adopted as real tests in `internal/`. Evidence label: **executed** for every result below, unless a line says otherwise.
 
