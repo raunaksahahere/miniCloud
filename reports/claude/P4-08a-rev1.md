@@ -1,8 +1,7 @@
 Task: P4-08a revision 1, orchestrator review of ADR-0017 (items R1 to R7)
 Branch: agent/claude/P4-08a (revision 0 at 428032e)
-Date: 2026-10-31
 
-Design only. Edited: `docs/adr/0017-assignment-round-robin.md` and this report. No production code, test code, migration file, or `tests/docs/citation_allowlist.txt` change. No docker commands. The ADR now has status "Proposed, orchestrator answers recorded (revision 1, 2026-10-31)". Section 9 of the ADR is the traceability record for these changes, with the same items as this report.
+Design only. Edited: `docs/adr/0017-assignment-round-robin.md` and this report. No production code, test code, migration file, or `tests/docs/citation_allowlist.txt` change. No docker commands. The ADR now has status "Proposed, orchestrator answers recorded (revision 1)". Section 9 of the ADR is the traceability record for these changes, with the same items as this report.
 
 **Verification status.** Nothing was executed except `make test-docs`, which exits 0 (`ok github.com/BlaZe08-Dev/Minicloud/tests/docs`). Every current-behaviour claim is labelled `confirmed by code reading` or `inferred` in the ADR's evidence table. New facts from this round are C16 to C21 (worker poll constants, jitter range, HTTP client timeout, `task_type` index coverage, `not_before`, and the phase-4 plan wording).
 

@@ -1,7 +1,6 @@
 Task: P4-08a revision 2, orchestrator items N1 to N5 on ADR-0017, and a re-sweep of Sections 5.3, 6.3 and 7
 Branch: agent/claude/P4-08a
 Work tip (last commit before this report): 7f7535965a8a8290dd048446250d5b125acc31e0
-Date: 2026-10-31
 
 Design only. Edited: `docs/adr/0017-assignment-round-robin.md` and this report. No code, no tests, no migration. No PR, no merge.
 
