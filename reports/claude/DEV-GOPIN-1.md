@@ -1,7 +1,6 @@
 Task: DEV-GOPIN-1 (quality gate refuses the wrong Go version; tooling only)
 Branch: agent/claude/DEV-GOPIN-1
 Work tip (last commit before this report): 9ee7099
-Date: 2026-11-29
 
 # DEV-GOPIN-1 final report
 
@@ -85,7 +84,6 @@ GATE FAILED (full log: .gate.log)
 # Fix round 1
 
 Work tip (last commit before this report): 688dbb7
-Date: 2026-11-29
 
 ## Change
 - F-01 (Minor, from orchestrator review of 0537814): a GOTOOLCHAIN value other than `local`
