@@ -1,7 +1,6 @@
 Task: P4-08c fix round 1 (orchestrator review of tip 1a236f7)
 Branch: agent/claude/P4-08c
 Work tip (last commit before this report): 49a9bb8
-Date: 2026-10-31
 
 ## Status per item
 

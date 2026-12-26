@@ -1,7 +1,6 @@
 Task: P4-08c audit (ADR-0017 slice 5b, builder tip 8a2ce99)
 Branch: agent/claude/P4-08c-review
 Work tip (last commit before this report): 39352c9
-Date: 2026-10-31
 
 ## Verdict: CHANGES REQUIRED
 
