@@ -1,7 +1,6 @@
 Task: GO-127-AUDIT (independent audit of the Go 1.27.4 move)
 Branch: agent/gemini/GO-127-audit
 Work tip (last commit before this report): 9798ffd (work up to 1e38691)
-Date: 2026-11-30
 
 # GO-127 Independent Audit
 
@@ -92,7 +91,7 @@ No vulnerabilities found.
 - `grep -rn "golang.org/x/crypto" go.mod go.sum internal/ cmd/ tests/`: no references.
 
 ### 10. ADR-0009 amendment (read)
-`docs/adr/0009-postgres-persistence-and-driver.md:91-98` adds `## Amendment 2026-11-30: Go 1.27.4 (GO-127) [Proposed]` with `Status: Proposed`, leaving lines 1-90 untouched.
+`docs/adr/0009-postgres-persistence-and-driver.md:91-98` adds `## Amendment: Go 1.27.4 (GO-127) [Proposed]` with `Status: Proposed`, leaving lines 1-90 untouched.
 
 ### 11. Stale text for the next task (do not fix here)
 - `docs/post-v1/CURRENT_BASELINE.md:14`: `Go version declared in go.mod: 1.22.2`
