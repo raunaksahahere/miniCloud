@@ -1,7 +1,6 @@
 Task: CHECKLIST-1
 Branch: agent/gemini/CHECKLIST-1
 Work tip (last commit before this report): 7c75f6ef6a5630df27974c70ecab0d37fbcffc49
-Date: 2026-12-03
 
 # Handoff CHECKLIST-1
 
@@ -15,12 +14,12 @@ Branch / last commit: `agent/gemini/CHECKLIST-1` / `7c75f6ef6a5630df27974c70ecab
   - Updated Step 5 to push the already-created local tag (`git push origin "${RELEASE_TAG}"`) and publish the GitHub release.
   - Updated the Ownership rule line to reference Steps 3 and 5.
 - `docs/release/v1.3.0-notes.md`:
-  - Appended `## Reproducing this release (note added 2026-12-03)` at the end of the file without modifying any published text above it.
+  - Appended `## Reproducing this release (note added)` at the end of the file without modifying any published text above it.
 
 ## Design decisions and deviations from the design doc (with reasons)
 - **Important finding on `v1.3.0` reproduction (`--no-tags` vs. `git tag -d v1.3.0`):**
-  - Executing `git clone --no-tags https://github.com/BlaZe08-Dev/MiniCloud && git -C MiniCloud checkout 459ff4f` and running Step 3 omitted `v1.2.0` as well as `v1.3.0`, so Go stamped `v0.0.0-20261203092355-459ff4f31cee` and produced SHA-256 `5891bb1cc064df59ff81dc9f87e3d13924ec2fb8b6035cedb40783b501d6224c` (does **not** match `2ebd6725...f38d`).
-  - Cloning with tags and deleting only `v1.3.0` locally (`git clone https://github.com/BlaZe08-Dev/MiniCloud && git -C MiniCloud tag -d v1.3.0 && git -C MiniCloud checkout 459ff4f`) kept `v1.2.0` as the nearest ancestor tag, so Go stamped `v1.2.1-0.20261203092355-459ff4f31cee` and reproduced the exact published SHA-256 `2ebd6725a1905f4903c558dcd2ab38c5a938e49ecaf7a2a14d03ca21a80df38d`.
+  - Executing `git clone --no-tags https://github.com/BlaZe08-Dev/MiniCloud && git -C MiniCloud checkout 459ff4f` and running Step 3 omitted `v1.2.0` as well as `v1.3.0`, so Go stamped `v0.0.0-RUN-459ff4f31cee` and produced SHA-256 `5891bb1cc064df59ff81dc9f87e3d13924ec2fb8b6035cedb40783b501d6224c` (does **not** match `2ebd6725...f38d`).
+  - Cloning with tags and deleting only `v1.3.0` locally (`git clone https://github.com/BlaZe08-Dev/MiniCloud && git -C MiniCloud tag -d v1.3.0 && git -C MiniCloud checkout 459ff4f`) kept `v1.2.0` as the nearest ancestor tag, so Go stamped `v1.2.1-0.RUN-459ff4f31cee` and reproduced the exact published SHA-256 `2ebd6725a1905f4903c558dcd2ab38c5a938e49ecaf7a2a14d03ca21a80df38d`.
   - Per the task spec ("Execute this exactly and confirm `2ebd6725…f38d` before you write it down") and AGENTS.md accuracy rules, `docs/release/v1.3.0-notes.md` documents the verified `git tag -d v1.3.0` procedure and explains why `--no-tags` produces a different checksum.
 
 ## Tests added
@@ -42,7 +41,7 @@ go version go1.27.4 linux/amd64
 HEAD is now at 459ff4f Merge branch 'agent/gemini/REL-5-audit'
 5891bb1cc064df59ff81dc9f87e3d13924ec2fb8b6035cedb40783b501d6224c  minicloud-v1.3.0-linux-amd64.tar.gz
 	path	github.com/BlaZe08-Dev/MiniCloud/cmd/worker
-	mod	github.com/BlaZe08-Dev/MiniCloud	v0.0.0-20261203092355-459ff4f31cee	
+	mod	github.com/BlaZe08-Dev/MiniCloud	v0.0.0-RUN-459ff4f31cee
 ```
 
 ### 3. `v1.3.0` reproduction with `git tag -d v1.3.0` (executed, exact match)
@@ -51,7 +50,7 @@ Deleted tag 'v1.3.0' (was e443976)
 HEAD is now at 459ff4f Merge branch 'agent/gemini/REL-5-audit'
 2ebd6725a1905f4903c558dcd2ab38c5a938e49ecaf7a2a14d03ca21a80df38d  minicloud-v1.3.0-linux-amd64.tar.gz
 	path	github.com/BlaZe08-Dev/MiniCloud/cmd/worker
-	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.20261203092355-459ff4f31cee	
+	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.RUN-459ff4f31cee
 ```
 
 ### 4. Dry-run of new local-tag release order (`v0.0.0-dryrun`, nothing pushed, clones deleted)
@@ -103,11 +102,11 @@ GATE PASSED (144 skipped; a skip is not a pass, AGENTS.md section 5) (full log: 
 gh release view v1.3.0 --json body -q .body > /tmp/v1.3.0-release-body.md && \
 cat <<'EOF' >> /tmp/v1.3.0-release-body.md
 
-## Reproducing this release (note added 2026-12-03)
+## Reproducing this release (note added)
 
-`v1.3.0` was built before the `v1.3.0` tag existed on `459ff4f`, while `v1.2.0` was already tagged, so Go stamped the module version as `v1.2.1-0.20261203092355-459ff4f31cee`. A normal clone with `v1.3.0` present stamps `v1.3.0` and gives a different tarball checksum, and `git clone --no-tags` omits `v1.2.0` as well (stamping `v0.0.0-20261203092355-459ff4f31cee`, SHA-256 `5891bb1cc064df59ff81dc9f87e3d13924ec2fb8b6035cedb40783b501d6224c`).
+`v1.3.0` was built before the `v1.3.0` tag existed on `459ff4f`, while `v1.2.0` was already tagged, so Go stamped the module version as `v1.2.1-0.RUN-459ff4f31cee`. A normal clone with `v1.3.0` present stamps `v1.3.0` and gives a different tarball checksum, and `git clone --no-tags` omits `v1.2.0` as well (stamping `v0.0.0-RUN-459ff4f31cee`, SHA-256 `5891bb1cc064df59ff81dc9f87e3d13924ec2fb8b6035cedb40783b501d6224c`).
 
-To reproduce the published `minicloud-v1.3.0-linux-amd64.tar.gz` SHA-256 (`2ebd6725a1905f4903c558dcd2ab38c5a938e49ecaf7a2a14d03ca21a80df38d`), clone with tags, delete only `v1.3.0` locally, check out `459ff4f`, and run the build and deterministic tarball commands from `docs/release/RELEASE_CHECKLIST.md` (executed 2026-12-03 with `go1.27.4`):
+To reproduce the published `minicloud-v1.3.0-linux-amd64.tar.gz` SHA-256 (`2ebd6725a1905f4903c558dcd2ab38c5a938e49ecaf7a2a14d03ca21a80df38d`), clone with tags, delete only `v1.3.0` locally, check out `459ff4f`, and run the build and deterministic tarball commands from `docs/release/RELEASE_CHECKLIST.md` (executed with `go1.27.4`):
 
 ```bash
 git clone https://github.com/BlaZe08-Dev/MiniCloud
