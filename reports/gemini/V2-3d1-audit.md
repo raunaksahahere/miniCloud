@@ -1,7 +1,6 @@
 Task: V2-3d1 audit (ADR-0023 slice 4: decline in storage)
 Branch: agent/gemini/V2-3d1-audit
 Work tip (last commit before this report): dae2382
-Date: 2026-12-06
 
 # Review V2-3d1
 
