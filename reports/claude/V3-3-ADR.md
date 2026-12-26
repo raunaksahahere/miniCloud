@@ -1,7 +1,6 @@
 Task: V3-3-ADR
 Branch: agent/claude/V3-3-ADR
 Work tip (last commit before this report): 9fccfc1
-Date: 2026-12-16
 
 # Handoff V3-3-ADR
 
@@ -92,7 +91,7 @@ Security review:
 Branch `agent/claude/V3-3-ADR`. Merged `origin/agent/gemini/V3-3-ADR-audit` (fast-forward to `046aeea`), then `origin/main` (already up to date). Docs only, no Go code.
 
 What changed in `docs/adr/0026-node-agent-evolution.md`:
-- Status **Accepted** (2026-12-16). Owner answers recorded in Section 15 as "Owner answer, 2026-12-16", by meaning: OD-20 A (one identity per process, several processes per machine), OD-47 B (minimal scope plus capability refresh without restart), OD-48 B (old workers refused in `on`, plus a diagnostic log line), OD-49 A (coordinator-side drain, admin command, `on` only), OD-50 B (drain survives re-registration; only `undrain` clears it), OD-51 A (drain first, no adoption). Every section that said "depends on OD-n" or "unless OD-n B" now cites the answer as `[Decided: owner OD-n]`. New label `[Decided: owner OD-n]`. Section 16 still lists the open items (OD-07 closure via AM-2, OD-25, G5 cost, `off` after V3-4, the new placeholder numbers).
+- Status **Accepted**. Owner answers recorded in Section 15 as "Owner answer, ", by meaning: OD-20 A (one identity per process, several processes per machine), OD-47 B (minimal scope plus capability refresh without restart), OD-48 B (old workers refused in `on`, plus a diagnostic log line), OD-49 A (coordinator-side drain, admin command, `on` only), OD-50 B (drain survives re-registration; only `undrain` clears it), OD-51 A (drain first, no adoption). Every section that said "depends on OD-n" or "unless OD-n B" now cites the answer as `[Decided: owner OD-n]`. New label `[Decided: owner OD-n]`. Section 16 still lists the open items (OD-07 closure via AM-2, OD-25, G5 cost, `off` after V3-4, the new placeholder numbers).
 - Section 3.2: capability refresh (G6) moved from "Later" to "V3-3". G6 row points to Section 8a and slice V3-3c2.
 - New **Section 8a, capability refresh** (Proposed unless it cites code):
   - Hazard found (confirmed by code reading): `SelfCheck` calls `ReapStartup` as item 8 (`internal/executor/container/selfcheck.go:95`), which removes every managed container with this worker ID (`internal/executor/container/reaper.go:82`, `:98`). Re-running `SelfCheck` as-is on a timer would remove the agent's own running containers. The refresh therefore runs items 1 to 7 only. The one exception is the first passing check of a process that has never advertised `container`, because no container attempt of that process can exist yet.
