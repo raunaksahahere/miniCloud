@@ -1,6 +1,6 @@
 # MiniCloud Release Checklist
 
-This checklist documents the procedure for producing official MiniCloud releases. These release steps are labelled **[Decided]** by the `v1.1.0` release (2026-11-20), formalizing the procedure, build flags, and packaging conventions from verified release facts.
+This checklist documents the procedure for producing official MiniCloud releases. These release steps are labelled **[Decided]** by the `v1.1.0` release, formalizing the procedure, build flags, and packaging conventions from verified release facts.
 
 > **Ownership rule:** Only the repository owner executes tags and GitHub releases (Steps 3 and 5). Agents and the orchestrator never tag a commit or publish a release.
 
@@ -38,10 +38,10 @@ This checklist documents the procedure for producing official MiniCloud releases
    - `make gate` prints the top-level `PASS`/`SKIP`/`FAIL` counts; for the database targets, count top-level lines starting with `--- PASS`, `--- SKIP`, and `--- FAIL`.
 3. **Run schema compatibility check (when the schema version increased):**
    - For a release whose schema version is higher than the latest released tag's, run `make test-compat COMPAT_TAG=<latest release>` (in the same subshell with an idle agent's `MINICLOUD_TEST_DATABASE_URL`) and record the result.
-   - The check runs without authentication. **`v1.4.0` has no authentication and no TLS, and ignores `MINICLOUD_AUTH_MODE=on`:** started with today's settings it serves plain HTTP to anyone who reaches the port (checked on loopback, `docs/runs/2026-12-23-v3-gate-g1.md`). Before a rollback to `v1.4.0`, set `MINICLOUD_HTTP_ADDR=127.0.0.1:8080`; remote workers and clients then stay disconnected until the upgrade is repeated. Say this in the release notes.
+   - The check runs without authentication. **`v1.4.0` has no authentication and no TLS, and ignores `MINICLOUD_AUTH_MODE=on`:** started with today's settings it serves plain HTTP to anyone who reaches the port (checked on loopback, `docs/runs/v3-gate-g1.md`). Before a rollback to `v1.4.0`, set `MINICLOUD_HTTP_ADDR=127.0.0.1:8080`; remote workers and clients then stay disconnected until the upgrade is repeated. Say this in the release notes.
 4. **Run the restore drill (when the release adds a migration, and at least every 3 months):**
    - Follow `docs/runbooks/restore.md` Part A with a real dump and record it in `docs/runs/<date>-restore-drill.md` (ADR-0028 Section 4.5).
-   - A recorded drill counts for the release if no migration was added after it and it is less than 3 months old. For `v1.5.0`, `docs/runs/2026-12-23-restore-drill.md` (schema 17) counts as long as no migration after `000017` is merged.
+   - A recorded drill counts for the release if no migration was added after it and it is less than 3 months old. For `v1.5.0`, `docs/runs/restore-drill-initial.md` (schema 17) counts as long as no migration after `000017` is merged.
 5. **Upgrade both laptops to the release commit and do the short check (owner):**
    - Take a backup first (`docs/runbooks/backup.md` Part 5). Coordinator and local worker: `docs/runbooks/coordinator.md` Section 6. Remote worker: `docs/runbooks/remote-worker.md` Part 3 (drain, replace, undrain).
    - Short check: one job succeeds on each machine; turn Wi-Fi on the second machine off and on once, and its worker is `HEALTHY` again; the coordinator log has no `connection closed by the per-address limits` line for that machine's address.

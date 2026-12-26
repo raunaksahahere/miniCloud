@@ -1,6 +1,6 @@
-# Restore drill run, 2026-12-23 (V3-5f)
+# Restore drill run (V3-5f)
 
-Recorded by task `V3-5-run-records` (Gemini) from the owner's terminal output on 2026-12-23 (IST). Only facts observed in that output are recorded here; anything not present is marked **not recorded**. Evidence labels follow `AGENTS.md` Section 2.
+Recorded by task `V3-5-run-records` (Gemini) from the owner's terminal output (IST). Only facts observed in that output are recorded here; anything not present is marked **not recorded**. Evidence labels follow `AGENTS.md` Section 2.
 
 **Scope:** Part A of [the restore runbook](../runbooks/restore.md) (`scripts/restore-drill.sh --serve --no-counts`) using the newest archived dump copied back from Mint. **Not run:** Parts B to D (real restore, lost admin token G1, and new-machine setup timing).
 
@@ -8,7 +8,7 @@ Recorded by task `V3-5-run-records` (Gemini) from the owner's terminal output on
 
 | Step | What it measured | Result | Label |
 |---|---|---|---|
-| Copy from Mint (`archive/`) | `minicloud-20261223T130427Z-schema17.dump` (`55338` bytes) + `.sha256` copied back | 3.2 s (including typed SSH password) | executed |
+| Copy from Mint (`archive/`) | `minicloud-130427Z-schema17.dump` (`55338` bytes) + `.sha256` copied back | 3.2 s (including typed SSH password) | executed |
 | `restore-drill.sh --serve --no-counts` (at `8a49a38`) | `copy+checksum` 0.048 s, `start` 2.624 s, `pg_restore` 0.359 s, `checks` 0.441 s, `serve` 0.702 s | **PASS**, total **4.176 s** | executed |
 | Cleanup | Drill container and drill directory after run | No container left, empty drill directory | executed |
 
@@ -37,4 +37,4 @@ Restored table counts:
 ## Not recorded / not run
 
 - **Not run:** Parts B, C, and D of `docs/runbooks/restore.md` (real live database replacement, break-glass admin token recovery, and full new-machine setup timing).
-- **Not recorded:** exact `sha256` digest of `minicloud-20261223T130427Z-schema17.dump`, and the exact wall-clock start/end seconds of the `restore-drill.sh` invocation.
+- **Not recorded:** exact `sha256` digest of `minicloud-130427Z-schema17.dump`, and the exact wall-clock start/end seconds of the `restore-drill.sh` invocation.

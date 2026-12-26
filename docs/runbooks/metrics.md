@@ -6,7 +6,7 @@ The coordinator exposes `GET /metrics` on its existing HTTPS listener (`8443`), 
 
 - **Generic:** the `GET /metrics` endpoint and `metrics:read` scope (implemented in `V3-5c`).
 - **Owner setup:** installing Prometheus on Mint, storing the `metrics:read` token, and binding the Prometheus UI to Mint's Tailscale address (`100.86.149.114:9090`).
-- **Status:** Kolkata setup and `up == 1` verified on 2026-12-23 ([two-place run record](../runs/2026-12-23-two-places.md)). `[Not run: Durgapur scrape over Tailscale.]`
+- **Status:** Kolkata setup and `up == 1` verified ([two-place run record](../runs/two-places.md)). `[Not run: Durgapur scrape over Tailscale.]`
 
 ---
 
@@ -98,6 +98,6 @@ sudo systemctl status prometheus --no-pager
 
 ## 4. Verify and expected behaviour
 
-- **From Zorin (machine 1)** (verified in Kolkata on 2026-12-23: `up` = 1, targets `UP`, scrape 55 ms): open `http://100.86.149.114:9090` in a browser and check **Status -> Targets**: `minicloud-coordinator` should show `UP` (`up == 1`).
+- **From Zorin (machine 1)** (verified in Kolkata: `up` = 1, targets `UP`, scrape 55 ms): open `http://100.86.149.114:9090` in a browser and check **Status -> Targets**: `minicloud-coordinator` should show `UP` (`up == 1`).
 - **Zorin off or asleep is normal:** `up == 0` and graphs have gaps. There is **no Alertmanager and no alert rules in V3-5**. If alert rules are added later, gate every rule on `up == 1` so a sleeping laptop never fires false alerts.
 - **Token rotation:** when the 90-day (`2160h`) token nears expiry, create a new one on Zorin (`mc admin token create --client prometheus --expires 2160h`), overwrite `/etc/prometheus/minicloud/metrics.tok` (`0600`), and `sudo systemctl reload prometheus` (or `restart`).

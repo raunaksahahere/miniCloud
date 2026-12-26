@@ -1,7 +1,7 @@
 # ADR 0010: Database Migrations Policy and Runner Architecture
 
 ## Status
-Accepted by Owner (2026-10-20, with Advisory Lock Correction)
+Accepted by Owner (with Advisory Lock Correction)
 
 ## Context
 As MiniCloud introduces durable PostgreSQL storage in Phase 3, the database schema must evolve predictably across development, testing, and multi-version production deployments.

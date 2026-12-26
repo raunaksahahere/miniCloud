@@ -1,4 +1,4 @@
-Moved from the README by README-1 (2026-12-03).
+Moved from the README by README-1.
 
 # MiniCloud Quick Start
 
@@ -95,8 +95,8 @@ Job Details:
   Task:         echo
   State:        SUCCEEDED
   Attempt ID:   att_1_46ceaa3f05b8
-  Created At:   2026-10-28T11:47:14Z
-  Updated At:   2026-10-28T11:47:14Z
+  Created At:   11:47:14Z
+  Updated At:   11:47:14Z
   Result:
     Exit Code:  0
     Output:     {"echo":{"message":"hello minicloud"}}

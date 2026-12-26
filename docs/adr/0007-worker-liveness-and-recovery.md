@@ -1,7 +1,7 @@
 # ADR 0007: Worker Liveness Tracking, Reaper Loop, and Failure Recovery
 
 ## Status
-Accepted (2026-10-20)
+Accepted
 
 ## Context
 In MiniCloud V1, workers are autonomous, independent processes communicating with the coordinator strictly over HTTP. When a worker process fails abruptly (such as an unhandled panic, OOM termination, or host failure) or suffers a network partition, the coordinator must detect the absence of liveness telemetry and cease dispatching new work to that node.

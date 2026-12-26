@@ -1,4 +1,4 @@
-# Gate blocker runs, 2026-12-23 (V3-GATE-G1)
+# Gate blocker runs (V3-GATE-G1)
 
 Run by Claude Code on Zorin. All times are IST. Every result here is **executed** unless it says otherwise. The owner's database and the coordinator on port 8443 were not touched.
 

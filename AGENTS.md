@@ -59,9 +59,9 @@ working code. Major changes are designed and reviewed before they are built.
   interfaces with no in-process assumptions.
 - Compatibility: additive-only changes within the `/v1` API; forward-only migrations
   (ADR-0010); tests protect architectural invariants.
-  Exception (owner decision for OD-28, 2026-12-01; ADR-0004 amendment): a field that `docs/protocol.md` never documented and that exposes internal security material may be removed from `/v1` responses, only with an owner decision in an ADR, a CHANGELOG "Behaviour change" entry and proof that first-party clients don't read it; `lease_token_hash` is the only recorded case.
-  Exception (owner decision for OD-27, 2026-12-02; ADR-0004 amendment): `/v1` may reject a request body that is not exactly one JSON value with unique member names (trailing data, duplicate names including names equal under the existing case-insensitive matching, or trailing content past the body limit), only with an owner decision in an ADR and a CHANGELOG "Behaviour change" entry; no other request that is valid today may start failing.
-  Exception (owner decision 2026-12-03, ADR-0004 amendment): `POST /v1/jobs` may reject a body containing invalid UTF-8 (which RFC 8259 does not allow), only with an ADR record and a CHANGELOG "Behaviour change" entry; other endpoints keep replacing invalid UTF-8 with U+FFFD.
+  Exception (owner decision for OD-28; ADR-0004 amendment): a field that `docs/protocol.md` never documented and that exposes internal security material may be removed from `/v1` responses, only with an owner decision in an ADR, a CHANGELOG "Behaviour change" entry and proof that first-party clients don't read it; `lease_token_hash` is the only recorded case.
+  Exception (owner decision for OD-27; ADR-0004 amendment): `/v1` may reject a request body that is not exactly one JSON value with unique member names (trailing data, duplicate names including names equal under the existing case-insensitive matching, or trailing content past the body limit), only with an owner decision in an ADR and a CHANGELOG "Behaviour change" entry; no other request that is valid today may start failing.
+  Exception (owner decision, ADR-0004 amendment): `POST /v1/jobs` may reject a body containing invalid UTF-8 (which RFC 8259 does not allow), only with an ADR record and a CHANGELOG "Behaviour change" entry; other endpoints keep replacing invalid UTF-8 with U+FFFD.
 - No new dependency without explicit owner approval and an ADR (pgx was approved in
   ADR-0009; Redis client is a V2 decision).
 - Kubernetes and multi-tenancy stay prohibited. Consensus/Raft/Paxos stays deferred
@@ -182,7 +182,7 @@ correction. Do not silently choose one.
   not a passed test: report PASS, SKIP and FAIL counts separately.
 
 ### Heavy runs (one at a time)
-*(Decided: orchestrator, 2026-12-08)*
+*(Decided: orchestrator)*
 - Every heavy command runs under one shared lock so agents on this machine never run two
   at once: `flock ~/.minicloud-heavy.lock <command>`. Take the lock per command, never
   around a batch or a script.
@@ -230,7 +230,7 @@ To wait for a background command, wait on that job itself (its PID or the tool's
 - **Claude Code builds complex and hard tasks**: state machines, concurrency, locking
   and transactions, migrations and repository code, lease/retry/cancellation logic,
   recovery paths, schedulers, and anything touching shared touch points. *(Decided:
-  owner, 2026-12-08: back to one Claude Code builder plus Gemini; `claude2`
+  owner: back to one Claude Code builder plus Gemini; `claude2`
   worktree and database removed.)*
 - **Gemini builds the other tasks**: small isolated packages, validation and limits,
   CLI and config plumbing, docs updates, extra test cases for an already-designed
@@ -246,10 +246,10 @@ To wait for a background command, wait on that job itself (its PID or the tool's
    changes architecture, stop and ask before building.
 1. **Spec**: the orchestrator writes the task spec (goal, acceptance criteria, owned
    files, out of scope, builder, auditor, migration number if any) and the task entry
-   in `docs/agents/TASKS.md`. Since 2026-11-29 the owner keeps task specs and decision
+   in `docs/agents/TASKS.md`. The owner keeps task specs and decision
    logs private: they are not committed, and the committed record is the task entry
    plus the reports below. **Parallel `docs/agents/TASKS.md` rule** (Decided:
-   orchestrator, 2026-12-08): add new rows only at the END of a table and new entries
+   orchestrator): add new rows only at the END of a table and new entries
    only at the END of their section; never reorder or reflow other rows. When a merge
    conflicts in `docs/agents/TASKS.md`, keep both sides and change nothing else.
 2. **Build**: the Builder works on `agent/<builder>/<task-id>`, commits small, runs the
@@ -272,7 +272,7 @@ To wait for a background command, wait on that job itself (its PID or the tool's
 
 ## 8. Report formats
 
-Since 2026-11-29 handoffs and reviews are written into the report files below (the
+Handoffs and reviews are written into the report files below (the
 report file rule), not into `docs/agents/handoffs/` or `docs/agents/reviews/`; the
 files already there are historical. The formats are unchanged.
 

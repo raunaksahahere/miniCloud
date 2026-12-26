@@ -97,7 +97,7 @@ Read-only analysis can have a less restrictive policy once identity and workspac
 
 ## AI noise controls (proposed)
 
-Status: the table mixes labels on purpose. [Decided] rows cite their source; [Proposed] rows need an ADR and owner approval. Nothing here is implemented. Recorded by PV-02 (owner question of 2026-11-17). Pipeline: [`INTELLIGENCE_DISPATCHER.md`](INTELLIGENCE_DISPATCHER.md) section "Validation pipeline (proposed)".
+Status: the table mixes labels on purpose. [Decided] rows cite their source; [Proposed] rows need an ADR and owner approval. Nothing here is implemented. Recorded by PV-02 (owner question). Pipeline: [`INTELLIGENCE_DISPATCHER.md`](INTELLIGENCE_DISPATCHER.md) section "Validation pipeline (proposed)".
 
 | Problem | Control | Label |
 |---|---|---|

@@ -2,9 +2,9 @@
 
 ## Status
 
-**Accepted (2026-12-14; design only, not implemented).** Proposed by task V3-2-ADR (branch `agent/claude/V3-2-ADR`, based on `origin/main` at `9b07890`), audited by Gemini (V3-2-ADR-audit), owner answers recorded by task V3-2-ACCEPT. Builder: Claude Code. Auditor: Gemini.
+**Accepted (design only, not implemented).** Proposed by task V3-2-ADR (branch `agent/claude/V3-2-ADR`, based on `origin/main` at `9b07890`), audited by Gemini (V3-2-ADR-audit), owner answers recorded by task V3-2-ACCEPT. Builder: Claude Code. Auditor: Gemini.
 
-Owner answers (Decided, owner, 2026-12-14; Section 16):
+Owner answers (Decided, owner; Section 16):
 
 | OD | Answer |
 |---|---|
@@ -30,7 +30,7 @@ Builds on [ADR 0002](0002-go-stdlib-http-for-initial-api.md) (stdlib first), [AD
 - **[Decided: source]**: an accepted ADR, `AGENTS.md`, or merged code on `origin/main` at `9b07890` (confirmed by code reading).
 - **[Proposed]**: this ADR's design choice, accepted with the ADR but not itself an owner answer; the implementing slice may refine it and records any change in its report.
 - **[Proposed; placeholder]**: a number chosen for the design, not measured. It must be confirmed or measured before it is relied on.
-- **[Decided: owner OD-n X]**: the owner's answer X to question OD-n, 2026-12-14 (Section 16).
+- **[Decided: owner OD-n X]**: the owner's answer X to question OD-n, (Section 16).
 - A label on the first line of a section or table covers every statement in it that has no label of its own.
 
 No number in this ADR is a measurement.
@@ -547,11 +547,11 @@ Order: a, then b and d in either order, then c, then e and f, then g, then h. V3
 
 ## 16. Owner questions
 
-Numbers OD-37 to OD-46 (OD-36 was the last used on `origin/main` at `9b07890`). All answered by the owner on 2026-12-14; the options are kept as they were asked. A recommendation the owner did not take is marked "(not taken)".
+Numbers OD-37 to OD-46 (OD-36 was the last used on `origin/main` at `9b07890`). All answered by the owner; the options are kept as they were asked. A recommendation the owner did not take is marked "(not taken)".
 
 ### OD-37: How API clients authenticate
 
-**Decided (owner, 2026-12-14): A.**
+**Decided (owner): A.**
 
 - **A. Bearer tokens.** `mc` sends `Authorization: Bearer mct_...`; example: `MINICLOUD_TOKEN_FILE=~/.config/minicloud/token mc submit echo ...`. Consequence: simple to create, revoke and use from any language; a stolen token works from anywhere until revoked or expired.
 - **B. Client certificates (mTLS) for clients too.** Example: `mc --cert me.crt --key me.key submit ...`, issued by `coordinator ca issue-client alice`. Consequence: the key cannot be replayed from a log line; every client needs certificate handling, which is heavy for scripts and a future SDK.
@@ -561,7 +561,7 @@ Recommendation: **A**. It is what the roadmap names ("API token authentication")
 
 ### OD-38: Who issues certificates
 
-**Decided (owner, 2026-12-14): C.**
+**Decided (owner): C.**
 
 - **A. MiniCloud CA for everything.** `coordinator ca init` makes the CA; it signs the server and all node certificates. Consequence: one command sets everything up; the CA key is one more secret on the coordinator machine.
 - **B. Owner-provided certificates only.** The owner runs their own CA (for example `openssl` or `step-ca`) and gives the coordinator server and node certificates. Consequence: no CA key in MiniCloud; enrollment cannot sign CSRs, so OD-39 A is impossible and every node needs a hand-made certificate.
@@ -571,7 +571,7 @@ Recommendation: **C**. It keeps automated enrollment and lets the owner use anot
 
 ### OD-39: How a worker enrolls the first time
 
-**Decided (owner, 2026-12-14): D.**
+**Decided (owner): D.**
 
 - **A. One-time enrollment token.** Admin runs `mc admin enroll-token create --expires 1h`, copies it to the machine, `worker enroll --token-file t`. Consequence: one step, no waiting; whoever holds the token within its hour can enroll a node.
 - **B. Owner approval.** The worker sends a CSR, it waits as pending; the admin compares the shown fingerprint and runs `mc admin node approve <uuid>`. Consequence: a human checks every node; enrollment blocks until then, and the fingerprint comparison is only as good as the owner's attention.
@@ -582,7 +582,7 @@ Recommendation (not taken): **A**. For a solo owner the token is created and use
 
 ### OD-40: Does plain-HTTP, unauthenticated local mode stay
 
-**Decided (owner, 2026-12-14): A.**
+**Decided (owner): A.**
 
 - **A. `off` stays, loopback only.** `MINICLOUD_AUTH_MODE=off` with `MINICLOUD_HTTP_ADDR=0.0.0.0:8080` refuses to start. Consequence: development and every current test keep working; the only unauthenticated setup is the one SEC-004 already accepts; anyone who today binds a non-loopback address without auth must switch to `on`.
 - **B. `off` stays, any address.** As today. Consequence: no behaviour change; a remote, unauthenticated coordinator stays one setting away.
@@ -592,7 +592,7 @@ Recommendation: **A**. It removes the dangerous combination without breaking dev
 
 ### OD-41: Who may run container jobs after V3-2
 
-**Decided (owner, 2026-12-14): B.**
+**Decided (owner): B.**
 
 - **A. Admin clients only.** Example: only the bootstrap admin token can submit `task_type: container`. Consequence: narrowest; scripts need an admin token, which can also revoke and enroll.
 - **B. Any client explicitly granted `container:submit`.** Example: `mc admin client create ci --scopes jobs:submit,jobs:read,container:submit`. Consequence: least privilege per client; the grant is an audited admin action.
@@ -602,7 +602,7 @@ Recommendation: **B**. Containers are designed for hostile workloads (ADR-0024 S
 
 ### OD-42: Default token expiry
 
-**Decided (owner, 2026-12-14): A.**
+**Decided (owner): A.**
 
 - **A. 90 days, maximum 1 year.** Example: `mc admin token create --client ci` expires in 90 days; `--expires 8760h` is the longest. Consequence: a forgotten token dies on its own; scripts need a renewal every quarter.
 - **B. No expiry unless asked.** Consequence: no surprise breakage; a leaked old token works until someone revokes it.
@@ -613,7 +613,7 @@ Recommendation: **A**.
 
 ### OD-43: Where audit events are stored
 
-**Decided (owner, 2026-12-14): A.**
+**Decided (owner): A.**
 
 - **A. A database table `audit_events`.** Example: `mc admin audit --since 24h` reads it through `GET /v1/admin/audit`. Consequence: queryable, survives log rotation, committed with the change it records; one more table to keep.
 - **B. Structured log only.** Example: `slog` lines with `audit=true`. Consequence: nothing new in the database; lost on log rotation; not transactional with the change.
@@ -623,7 +623,7 @@ Recommendation: **A**, with authentication failures in the log only (Section 9.1
 
 ### OD-44: How long audit events are kept
 
-**Decided (owner, 2026-12-14): C.**
+**Decided (owner): C.**
 
 - **A. Kept until the owner deletes them by hand.** Consequence: the table holds only low-volume admin and security events (job submit and cancel go to `job_events`), so growth is small; no deletion code.
 - **B. Fixed retention, for example 365 days, deleted by the sweeper.** Consequence: bounded size; one more background job and a test.
@@ -633,7 +633,7 @@ Recommendation (not taken): **A** for V3-2; revisit in V3-5 hardening if volume 
 
 ### OD-45: What a credential belongs to
 
-**Decided (owner, 2026-12-14): A.**
+**Decided (owner): A.**
 
 - **A. One credential per node.** Example: a machine enrolls once; its two worker processes share the node certificate and register `w1` and `w2` under it. Consequence: matches ADR-0022 identity and leaves OD-20 (workers per node) open for V3-3; one worker on a node can act for another worker on the same node.
 - **B. One credential per worker process.** Example: `w1` and `w2` each enroll. Consequence: finer revocation; more enrollments; the node binding becomes a field of each worker certificate and constrains OD-20.
@@ -642,7 +642,7 @@ Recommendation: **A**. Workers on one machine share one OS trust domain anyway (
 
 ### OD-46: How a cross-owner read or cancel is answered
 
-**Decided (owner, 2026-12-14): A.**
+**Decided (owner): A.**
 
 - **A. 404 `JOB_NOT_FOUND`, identical to a missing job.** Consequence: a client cannot learn whether another client's job ID exists; `docs/security/test-plan.md` section 3.2 says 403 and is amended by slice V3-2h (AM-7).
 - **B. 403 `FORBIDDEN`.** Consequence: clearer error for a confused user; confirms the job exists. Matches the current test-plan row.

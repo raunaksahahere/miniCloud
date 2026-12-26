@@ -48,8 +48,8 @@
       "Five": 0.22,
       "Fifteen": 0.37
     },
-    "start_time": "2026-11-30T11:43:48Z",
-    "end_time": "2026-11-30T11:55:51Z",
+    "start_time": "11:43:48Z",
+    "end_time": "11:55:51Z",
     "idle_check": "passed",
     "max_load": 1
   },
@@ -1065,362 +1065,362 @@
       "polls_without_telemetry": 0,
       "reports": [
         {
-          "received_at": "2026-11-30T11:43:48.670006Z",
+          "received_at": "11:43:48.670006Z",
           "sample_age_ms": 0,
           "warmup_discarded": true
         },
         {
-          "received_at": "2026-11-30T11:43:58.672162Z",
+          "received_at": "11:43:58.672162Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:08.67433Z",
+          "received_at": "11:44:08.67433Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:18.676551Z",
+          "received_at": "11:44:18.676551Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:28.678853Z",
+          "received_at": "11:44:28.678853Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:38.680503Z",
+          "received_at": "11:44:38.680503Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:48.683606Z",
+          "received_at": "11:44:48.683606Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:58.685025Z",
+          "received_at": "11:44:58.685025Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:08.687282Z",
+          "received_at": "11:45:08.687282Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:18.689645Z",
+          "received_at": "11:45:18.689645Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:28.691696Z",
+          "received_at": "11:45:28.691696Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:38.693704Z",
+          "received_at": "11:45:38.693704Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:48.695573Z",
+          "received_at": "11:45:48.695573Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:58.698474Z",
+          "received_at": "11:45:58.698474Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:08.702969Z",
+          "received_at": "11:46:08.702969Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:18.707043Z",
+          "received_at": "11:46:18.707043Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:28.710793Z",
+          "received_at": "11:46:28.710793Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:38.714069Z",
+          "received_at": "11:46:38.714069Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:48.715857Z",
+          "received_at": "11:46:48.715857Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:58.718654Z",
+          "received_at": "11:46:58.718654Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:08.722006Z",
+          "received_at": "11:47:08.722006Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:18.724172Z",
+          "received_at": "11:47:18.724172Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:28.727276Z",
+          "received_at": "11:47:28.727276Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:38.730061Z",
+          "received_at": "11:47:38.730061Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:48.731955Z",
+          "received_at": "11:47:48.731955Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:58.734307Z",
+          "received_at": "11:47:58.734307Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:08.737873Z",
+          "received_at": "11:48:08.737873Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:18.740789Z",
+          "received_at": "11:48:18.740789Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:28.743236Z",
+          "received_at": "11:48:28.743236Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:38.746174Z",
+          "received_at": "11:48:38.746174Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:48.748374Z",
+          "received_at": "11:48:48.748374Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:58.75087Z",
+          "received_at": "11:48:58.75087Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:08.754239Z",
+          "received_at": "11:49:08.754239Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:18.757451Z",
+          "received_at": "11:49:18.757451Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:28.760957Z",
+          "received_at": "11:49:28.760957Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:38.763706Z",
+          "received_at": "11:49:38.763706Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:48.766795Z",
+          "received_at": "11:49:48.766795Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:58.769444Z",
+          "received_at": "11:49:58.769444Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:08.773175Z",
+          "received_at": "11:50:08.773175Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:18.775647Z",
+          "received_at": "11:50:18.775647Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:28.778774Z",
+          "received_at": "11:50:28.778774Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:38.781345Z",
+          "received_at": "11:50:38.781345Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:48.785851Z",
+          "received_at": "11:50:48.785851Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:58.788219Z",
+          "received_at": "11:50:58.788219Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:08.792588Z",
+          "received_at": "11:51:08.792588Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:18.795054Z",
+          "received_at": "11:51:18.795054Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:28.799957Z",
+          "received_at": "11:51:28.799957Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:38.804243Z",
+          "received_at": "11:51:38.804243Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:48.80647Z",
+          "received_at": "11:51:48.80647Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:58.8097Z",
+          "received_at": "11:51:58.8097Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:08.814329Z",
+          "received_at": "11:52:08.814329Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:18.818943Z",
+          "received_at": "11:52:18.818943Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:28.823883Z",
+          "received_at": "11:52:28.823883Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:38.828475Z",
+          "received_at": "11:52:38.828475Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:48.830226Z",
+          "received_at": "11:52:48.830226Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:58.834918Z",
+          "received_at": "11:52:58.834918Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:08.838047Z",
+          "received_at": "11:53:08.838047Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:18.841056Z",
+          "received_at": "11:53:18.841056Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:28.845281Z",
+          "received_at": "11:53:28.845281Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:38.847853Z",
+          "received_at": "11:53:38.847853Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:48.850399Z",
+          "received_at": "11:53:48.850399Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:58.85189Z",
+          "received_at": "11:53:58.85189Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:08.854856Z",
+          "received_at": "11:54:08.854856Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:18.858014Z",
+          "received_at": "11:54:18.858014Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:28.862659Z",
+          "received_at": "11:54:28.862659Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:38.867445Z",
+          "received_at": "11:54:38.867445Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:48.872093Z",
+          "received_at": "11:54:48.872093Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:58.875507Z",
+          "received_at": "11:54:58.875507Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:55:08.880371Z",
+          "received_at": "11:55:08.880371Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:55:18.883131Z",
+          "received_at": "11:55:18.883131Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:55:28.885573Z",
+          "received_at": "11:55:28.885573Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:55:38.888171Z",
+          "received_at": "11:55:38.888171Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         }
@@ -1431,362 +1431,362 @@
       "polls_without_telemetry": 0,
       "reports": [
         {
-          "received_at": "2026-11-30T11:43:48.670142Z",
+          "received_at": "11:43:48.670142Z",
           "sample_age_ms": 0,
           "warmup_discarded": true
         },
         {
-          "received_at": "2026-11-30T11:43:58.672868Z",
+          "received_at": "11:43:58.672868Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:08.675164Z",
+          "received_at": "11:44:08.675164Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:18.677048Z",
+          "received_at": "11:44:18.677048Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:28.678864Z",
+          "received_at": "11:44:28.678864Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:38.68063Z",
+          "received_at": "11:44:38.68063Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:48.682676Z",
+          "received_at": "11:44:48.682676Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:58.684757Z",
+          "received_at": "11:44:58.684757Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:08.687004Z",
+          "received_at": "11:45:08.687004Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:18.688743Z",
+          "received_at": "11:45:18.688743Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:28.690764Z",
+          "received_at": "11:45:28.690764Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:38.692637Z",
+          "received_at": "11:45:38.692637Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:48.695153Z",
+          "received_at": "11:45:48.695153Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:58.698582Z",
+          "received_at": "11:45:58.698582Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:08.702088Z",
+          "received_at": "11:46:08.702088Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:18.705619Z",
+          "received_at": "11:46:18.705619Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:28.709617Z",
+          "received_at": "11:46:28.709617Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:38.712914Z",
+          "received_at": "11:46:38.712914Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:48.715857Z",
+          "received_at": "11:46:48.715857Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:58.719122Z",
+          "received_at": "11:46:58.719122Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:08.721698Z",
+          "received_at": "11:47:08.721698Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:18.724706Z",
+          "received_at": "11:47:18.724706Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:28.727276Z",
+          "received_at": "11:47:28.727276Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:38.730061Z",
+          "received_at": "11:47:38.730061Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:48.732401Z",
+          "received_at": "11:47:48.732401Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:58.73529Z",
+          "received_at": "11:47:58.73529Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:08.738049Z",
+          "received_at": "11:48:08.738049Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:18.740661Z",
+          "received_at": "11:48:18.740661Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:28.743211Z",
+          "received_at": "11:48:28.743211Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:38.745561Z",
+          "received_at": "11:48:38.745561Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:48.748265Z",
+          "received_at": "11:48:48.748265Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:58.75087Z",
+          "received_at": "11:48:58.75087Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:08.754239Z",
+          "received_at": "11:49:08.754239Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:18.757451Z",
+          "received_at": "11:49:18.757451Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:28.76102Z",
+          "received_at": "11:49:28.76102Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:38.763584Z",
+          "received_at": "11:49:38.763584Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:48.766766Z",
+          "received_at": "11:49:48.766766Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:58.769415Z",
+          "received_at": "11:49:58.769415Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:08.772706Z",
+          "received_at": "11:50:08.772706Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:18.775647Z",
+          "received_at": "11:50:18.775647Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:28.778753Z",
+          "received_at": "11:50:28.778753Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:38.781576Z",
+          "received_at": "11:50:38.781576Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:48.786629Z",
+          "received_at": "11:50:48.786629Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:58.788579Z",
+          "received_at": "11:50:58.788579Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:08.793381Z",
+          "received_at": "11:51:08.793381Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:18.7958Z",
+          "received_at": "11:51:18.7958Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:28.799516Z",
+          "received_at": "11:51:28.799516Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:38.804224Z",
+          "received_at": "11:51:38.804224Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:48.806356Z",
+          "received_at": "11:51:48.806356Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:58.809669Z",
+          "received_at": "11:51:58.809669Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:08.814329Z",
+          "received_at": "11:52:08.814329Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:18.818875Z",
+          "received_at": "11:52:18.818875Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:28.823883Z",
+          "received_at": "11:52:28.823883Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:38.827932Z",
+          "received_at": "11:52:38.827932Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:48.830226Z",
+          "received_at": "11:52:48.830226Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:58.834918Z",
+          "received_at": "11:52:58.834918Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:08.838047Z",
+          "received_at": "11:53:08.838047Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:18.841056Z",
+          "received_at": "11:53:18.841056Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:28.844579Z",
+          "received_at": "11:53:28.844579Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:38.84735Z",
+          "received_at": "11:53:38.84735Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:48.849928Z",
+          "received_at": "11:53:48.849928Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:58.85182Z",
+          "received_at": "11:53:58.85182Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:08.854856Z",
+          "received_at": "11:54:08.854856Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:18.857948Z",
+          "received_at": "11:54:18.857948Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:28.862409Z",
+          "received_at": "11:54:28.862409Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:38.867445Z",
+          "received_at": "11:54:38.867445Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:48.872093Z",
+          "received_at": "11:54:48.872093Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:58.875507Z",
+          "received_at": "11:54:58.875507Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:55:08.880371Z",
+          "received_at": "11:55:08.880371Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:55:18.883342Z",
+          "received_at": "11:55:18.883342Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:55:28.885644Z",
+          "received_at": "11:55:28.885644Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:55:38.888647Z",
+          "received_at": "11:55:38.888647Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         }
@@ -1797,362 +1797,362 @@
       "polls_without_telemetry": 0,
       "reports": [
         {
-          "received_at": "2026-11-30T11:43:48.664015Z",
+          "received_at": "11:43:48.664015Z",
           "sample_age_ms": 0,
           "warmup_discarded": true
         },
         {
-          "received_at": "2026-11-30T11:43:58.666394Z",
+          "received_at": "11:43:58.666394Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:08.6679Z",
+          "received_at": "11:44:08.6679Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:18.669677Z",
+          "received_at": "11:44:18.669677Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:28.671705Z",
+          "received_at": "11:44:28.671705Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:38.673458Z",
+          "received_at": "11:44:38.673458Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:48.676131Z",
+          "received_at": "11:44:48.676131Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:44:58.678499Z",
+          "received_at": "11:44:58.678499Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:08.680173Z",
+          "received_at": "11:45:08.680173Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:18.683956Z",
+          "received_at": "11:45:18.683956Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:28.687158Z",
+          "received_at": "11:45:28.687158Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:38.689776Z",
+          "received_at": "11:45:38.689776Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:48.693213Z",
+          "received_at": "11:45:48.693213Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:45:58.69769Z",
+          "received_at": "11:45:58.69769Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:08.702088Z",
+          "received_at": "11:46:08.702088Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:18.706736Z",
+          "received_at": "11:46:18.706736Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:28.710445Z",
+          "received_at": "11:46:28.710445Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:38.712914Z",
+          "received_at": "11:46:38.712914Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:48.715883Z",
+          "received_at": "11:46:48.715883Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:46:58.718654Z",
+          "received_at": "11:46:58.718654Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:08.721557Z",
+          "received_at": "11:47:08.721557Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:18.723918Z",
+          "received_at": "11:47:18.723918Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:28.727276Z",
+          "received_at": "11:47:28.727276Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:38.730525Z",
+          "received_at": "11:47:38.730525Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:48.732499Z",
+          "received_at": "11:47:48.732499Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:47:58.734307Z",
+          "received_at": "11:47:58.734307Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:08.737873Z",
+          "received_at": "11:48:08.737873Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:18.740672Z",
+          "received_at": "11:48:18.740672Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:28.74333Z",
+          "received_at": "11:48:28.74333Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:38.746166Z",
+          "received_at": "11:48:38.746166Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:48.748655Z",
+          "received_at": "11:48:48.748655Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:48:58.751232Z",
+          "received_at": "11:48:58.751232Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:08.754239Z",
+          "received_at": "11:49:08.754239Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:18.757451Z",
+          "received_at": "11:49:18.757451Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:28.760403Z",
+          "received_at": "11:49:28.760403Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:38.76347Z",
+          "received_at": "11:49:38.76347Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:48.766766Z",
+          "received_at": "11:49:48.766766Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:49:58.769415Z",
+          "received_at": "11:49:58.769415Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:08.773055Z",
+          "received_at": "11:50:08.773055Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:18.775903Z",
+          "received_at": "11:50:18.775903Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:28.778755Z",
+          "received_at": "11:50:28.778755Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:38.781345Z",
+          "received_at": "11:50:38.781345Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:48.787076Z",
+          "received_at": "11:50:48.787076Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:50:58.788618Z",
+          "received_at": "11:50:58.788618Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:08.792757Z",
+          "received_at": "11:51:08.792757Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:18.795054Z",
+          "received_at": "11:51:18.795054Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:28.799445Z",
+          "received_at": "11:51:28.799445Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:38.80318Z",
+          "received_at": "11:51:38.80318Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:48.806356Z",
+          "received_at": "11:51:48.806356Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:51:58.809669Z",
+          "received_at": "11:51:58.809669Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:08.814329Z",
+          "received_at": "11:52:08.814329Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:18.818875Z",
+          "received_at": "11:52:18.818875Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:28.823883Z",
+          "received_at": "11:52:28.823883Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:38.827567Z",
+          "received_at": "11:52:38.827567Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:48.830226Z",
+          "received_at": "11:52:48.830226Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:52:58.835337Z",
+          "received_at": "11:52:58.835337Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:08.838047Z",
+          "received_at": "11:53:08.838047Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:18.841056Z",
+          "received_at": "11:53:18.841056Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:28.845615Z",
+          "received_at": "11:53:28.845615Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:38.847858Z",
+          "received_at": "11:53:38.847858Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:48.850508Z",
+          "received_at": "11:53:48.850508Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:53:58.852152Z",
+          "received_at": "11:53:58.852152Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:08.854978Z",
+          "received_at": "11:54:08.854978Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:18.858022Z",
+          "received_at": "11:54:18.858022Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:28.862579Z",
+          "received_at": "11:54:28.862579Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:38.867445Z",
+          "received_at": "11:54:38.867445Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:48.872401Z",
+          "received_at": "11:54:48.872401Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:54:58.875704Z",
+          "received_at": "11:54:58.875704Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:55:08.880671Z",
+          "received_at": "11:55:08.880671Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:55:18.882905Z",
+          "received_at": "11:55:18.882905Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:55:28.885573Z",
+          "received_at": "11:55:28.885573Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         },
         {
-          "received_at": "2026-11-30T11:55:38.888446Z",
+          "received_at": "11:55:38.888446Z",
           "sample_age_ms": 0,
           "warmup_discarded": false
         }

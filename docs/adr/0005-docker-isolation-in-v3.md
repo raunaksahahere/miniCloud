@@ -1,7 +1,7 @@
 # ADR 0005: Defer Docker Isolation to MiniCloud V3
 
 ## Status
-Accepted by project owner (2026-10-20).
+Accepted by project owner.
 
 ## Context
 In the original project blueprint, Docker execution with CPU/memory/time limits was scheduled in Phase 5, before scheduling research (Phase 6). However, scheduling research and baseline benchmark reproducibility on Linux Mint can be achieved with in-process bounded Go tasks (`echo`, `sleep`, `sha256_loop`).

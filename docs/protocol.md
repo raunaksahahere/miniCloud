@@ -9,7 +9,7 @@ MiniCloud uses HTTP/1.1 with JSON payloads for both the public Client API and th
 
 - **Content-Type:** `application/json` required for all request and response bodies.
 - **Maximum Request Body Size:** 1 MiB (hard server limit via `http.MaxBytesReader`). The limit covers the whole body, including anything after the JSON value: a valid value padded past 1 MiB is rejected (C3, OD-27).
-- **Request Body Rules (C3, OD-27, [ADR 0004](adr/0004-version-boundaries-and-compatibility.md) amendment 2026-12-02):** every `/v1` request body must be exactly one JSON value (whitespace after it is allowed; a second value or any other trailing data is not) whose objects have unique member names at every depth, including inside `payload` (for example `"payload":{"a":1,"a":2}` is rejected). Names that differ only in case count as duplicates for documented fields and their nested objects (such as `hardware` or `requirements`), because those names still match case-insensitively with Unicode simple folding via `json.DefaultOptionsV1()` (known v1 behaviour, `F-V2-3d2a-audit-1`: e.g. `{"o\u017f":"linux"}` is accepted as `os`); inside `payload`, which is free-form and stored byte for byte as sent, `{"a":1,"A":2}` is two different names and is accepted. Unknown fields are ignored at the top level (but rejected inside `requirements`). `POST /v1/jobs` rejects a body with invalid UTF-8 anywhere, including inside `payload` (C3b, ADR 0004 amendment 2026-12-03); valid non-ASCII text in `payload` is stored and returned byte for byte. On the other endpoints, invalid UTF-8 in a string is replaced with U+FFFD. A job stored before C3b with invalid UTF-8 in `payload` still returns those bytes. Any violation, like any other decode failure, answers 400 `MALFORMED_JSON` with the fixed message `malformed JSON request body`.
+- **Request Body Rules (C3, OD-27, [ADR 0004](adr/0004-version-boundaries-and-compatibility.md) amendment):** every `/v1` request body must be exactly one JSON value (whitespace after it is allowed; a second value or any other trailing data is not) whose objects have unique member names at every depth, including inside `payload` (for example `"payload":{"a":1,"a":2}` is rejected). Names that differ only in case count as duplicates for documented fields and their nested objects (such as `hardware` or `requirements`), because those names still match case-insensitively with Unicode simple folding via `json.DefaultOptionsV1()` (known v1 behaviour, `F-V2-3d2a-audit-1`: e.g. `{"o\u017f":"linux"}` is accepted as `os`); inside `payload`, which is free-form and stored byte for byte as sent, `{"a":1,"A":2}` is two different names and is accepted. Unknown fields are ignored at the top level (but rejected inside `requirements`). `POST /v1/jobs` rejects a body with invalid UTF-8 anywhere, including inside `payload` (C3b, ADR 0004 amendment); valid non-ASCII text in `payload` is stored and returned byte for byte. On the other endpoints, invalid UTF-8 in a string is replaced with U+FFFD. A job stored before C3b with invalid UTF-8 in `payload` still returns those bytes. Any violation, like any other decode failure, answers 400 `MALFORMED_JSON` with the fixed message `malformed JSON request body`.
 - **Maximum Task Payload Size:** 64 KiB.
 - **Maximum Task Output Size:** 64 KiB (clamped via `ClampText`).
 - **Maximum Attempt Error Text Size:** 10 KiB (10,240 bytes clamped via `ClampText`).
@@ -64,8 +64,8 @@ Submits a computational job for asynchronous execution.
   "priority": 0,
   "max_attempts": 3,
   "timeout_seconds": 30,
-  "created_at": "2026-10-19T22:00:00Z",
-  "updated_at": "2026-10-19T22:00:00Z",
+  "created_at": "22:00:00Z",
+  "updated_at": "22:00:00Z",
   "assigned_worker_id": null,
   "assignment_expires_at": null,
   "assignment_lapses": 0,
@@ -84,7 +84,7 @@ Submit accepts an optional `requirements` object (`memory_mb` integer in MiB, `1
 Example (201 with `unplaceable`, real output):
 ```json
 POST /v1/jobs {"task_type":"echo","payload":{"message":"x"},"max_attempts":5,"requirements":{"memory_mb":100000}}
-201 {"id":"job_1_c54f835cdd1d","task_type":"echo","payload":{"message":"x"},"state":"QUEUED","priority":0,"max_attempts":5,"timeout_seconds":60,"created_at":"2026-12-01T12:00:01Z","updated_at":"...","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null,"requirements":{"memory_mb":100000},"unplaceable":{"reason":"memory","detail":"needs 100000 MiB; largest matching node offers 3072 MiB after its reserve","since":"2026-12-01T12:00:01Z","fails_at":"2026-12-01T13:00:01Z"}}
+201 {"id":"job_1_c54f835cdd1d","task_type":"echo","payload":{"message":"x"},"state":"QUEUED","priority":0,"max_attempts":5,"timeout_seconds":60,"created_at":"12:00:01Z","updated_at":"...","assigned_worker_id":null,"assignment_expires_at":null,"assignment_lapses":0,"assignment_fallback_reason":null,"requirements":{"memory_mb":100000},"unplaceable":{"reason":"memory","detail":"needs 100000 MiB; largest matching node offers 3072 MiB after its reserve","since":"12:00:01Z","fails_at":"13:00:01Z"}}
 ```
 A holdable job's reply has `requirements` and no `unplaceable`; a job without requirements has neither member. Error examples:
 ```text
@@ -107,8 +107,8 @@ Fetches current state, timestamps, and latest attempt summary.
   "state": "SUCCEEDED",
   "current_attempt_id": "att_01j7abc...",
   "max_attempts": 3,
-  "created_at": "2026-10-19T22:00:00Z",
-  "updated_at": "2026-10-19T22:00:05Z",
+  "created_at": "22:00:00Z",
+  "updated_at": "22:00:05Z",
   "result": {
     "exit_code": 0,
     "output": "{\"hash\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}",
@@ -157,8 +157,8 @@ Returns the complete attempt history for a job.
       "attempt_no": 1,
       "worker_id": "worker-1",
       "state": "COMPLETED",
-      "started_at": "2026-10-19T22:00:01Z",
-      "finished_at": "2026-10-19T22:00:04Z",
+      "started_at": "22:00:01Z",
+      "finished_at": "22:00:04Z",
       "exit_code": 0,
       "error": ""
     }
@@ -227,8 +227,8 @@ Returns all registered workers with health status and available capacity.
       "total_slots": 4,
       "available_slots": 3,
       "supported_tasks": ["echo", "sleep", "sha256_loop"],
-      "last_heartbeat_at": "2026-10-19T22:00:10Z",
-      "registered_at": "2026-10-19T21:55:00Z",
+      "last_heartbeat_at": "22:00:10Z",
+      "registered_at": "21:55:00Z",
       "executes_concurrently": true,
       "checks_resources": false,
       "node_id": null
@@ -269,7 +269,7 @@ Lists the caller's own jobs, newest first. Read-only; additive.
 ```json
 {
   "jobs": [
-    {"id": "job_4_cc36fcb7c9f5", "task_type": "echo", "state": "SUCCEEDED", "created_at": "2026-12-24T09:06:45Z", "updated_at": "2026-12-24T09:06:46Z"}
+    {"id": "job_4_cc36fcb7c9f5", "task_type": "echo", "state": "SUCCEEDED", "created_at": "09:06:45Z", "updated_at": "09:06:46Z"}
   ],
   "next_cursor": null
 }
@@ -472,7 +472,7 @@ Any change that cannot be expressed additively requires:
 
 ## 6. Phase 4 Protocol Extensions & Compatibility Matrix
 
-*Status: Accepted by Owner (2026-10-26, ADR-0014, ADR-0015, ADR-0016)*
+*Status: Accepted by Owner (ADR-0014, ADR-0015, ADR-0016)*
 
 ### 6.1 `POST /v1/jobs/{job_id}/attempts/{attempt_id}/renew` — Attempt Lease Renewal
 Invoked periodically by the executing worker (default: every 10 seconds) to extend its lease. This is the **sole downstream delivery channel** for cooperative cancellation requests.
@@ -489,7 +489,7 @@ Invoked periodically by the executing worker (default: every 10 seconds) to exte
 ```json
 {
   "status": "RENEWED",
-  "lease_expires_at": "2026-10-26T20:30:00Z",
+  "lease_expires_at": "20:30:00Z",
   "cancel_requested": false
 }
 ```
@@ -498,7 +498,7 @@ Invoked periodically by the executing worker (default: every 10 seconds) to exte
 ```json
 {
   "status": "RENEWED",
-  "lease_expires_at": "2026-10-26T20:30:00Z",
+  "lease_expires_at": "20:30:00Z",
   "cancel_requested": true
 }
 ```
@@ -553,7 +553,7 @@ The assignment payload expands additively with lease metadata:
     "attempt_id": "att_01j7abc...",
     "attempt_no": 1,
     "lease_token": "lease_sec_991823...",
-    "lease_expires_at": "2026-10-26T20:30:00Z",
+    "lease_expires_at": "20:30:00Z",
     "lease_duration_seconds": 30,
     "task_type": "sha256_loop",
     "payload": {

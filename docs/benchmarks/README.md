@@ -2,6 +2,8 @@
 
 `cmd/mcbench` measures MiniCloud over its real HTTP API on 127.0.0.1. Nothing here is a performance claim: a result is a baseline of **this machine and these settings** and nothing more. It is the input the owner uses to decide OD-22 (the value of N for the proposed V2-3 placement score) and to weigh SEC-036 and SEC-037 with data.
 
+Archived filenames use the scenario and commit. Archived timestamps retain the time of day and zone only. Fresh runs include calendar dates.
+
 ## How to run
 1. `make db-up`, then migrate your own database with the migrator (`MINICLOUD_DATABASE_URL=<own url> go run ./cmd/migrate`). `mcbench` never runs migrations; on an unmigrated database the coordinator refuses to start and `mcbench` says so.
 2. Close other work. `mcbench` aborts when the 1-minute load average exceeds `-max-load` (default 1.0). Do not raise it for a result you intend to keep; an override is recorded and marks the result `idle_check: overridden`.
@@ -46,21 +48,21 @@ S5 was run once per row at commit `a5192b1`, with `-workers 3 -slots 1 -sleep-ms
 
 | file prefix | `-node-interval` | `-poll` | `-duration` | `-load` |
 |---|---|---|---|---|
-| `s5-2s-none-20261130-a5192b1` | 2s | 200ms | 300s | none |
-| `s5-2s-jobs-20261130-a5192b1` | 2s | 200ms | 300s | jobs |
-| `s5-10s-none-20261130-a5192b1` | 10s | 1s | 720s | none |
-| `s5-10s-jobs-20261130-a5192b1` | 10s | 1s | 720s | jobs |
+| `s5-2s-none-a5192b1` | 2s | 200ms | 300s | none |
+| `s5-2s-jobs-a5192b1` | 2s | 200ms | 300s | jobs |
+| `s5-10s-none-a5192b1` | 10s | 1s | 720s | none |
+| `s5-10s-jobs-a5192b1` | 10s | 1s | 720s | jobs |
 
 Each has a `.json` and a `.md`. The intervals are measurement points, not proposals. The `dirty` flag is true in these files because an untracked folder of the owner (`Claude outputs/`) was in the worktree; all code was committed.
 
 ### s6 results
 All kept `s6` files are single runs on one machine (owner runs on `main`, clean worktree, Ryzen 7 7445HS, 12 logical cores, PostgreSQL 16.16):
 
-| Files | Commit | Date | What it is |
-|---|---|---|---|
-| `s6-sim-20261206-cb13a81.json`, `.md` | `cb13a81` | 2026-12-06 | Simulated before `V2-3g` (hand-renamed from `s6-20261206-cb13a81.*` after the `-real` run overwrote the first simulated run; console output of the first run is not kept) |
-| `s6-real-20261206-cb13a81.json`, `.md` | `cb13a81` | 2026-12-06 | `-real` run before `V2-3g` (`BENCH-FIX-2` PR #105 `64a11cf` later added `s6-real-` naming and overwrite refusal) |
-| `s6-sim-20261206-62ef868.json`, `.md` | `62ef868` | 2026-12-06 | Simulated after `V2-3g` (hand-renamed from `s6-20261206-62ef868.*` to sit next to `s6-sim-20261206-cb13a81.*`; `-real` was not repeated) |
+| Files | Commit | What it is |
+|---|---|---|
+| `s6-sim-cb13a81.json`, `.md` | `cb13a81` | Simulated before `V2-3g` (hand-renamed from `s6-cb13a81.*` after the `-real` run overwrote the first simulated run; console output of the first run is not kept) |
+| `s6-real-cb13a81.json`, `.md` | `cb13a81` | `-real` run before `V2-3g` (`BENCH-FIX-2` PR #105 `64a11cf` later added `s6-real-` naming and overwrite refusal) |
+| `s6-sim-62ef868.json`, `.md` | `62ef868` | Simulated after `V2-3g` (hand-renamed from `s6-62ef868.*` to sit next to `s6-sim-cb13a81.*`; `-real` was not repeated) |
 
 Settings (simulated runs): 3 nodes, 1 simulated worker per node (12 slots each), node memory 4096 MiB, reserve 410 MiB (usable 3686 MiB), job 512 MiB held 2 s, submit 2 demand + 2 control jobs/s, 120 s per script, `-node-interval 2s`, seed 1. Before-fix (`cb13a81`) load before `0.65/0.61/0.78`; after-fix (`62ef868`) load before `0.52/0.32/0.30`, after `0.74/0.78/0.66`, idle check passed (`max-load 1.00`). Thresholds are placeholders, not a performance claim.
 
@@ -85,7 +87,7 @@ Not measured (not exposed by the API): cool-down hits, the three coordinator cos
 - 16 `HTTP 503 NO_WORKERS_AVAILABLE` poll errors seen once in script 5 of run 1 (0 in run 2 and 0 in the after-fix run; cause unproven).
 
 ### load results
-Files: `load-20261224-a002641.json` and `.md` (108 cells, every raw value), `load-limits-20261224-a002641.txt` (output of `-load-limits`). Commit `a002641`, clean worktree, 2026-12-24, one laptop (Ryzen 7 7445HS, 12 logical cores, 15 GiB RAM, PostgreSQL 16.16), policy `round_robin`, 4 slots per worker, 3 repetitions of 60 s. Loopback without authentication unless a row says mTLS. No setting was changed: loopback is exempt from the connection limits. The owner's own coordinator and worker kept running (0.02 cores, their database connections 0.02 cores).
+Files: `load-a002641.json` and `.md` (108 cells, every raw value), `load-limits-a002641.txt` (output of `-load-limits`). Commit `a002641`, clean worktree, one laptop (Ryzen 7 7445HS, 12 logical cores, 15 GiB RAM, PostgreSQL 16.16), policy `round_robin`, 4 slots per worker, 3 repetitions of 60 s. Loopback without authentication unless a row says mTLS. No setting was changed: loopback is exempt from the connection limits. The owner's own coordinator and worker kept running (0.02 cores, their database connections 0.02 cores).
 
 | Workers | A new job starts within (95 of 100 jobs, at 5 jobs/s) | Jobs per second (500 waiting, `echo`) | In plain words |
 |---|---|---|---|

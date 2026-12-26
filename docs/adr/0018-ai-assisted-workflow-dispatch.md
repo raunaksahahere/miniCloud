@@ -2,7 +2,7 @@
 
 ## Status
 
-**Accepted as the post-V1 product/architecture direction** (owner decisions D1 to D3, 2026-11-15; recorded by task PV-01, effective when the owner merges it). Implementation details remain gated by the open decisions in [`OPEN_DECISIONS.md`](../post-v1/OPEN_DECISIONS.md). This ADR does not claim that any post-V1 component is implemented (designed, not executed).
+**Accepted as the post-V1 product/architecture direction** (owner decisions D1 to D3; recorded by task PV-01, effective when the owner merges it). Implementation details remain gated by the open decisions in [`OPEN_DECISIONS.md`](../post-v1/OPEN_DECISIONS.md). This ADR does not claim that any post-V1 component is implemented (designed, not executed).
 
 Supporting design: [`docs/post-v1/README.md`](../post-v1/README.md). Sequence: [`docs/post-v1/ROADMAP.md`](../post-v1/ROADMAP.md) and [`docs/roadmap.md`](../roadmap.md).
 

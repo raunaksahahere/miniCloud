@@ -1,7 +1,7 @@
 # ADR 0019: Worker Concurrency Semantics
 
 ## Status
-Accepted (2026-11-16, end of task V2-0 Stage B; merged in PR #57 and PR #58, released in `v1.1.0`). Proposed in Stage A; approved by the orchestrator with the answers recorded in Section 6; implemented on `agent/claude/V2-0`; audited (APPROVE WITH FIXES, review V2-0 on branch `agent/claude/V2-0-audit`), fix round 1 applied (audit findings A-1 to A-4).
+Accepted (end of task V2-0 Stage B; merged in PR #57 and PR #58, released in `v1.1.0`). Proposed in Stage A; approved by the orchestrator with the answers recorded in Section 6; implemented on `agent/claude/V2-0`; audited (APPROVE WITH FIXES, review V2-0 on branch `agent/claude/V2-0-audit`), fix round 1 applied (audit findings A-1 to A-4).
 
 Builds on ADR-0003 (pull protocol), ADR-0007 (liveness), ADR-0014 (leases), ADR-0016 (cancellation) and ADR-0017 (assignment round-robin, Section 2.4 and question Q5). Version gate: first V2 slice (ADR-0004, ADR-0018 roadmap).
 
@@ -171,7 +171,7 @@ Race detector: every test above runs under `-race`; Stage B runs the new tests w
 - Shutdown is bounded.
 - More concurrent HTTP traffic per worker (renewals scale with running attempts, about one request per renewal interval per attempt, ADR-0014 overhead estimate).
 
-## 6. Open questions for the owner (item 10) and the answers (orchestrator, 2026-11-16)
+## 6. Open questions for the owner (item 10) and the answers (orchestrator)
 - **Q1.** ADR-0017 Section 2.4 and Section 7 assign the removal of `domain.EffectiveWorkerSlots` (rule becomes `total_slots - running - reserved`) to the worker-concurrency slice, but V2-0 excludes coordinator, storage and domain code. Should a follow-up slice (for example "V2-0b") do it before V2-1/V2-3 and before any benchmark, and should the README/CHANGELOG wording for V2-0 say that round-robin parallelism is still one per worker until then?
 - **Q1 answer:** yes. Follow-up slice V2-0b (remove `EffectiveWorkerSlots`, amend ADR-0017, coordinator/storage/tests, Opus audit, before V2-1). README and CHANGELOG state that under `round_robin` parallelism stays one job per worker until V2-0b and that `fifo_pull` gets up to `TotalSlots`.
 - **Q2.** Is the worker-side upper bound 1024 (equal to the coordinator limit, Section 2.6), or does the owner want a lower operational cap?

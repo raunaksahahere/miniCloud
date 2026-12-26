@@ -1,7 +1,7 @@
 # ADR 0009: PostgreSQL Persistence and Driver Selection
 
 ## Status
-Accepted by Owner (2026-10-20, with Staged Conditions)
+Accepted by Owner (with Staged Conditions)
 
 ## Context
 In Milestones 1 and 2 (Phases 0–2), MiniCloud operated with an in-memory storage repository (`internal/storage/inmemory.go`). While sufficient for validating domain finite state machine (FSM) transitions, worker HTTP protocol polling, and liveness reaper semantics, in-memory state is non-durable: any coordinator process restart loses all registered workers, submitted jobs, execution attempts, and audit logs.
@@ -88,11 +88,11 @@ The repository owner has **APPROVED** `jackc/pgx/v5` + `pgxpool` and `postgres:1
 - **Negative:**
   - Introduces MiniCloud's first external Go module dependency tree (`github.com/jackc/pgx/v5`) in Slice 3b for the migration runner and schema invariant testing.
 
-## Amendment 2026-11-30: Go 1.27.4 (GO-127)
+## Amendment: Go 1.27.4 (GO-127)
 
 Status: Accepted (GO-127 merged in `0510405`, audit `67aaf49`). The sections above are left as written; where they name `go1.22.2`, `go <= 1.22` or `v5.7.1`, this amendment replaces them from the merge on.
 
 - **Toolchain:** the development host and release builds use `go1.27.4`. `go.mod` says `go 1.27.4` and has no `toolchain` directive; `GOTOOLCHAIN=local` stays (condition 2), and `scripts/check-go-version.sh` keeps its exact match against the `go.mod` line.
-- **Why:** Go supports only the two newest minor releases (1.27 and 1.26 on 2026-11-30). Go 1.22 gets no security fixes, and MiniCloud is an HTTP server. On the base commit `govulncheck ./...` with `go1.22.2` reported 52 reachable vulnerabilities; on the GO-127 branch with `go1.27.4` it reported none (`reports/claude/GO-127.md`).
+- **Why:** Go supports only the two newest minor releases (1.27 and 1.26). Go 1.22 gets no security fixes, and MiniCloud is an HTTP server. On the base commit `govulncheck ./...` with `go1.22.2` reported 52 reachable vulnerabilities; on the GO-127 branch with `go1.27.4` it reported none (`reports/claude/GO-127.md`).
 - **Condition 1 superseded:** the `go <= 1.22` limit on pgx and its dependencies no longer applies. Dependencies stay within their current major version (pgx v5) and are updated to their latest patch and minor release with one `go get` per module.
 - **Policy:** adopt a new Go patch release that fixes a security issue in a package MiniCloud uses within one task. Stay on a supported minor release: move to a newer minor before the one in use loses support.

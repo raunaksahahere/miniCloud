@@ -23,7 +23,7 @@ docker info --format 'ServerVersion={{.ServerVersion}} CgroupVersion={{.CgroupVe
 docker ps --filter name=minicloud-postgres --format '{{.Names}} {{.Status}}'
 uname -r
 sysctl kernel.apparmor_restrict_unprivileged_userns
-for c in dockerd-rootless-setuptool.sh rootlesskit newuidmap newgidmap; do command -v "$c" || echo "missing: $c"; done  # one check per name: a single "command -v a b || echo" did not report two missing names on 2026-12-14
+for c in dockerd-rootless-setuptool.sh rootlesskit newuidmap newgidmap; do command -v "$c" || echo "missing: $c"; done  # one check per name: a single "command -v a b || echo" did not report two missing names
 ```
 
 **Expected output:**
@@ -124,9 +124,9 @@ ls -l /usr/bin/newuidmap /usr/bin/newgidmap
 
 ## Step 4: Install rootless Docker AS `mcworker` in a real user session
 
-`dockerd-rootless-setuptool.sh install` and `systemctl --user` require a real systemd user session (`XDG_RUNTIME_DIR` and `DBUS_SESSION_BUS_ADDRESS`). Plain `sudo -iu mcworker` does **not** set those variables or connect to the user D-Bus. `machinectl` is often **not installed** on Zorin OS and Ubuntu desktops (package `systemd-container`); on the 2026-12-14 run it was missing. Use option B first: `sudo -iu mcworker` with `XDG_RUNTIME_DIR` and `DBUS_SESSION_BUS_ADDRESS` exported, which works because Step 3 enabled lingering and started `user@<uid>.service`. This is the option that worked on 2026-12-14.
+`dockerd-rootless-setuptool.sh install` and `systemctl --user` require a real systemd user session (`XDG_RUNTIME_DIR` and `DBUS_SESSION_BUS_ADDRESS`). Plain `sudo -iu mcworker` does **not** set those variables or connect to the user D-Bus. `machinectl` is often **not installed** on Zorin OS and Ubuntu desktops (package `systemd-container`); on the run it was missing. Use option B first: `sudo -iu mcworker` with `XDG_RUNTIME_DIR` and `DBUS_SESSION_BUS_ADDRESS` exported, which works because Step 3 enabled lingering and started `user@<uid>.service`. This is the option that worked.
 
-Option B (works without `machinectl`; used on 2026-12-14). First check that the user bus exists. `/run/user/<uid>` is `drwx------ mcworker`, so a plain `ls` as the owner gives "Permission denied"; check it as `mcworker`:
+Option B (works without `machinectl`; used). First check that the user bus exists. `/run/user/<uid>` is `drwx------ mcworker`, so a plain `ls` as the owner gives "Permission denied"; check it as `mcworker`:
 
 ```bash
 MC_UID=$(id -u mcworker)
@@ -201,7 +201,7 @@ DOCKER_HOST="unix:///run/user/$(id -u)/docker.sock" docker pull \
 DOCKER_HOST="unix:///run/user/$(id -u)/docker.sock" docker images --digests
 ```
 
-**Transient DNS failure:** on 2026-12-14 the first pull failed with `lookup registry-1.docker.io on 127.0.0.53:53: server misbehaving`. About a minute later `getent hosts registry-1.docker.io` resolved and the same pull succeeded. If you see this error, wait, check `getent hosts registry-1.docker.io`, and re-run the same pull command (it is safe to repeat).
+**Transient DNS failure:** the first pull failed with `lookup registry-1.docker.io on 127.0.0.53:53: server misbehaving`. About a minute later `getent hosts registry-1.docker.io` resolved and the same pull succeeded. If you see this error, wait, check `getent hosts registry-1.docker.io`, and re-run the same pull command (it is safe to repeat).
 
 **Expected output:**
 - Pull completes with digest `sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec`.
@@ -262,7 +262,7 @@ docker ps -a --filter label=io.minicloud.test_run=v3-1r
 
 Exit the `mcworker` session after this step (`exit`).
 
-**Why `{{json ...}}`:** the rootless daemon **omits** the `HostConfig.Mounts` key when it is empty (measured 2026-12-14). A plain `{{.HostConfig.Mounts}}` then fails the whole template with `map has no entry for key "Mounts"`. `{{json .HostConfig.Mounts}}` prints `null` for an absent key, the same as for a present `null`. `json` also prints lists exactly, so `null` and `[]` can be told apart.
+**Why `{{json ...}}`:** the rootless daemon **omits** the `HostConfig.Mounts` key when it is empty (measured). A plain `{{.HostConfig.Mounts}}` then fails the whole template with `map has no entry for key "Mounts"`. `{{json .HostConfig.Mounts}}` prints `null` for an absent key, the same as for a present `null`. `json` also prints lists exactly, so `null` and `[]` can be told apart.
 
 **Expected output:**
 - `docker inspect` shows:
@@ -275,7 +275,7 @@ Exit the `mcworker` session after this step (`exit`).
   - `Init=true`, `RestartPolicy=no`, `LogType=none`
   - `User=65534:65534`, `WorkingDir=/work`, `Entrypoint=null`, `Cmd=["id"]`
 
-  (This exact output was measured under `mcworker` on 2026-12-14 by task V3-1-MEASURE, with the same flags and the label `io.minicloud.test_run=v3-1-measure`.)
+  (This exact output was measured under `mcworker` by task V3-1-MEASURE, with the same flags and the label `io.minicloud.test_run=v3-1-measure`.)
 - `docker start -a` prints `uid=65534(nobody) gid=65534(nobody) groups=65534(nobody)`.
 - `docker ps -a --filter label=io.minicloud.test_run=v3-1r` prints only the header line (no leftover container).
 

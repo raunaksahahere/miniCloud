@@ -43,8 +43,8 @@
       "Five": 0.91,
       "Fifteen": 0.96
     },
-    "start_time": "2026-11-19T19:01:33Z",
-    "end_time": "2026-11-19T19:01:37Z",
+    "start_time": "19:01:33Z",
+    "end_time": "19:01:37Z",
     "idle_check": "passed",
     "max_load": 1
   },

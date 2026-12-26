@@ -85,7 +85,7 @@ The planner's model provider is an open decision; see `OPEN_DECISIONS.md`.
 
 ## Validation pipeline (proposed)
 
-Status: **[Proposed]**, designed, not executed. Slice V4-4. Recorded by PV-02 (owner question of 2026-11-17). It adds noise controls to the planning pipeline above; it does not change who decides (the deterministic scheduler, ADR-0018).
+Status: **[Proposed]**, designed, not executed. Slice V4-4. Recorded by PV-02 (owner question). It adds noise controls to the planning pipeline above; it does not change who decides (the deterministic scheduler, ADR-0018).
 
 | Stage | Control | Label |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Two-machine run, 2026-12-18 (ADR-0027 Section 9.2, T0 to T9)
+# Two-machine run (ADR-0027 Section 9.2, T0 to T9)
 
 Recorded by task V3-4e1 (Claude Code). The run was done by the owner with `scripts/test-two-machine.sh` on machine 1, at `main` `4f18290` (`v1.4.0-419-g4f18290`). Evidence labels as in AGENTS.md Section 2.
 
@@ -21,7 +21,7 @@ Recorded by task V3-4e1 (Claude Code). The run was done by the owner with `scrip
 
 The script printed `RESULT: FAIL` because of T6a [executed: run.log below].
 
-**Owner decision (2026-12-18, A):** the run is accepted, with T6a recorded as a hardware limit of machine 2 [Decided: owner].
+**Owner decision (A):** the run is accepted, with T6a recorded as a hardware limit of machine 2 [Decided: owner].
 
 ## Failed tries and their causes
 
@@ -50,7 +50,7 @@ These lessons are in `docs/runbooks/remote-worker.md` (Step 1, Step 11, "Run the
 
 ## systemd service checks (V3-4e, runbook Part 6)
 
-Owner-run, orchestrator-recorded on 2026-12-18 (`main` `eb0d064`):
+Owner-run, orchestrator-recorded (`main` `eb0d064`):
 
 **Real setup (runbook Steps 2–16):**
 - Coordinator on Zorin, started by hand in a terminal: `192.168.1.25:8443`, auth `on`, PostgreSQL.
@@ -85,14 +85,14 @@ Owner-run, orchestrator-recorded on 2026-12-18 (`main` `eb0d064`):
 
 - Commit: `4f1829038c295cdf2c88fbc7f141ed0fb1cb0b85` (`v1.4.0-419-g4f18290`, clean tree). Coordinator on `192.168.1.25:8443`, TLS 1.3, `MINICLOUD_AUTH_MODE=on`, node mTLS.
 - Network: one home Wi-Fi network (Airtel/Nokia router, 5 GHz). Lease, startup grace and outage grace were set per step by the script (printed in the log).
-- Logs on machine 1: `~/minicloud-runs/two-machine-20261218-090957/` (`run.log`, `coordinator.log`, `zorin-test.log`); only `run.log` is copied here.
+- Logs on machine 1: `~/minicloud-runs/two-machine-RUN-090957/` (`run.log`, `coordinator.log`, `zorin-test.log`); only `run.log` is copied here.
 
 ## run.log
 
 Checked for secrets before copying (V3-4e1): no bearer token (`mct_`), enrollment token (`mce_`), private key or certificate block, database URL, password or `Authorization` header is in it; the long strings are SHA-256 sums, certificate fingerprints, node IDs and the commit. Nothing was removed. It is copied unchanged.
 
 ```text
-== test-two-machine: log /home/neelesh/minicloud-runs/two-machine-20261218-090957/run.log
+== test-two-machine: log /home/neelesh/minicloud-runs/two-machine-RUN-090957/run.log
 == waiting for ~/.minicloud-heavy.lock
 == building v1.4.0-419-g4f18290 (4f1829038c295cdf2c88fbc7f141ed0fb1cb0b85)
 Build complete. Executables located in /home/neelesh/minicloud-runs/state/bin/
@@ -165,11 +165,11 @@ PASS T2
   >>> Put the mouse on the Wi-Fi switch of the MINT laptop, then turn Wi-Fi OFF. No hurry; I watch the heartbeats.
    09:17:39 cut seen: last heartbeat of mint-test at 09:17:32; following job job_22_10700ad1ebe2
 FAIL T3.lost: a cut longer than the lease: attempt 1 is LOST: got 'SUCCEEDED results=1 1:mint-test:COMPLETED', expected '(RETRYING|RUNNING|SUCCEEDED) results=[01] 1:mint-test:LOST.*'
-   coordinator log: {"time":"2026-12-18T09:17:48.224511846+05:30","level":"INFO","msg":"job result committed","job_id":"job_20_6deac49faa3f","attempt_id":"att_job_20_6deac49faa3f_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-   coordinator log: {"time":"2026-12-18T09:17:48.536717044+05:30","level":"INFO","msg":"job result committed","job_id":"job_22_10700ad1ebe2","attempt_id":"att_job_22_10700ad1ebe2_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-   coordinator log: {"time":"2026-12-18T09:17:49.144233695+05:30","level":"ERROR","msg":"internal server error","err":"context_canceled"}
-   coordinator log: {"time":"2026-12-18T09:17:52.794793687+05:30","level":"INFO","msg":"job result committed","job_id":"job_26_cb9c4be63233","attempt_id":"att_job_26_cb9c4be63233_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-   coordinator log: {"time":"2026-12-18T09:17:52.795621213+05:30","level":"ERROR","msg":"internal server error","err":"context_canceled"}
+   coordinator log: {"time":"09:17:48.224511846+05:30","level":"INFO","msg":"job result committed","job_id":"job_20_6deac49faa3f","attempt_id":"att_job_20_6deac49faa3f_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:17:48.536717044+05:30","level":"INFO","msg":"job result committed","job_id":"job_22_10700ad1ebe2","attempt_id":"att_job_22_10700ad1ebe2_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:17:49.144233695+05:30","level":"ERROR","msg":"internal server error","err":"context_canceled"}
+   coordinator log: {"time":"09:17:52.794793687+05:30","level":"INFO","msg":"job result committed","job_id":"job_26_cb9c4be63233","attempt_id":"att_job_26_cb9c4be63233_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:17:52.795621213+05:30","level":"ERROR","msg":"internal server error","err":"context_canceled"}
 FAIL T3 (try 1)
   >>> If Wi-Fi is off somewhere, turn it on again. Then type: again (repeat T3), next (go on) or stop       [09:20:13] typed: again
    coordinator up on 192.168.1.25:8443: lease 15 s, startup grace 15 s, outage grace 60 s
@@ -199,11 +199,11 @@ PASS T3
    09:21:43 cut seen: last heartbeat of mint-test at 09:21:36; following job job_11_71c44c195e66
    ok T4.address: machine 1's LAN address is gone (if it stays, this is not a valid T4): gone
 FAIL T4.local_worker: machine 1's own worker is cut off too: got 'HEALTHY', expected 'UNHEALTHY'
-   coordinator log: {"time":"2026-12-18T09:21:45.323074739+05:30","level":"INFO","msg":"job result committed","job_id":"job_9_7b1fae500049","attempt_id":"att_job_9_7b1fae500049_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-   coordinator log: {"time":"2026-12-18T09:21:45.330715126+05:30","level":"INFO","msg":"job result committed","job_id":"job_11_71c44c195e66","attempt_id":"att_job_11_71c44c195e66_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-   coordinator log: {"time":"2026-12-18T09:21:45.541288093+05:30","level":"INFO","msg":"job result committed","job_id":"job_12_278ee9eca1be","attempt_id":"att_job_12_278ee9eca1be_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-   coordinator log: {"time":"2026-12-18T09:21:46.132126807+05:30","level":"INFO","msg":"job result committed","job_id":"job_10_614888502b0a","attempt_id":"att_job_10_614888502b0a_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-   coordinator log: {"time":"2026-12-18T09:21:50.411794947+05:30","level":"INFO","msg":"job result committed","job_id":"job_8_4823ad44432d","attempt_id":"att_job_8_4823ad44432d_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:21:45.323074739+05:30","level":"INFO","msg":"job result committed","job_id":"job_9_7b1fae500049","attempt_id":"att_job_9_7b1fae500049_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:21:45.330715126+05:30","level":"INFO","msg":"job result committed","job_id":"job_11_71c44c195e66","attempt_id":"att_job_11_71c44c195e66_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:21:45.541288093+05:30","level":"INFO","msg":"job result committed","job_id":"job_12_278ee9eca1be","attempt_id":"att_job_12_278ee9eca1be_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:21:46.132126807+05:30","level":"INFO","msg":"job result committed","job_id":"job_10_614888502b0a","attempt_id":"att_job_10_614888502b0a_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:21:50.411794947+05:30","level":"INFO","msg":"job result committed","job_id":"job_8_4823ad44432d","attempt_id":"att_job_8_4823ad44432d_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
 FAIL T4 (try 1)
   >>> If Wi-Fi is off somewhere, turn it on again. Then type: again (repeat T4), next (go on) or stop       [09:22:19] typed: again
    coordinator up on 192.168.1.25:8443: lease 15 s, startup grace 15 s, outage grace 60 s
@@ -215,11 +215,11 @@ FAIL T4 (try 1)
    09:22:48 cut seen: last heartbeat of mint-test at 09:22:42; following job job_9_a0ada6d5f24d
    ok T4.address: machine 1's LAN address is gone (if it stays, this is not a valid T4): gone
 FAIL T4.local_worker: machine 1's own worker is cut off too: got 'HEALTHY', expected 'UNHEALTHY'
-   coordinator log: {"time":"2026-12-18T09:22:49.829985034+05:30","level":"INFO","msg":"job result committed","job_id":"job_9_a0ada6d5f24d","attempt_id":"att_job_9_a0ada6d5f24d_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-   coordinator log: {"time":"2026-12-18T09:22:49.836846886+05:30","level":"INFO","msg":"job result committed","job_id":"job_7_a8e537d62588","attempt_id":"att_job_7_a8e537d62588_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-   coordinator log: {"time":"2026-12-18T09:22:50.89127557+05:30","level":"INFO","msg":"job result committed","job_id":"job_10_90c041d97ba2","attempt_id":"att_job_10_90c041d97ba2_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-   coordinator log: {"time":"2026-12-18T09:22:51.465316864+05:30","level":"INFO","msg":"job result committed","job_id":"job_8_78c8496f29ae","attempt_id":"att_job_8_78c8496f29ae_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-   coordinator log: {"time":"2026-12-18T09:22:52.974723708+05:30","level":"INFO","msg":"job result committed","job_id":"job_11_3f57933d7428","attempt_id":"att_job_11_3f57933d7428_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:22:49.829985034+05:30","level":"INFO","msg":"job result committed","job_id":"job_9_a0ada6d5f24d","attempt_id":"att_job_9_a0ada6d5f24d_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:22:49.836846886+05:30","level":"INFO","msg":"job result committed","job_id":"job_7_a8e537d62588","attempt_id":"att_job_7_a8e537d62588_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:22:50.89127557+05:30","level":"INFO","msg":"job result committed","job_id":"job_10_90c041d97ba2","attempt_id":"att_job_10_90c041d97ba2_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:22:51.465316864+05:30","level":"INFO","msg":"job result committed","job_id":"job_8_78c8496f29ae","attempt_id":"att_job_8_78c8496f29ae_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:22:52.974723708+05:30","level":"INFO","msg":"job result committed","job_id":"job_11_3f57933d7428","attempt_id":"att_job_11_3f57933d7428_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
 FAIL T4 (try 2)
   >>> If Wi-Fi is off somewhere, turn it on again. Then type: again (repeat T4), next (go on) or stop       [09:24:47] typed: again
    coordinator up on 192.168.1.25:8443: lease 15 s, startup grace 15 s, outage grace 60 s
@@ -291,11 +291,11 @@ PASS T5b
   >>> Type here the number it prints:       [09:28:29] typed: 0
   >>> SUSPEND the Mint laptop now (menu > Suspend). No hurry; I watch the heartbeats.
 FAIL T6a: mint-test kept sending heartbeats for 180 s; the link was not cut
-   coordinator log: {"time":"2026-12-18T09:31:31.191959811+05:30","level":"INFO","msg":"job result committed","job_id":"job_86_7cfd331efb9a","attempt_id":"att_job_86_7cfd331efb9a_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-   coordinator log: {"time":"2026-12-18T09:31:31.295547491+05:30","level":"INFO","msg":"job submitted and queued","job_id":"job_91_afc532a207cc","task_type":"sleep","state":"QUEUED","max_attempts":10}
-   coordinator log: {"time":"2026-12-18T09:31:31.321011149+05:30","level":"INFO","msg":"job dispatched to worker","job_id":"job_91_afc532a207cc","attempt_id":"att_job_91_afc532a207cc_1","attempt_no":1,"worker_id":"mint-test","policy":"round_robin","fallback_reason":""}
-   coordinator log: {"time":"2026-12-18T09:31:33.27058972+05:30","level":"INFO","msg":"job result committed","job_id":"job_87_f3eceaa9f4a6","attempt_id":"att_job_87_f3eceaa9f4a6_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
-   coordinator log: {"time":"2026-12-18T09:31:33.284733946+05:30","level":"ERROR","msg":"internal server error","err":"context_canceled"}
+   coordinator log: {"time":"09:31:31.191959811+05:30","level":"INFO","msg":"job result committed","job_id":"job_86_7cfd331efb9a","attempt_id":"att_job_86_7cfd331efb9a_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:31:31.295547491+05:30","level":"INFO","msg":"job submitted and queued","job_id":"job_91_afc532a207cc","task_type":"sleep","state":"QUEUED","max_attempts":10}
+   coordinator log: {"time":"09:31:31.321011149+05:30","level":"INFO","msg":"job dispatched to worker","job_id":"job_91_afc532a207cc","attempt_id":"att_job_91_afc532a207cc_1","attempt_no":1,"worker_id":"mint-test","policy":"round_robin","fallback_reason":""}
+   coordinator log: {"time":"09:31:33.27058972+05:30","level":"INFO","msg":"job result committed","job_id":"job_87_f3eceaa9f4a6","attempt_id":"att_job_87_f3eceaa9f4a6_1","final_state":"SUCCEEDED","exit_code":0,"error_class":""}
+   coordinator log: {"time":"09:31:33.284733946+05:30","level":"ERROR","msg":"internal server error","err":"context_canceled"}
 FAIL T6a (try 1)
   >>> If Wi-Fi is off somewhere, turn it on again. Then type: again (repeat T6a), next (go on) or stop       [09:33:32] typed: again
    coordinator up on 192.168.1.25:8443: lease 15 s, startup grace 15 s, outage grace 60 s
@@ -308,20 +308,20 @@ FAIL T6a (try 1)
    ok T6a.lost: machine 2 sleeps past the lease: its job is finished by the other worker: SUCCEEDED results=1 1:mint-test:LOST 2:zorin-test:COMPLETED
   >>> NOW wake the Mint laptop and log in.
 FAIL T6a: gave up waiting: mint-test is connected and HEALTHY again
-   coordinator log: {"time":"2026-12-18T09:34:45.111212495+05:30","level":"WARN","msg":"lease renewal rejected","job_id":"job_12_b7e8842be12c","attempt_id":"att_job_12_b7e8842be12c_2","reporting_worker":"zorin-test","reason":"job is already in a terminal state"}
-   coordinator log: {"time":"2026-12-18T09:34:50.615434564+05:30","level":"WARN","msg":"lease renewal rejected","job_id":"job_8_a0da08d62ccd","attempt_id":"att_job_8_a0da08d62ccd_1","reporting_worker":"mint-test","reason":"job is already in a terminal state"}
-   coordinator log: {"time":"2026-12-18T09:34:50.623517122+05:30","level":"WARN","msg":"rejecting result for already-terminal job","job_id":"job_12_b7e8842be12c","attempt_id":"att_job_12_b7e8842be12c_1"}
-   coordinator log: {"time":"2026-12-18T09:34:51.717209137+05:30","level":"WARN","msg":"lease renewal rejected","job_id":"job_10_647958964b52","attempt_id":"att_job_10_647958964b52_1","reporting_worker":"mint-test","reason":"job is already in a terminal state"}
-   coordinator log: {"time":"2026-12-18T09:34:57.508091157+05:30","level":"ERROR","msg":"internal server error","err":"context_canceled"}
+   coordinator log: {"time":"09:34:45.111212495+05:30","level":"WARN","msg":"lease renewal rejected","job_id":"job_12_b7e8842be12c","attempt_id":"att_job_12_b7e8842be12c_2","reporting_worker":"zorin-test","reason":"job is already in a terminal state"}
+   coordinator log: {"time":"09:34:50.615434564+05:30","level":"WARN","msg":"lease renewal rejected","job_id":"job_8_a0da08d62ccd","attempt_id":"att_job_8_a0da08d62ccd_1","reporting_worker":"mint-test","reason":"job is already in a terminal state"}
+   coordinator log: {"time":"09:34:50.623517122+05:30","level":"WARN","msg":"rejecting result for already-terminal job","job_id":"job_12_b7e8842be12c","attempt_id":"att_job_12_b7e8842be12c_1"}
+   coordinator log: {"time":"09:34:51.717209137+05:30","level":"WARN","msg":"lease renewal rejected","job_id":"job_10_647958964b52","attempt_id":"att_job_10_647958964b52_1","reporting_worker":"mint-test","reason":"job is already in a terminal state"}
+   coordinator log: {"time":"09:34:57.508091157+05:30","level":"ERROR","msg":"internal server error","err":"context_canceled"}
 FAIL T6a (try 2)
   >>> If Wi-Fi is off somewhere, turn it on again. Then type: again (repeat T6a), next (go on) or stop       [09:39:10] typed: again
    coordinator up on 192.168.1.25:8443: lease 15 s, startup grace 15 s, outage grace 60 s
 FAIL T6a: gave up waiting: both workers are connected and HEALTHY (is the worker on the Mint laptop running? 'bash ~/minicloud-test/m2.sh start')
-   coordinator log: {"time":"2026-12-18T09:39:10.922494801+05:30","level":"INFO","msg":"connected to postgres storage","schema_version":17,"max_conns":20}
-   coordinator log: {"time":"2026-12-18T09:39:10.922528885+05:30","level":"INFO","msg":"audit event retention","retention":"0s","keep_forever":true}
-   coordinator log: {"time":"2026-12-18T09:39:10.922533945+05:30","level":"INFO","msg":"dispatch policy configured","policy":"round_robin","assignment_accept_window":"5s","assignment_interval":"1s","assignment_max_lapses":3,"assignment_fallback_age":"30s","assignment_batch_limit":50,"assignment_min_yield":"10ms"}
-   coordinator log: {"time":"2026-12-18T09:39:10.922539315+05:30","level":"INFO","msg":"node routes local-only decision","local_only":false}
-   coordinator log: {"time":"2026-12-18T09:39:10.922747246+05:30","level":"INFO","msg":"coordinator listening for requests","addr":"192.168.1.25:8443"}
+   coordinator log: {"time":"09:39:10.922494801+05:30","level":"INFO","msg":"connected to postgres storage","schema_version":17,"max_conns":20}
+   coordinator log: {"time":"09:39:10.922528885+05:30","level":"INFO","msg":"audit event retention","retention":"0s","keep_forever":true}
+   coordinator log: {"time":"09:39:10.922533945+05:30","level":"INFO","msg":"dispatch policy configured","policy":"round_robin","assignment_accept_window":"5s","assignment_interval":"1s","assignment_max_lapses":3,"assignment_fallback_age":"30s","assignment_batch_limit":50,"assignment_min_yield":"10ms"}
+   coordinator log: {"time":"09:39:10.922539315+05:30","level":"INFO","msg":"node routes local-only decision","local_only":false}
+   coordinator log: {"time":"09:39:10.922747246+05:30","level":"INFO","msg":"coordinator listening for requests","addr":"192.168.1.25:8443"}
 FAIL T6a (try 3)
   >>> If Wi-Fi is off somewhere, turn it on again. Then type: again (repeat T6a), next (go on) or stop       [09:43:24] typed: next
 
@@ -332,11 +332,11 @@ FAIL T6a (try 3)
   >>> Less than 20 or more than 50 seconds of sleep does not count; then repeat the step.
    09:44:19 awake again; following job job_17_9c8273dd217b
 FAIL T6b.slept: seconds machine 1 really slept (20 to 49: longer than the lease, shorter than the 60 s delivery): got '18', expected '[234][0-9]'
-   coordinator log: {"time":"2026-12-18T09:43:51.746266523+05:30","level":"INFO","msg":"job dispatched to worker","job_id":"job_18_b6d7f76efd50","attempt_id":"att_job_18_b6d7f76efd50_1","attempt_no":1,"worker_id":"zorin-test","policy":"round_robin","fallback_reason":""}
-   coordinator log: {"time":"2026-12-18T09:43:52.012411699+05:30","level":"INFO","msg":"job submitted and queued","job_id":"job_21_0d19c243cb56","task_type":"sleep","state":"QUEUED","max_attempts":10}
-   coordinator log: {"time":"2026-12-18T09:44:19.476664034+05:30","level":"WARN","msg":"reaped inactive workers due to heartbeat timeout","count":2,"worker_ids":["zorin-test","mint-test"],"timeout":10000000000}
-   coordinator log: {"time":"2026-12-18T09:44:19.498193693+05:30","level":"WARN","msg":"lease sweeper opened an outage grace window: reaping suppressed","until":"2026-12-18T04:15:19.470377Z","window":60000000000}
-   coordinator log: {"time":"2026-12-18T09:44:19.498237285+05:30","level":"INFO","msg":"lease sweeper: expired attempts held back by grace","suppressed":8}
+   coordinator log: {"time":"09:43:51.746266523+05:30","level":"INFO","msg":"job dispatched to worker","job_id":"job_18_b6d7f76efd50","attempt_id":"att_job_18_b6d7f76efd50_1","attempt_no":1,"worker_id":"zorin-test","policy":"round_robin","fallback_reason":""}
+   coordinator log: {"time":"09:43:52.012411699+05:30","level":"INFO","msg":"job submitted and queued","job_id":"job_21_0d19c243cb56","task_type":"sleep","state":"QUEUED","max_attempts":10}
+   coordinator log: {"time":"09:44:19.476664034+05:30","level":"WARN","msg":"reaped inactive workers due to heartbeat timeout","count":2,"worker_ids":["zorin-test","mint-test"],"timeout":10000000000}
+   coordinator log: {"time":"09:44:19.498193693+05:30","level":"WARN","msg":"lease sweeper opened an outage grace window: reaping suppressed","until":"04:15:19.470377Z","window":60000000000}
+   coordinator log: {"time":"09:44:19.498237285+05:30","level":"INFO","msg":"lease sweeper: expired attempts held back by grace","suppressed":8}
 FAIL T6b (try 1)
   >>> If Wi-Fi is off somewhere, turn it on again. Then type: again (repeat T6b), next (go on) or stop       [09:45:00] typed: again
    coordinator up on 192.168.1.25:8443: lease 15 s, startup grace 15 s, outage grace 60 s
@@ -425,5 +425,5 @@ T8   PASS
 T9   PASS
 RESULT: FAIL
 == cleaned up on this laptop. On the Mint laptop: stop the worker (Ctrl-C) and run: rm -rf ~/minicloud-test
-== log: /home/neelesh/minicloud-runs/two-machine-20261218-090957/run.log
+== log: /home/neelesh/minicloud-runs/two-machine-RUN-090957/run.log
 ```

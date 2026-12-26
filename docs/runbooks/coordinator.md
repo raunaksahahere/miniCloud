@@ -6,7 +6,7 @@ This runbook sets up the MiniCloud coordinator and a local worker (`zorin-1`) as
 
 - **Never run `sudo` steps as an AI agent.** Every `sudo` command below is owner-run. Run `sudo -v` alone before pasting a block with several `sudo` lines.
 - **Secrets stay in `0600` or `0640` files**, never on a command line (`AGENTS.md` Hard rule 11).
-- **Status:** Installed and verified on Zorin on 2026-12-23 ([two-place run record](../runs/2026-12-23-two-places.md)).
+- **Status:** Installed and verified on Zorin ([two-place run record](../runs/two-places.md)).
 
 ---
 
@@ -70,7 +70,7 @@ MINICLOUD_LIMIT_EXEMPT_ADDRESSES=192.168.1.14,100.86.149.114
 
 `deployments/systemd/minicloud-coordinator.service` starts after `docker.service` and `network-online.target`, and restarts every 10 s (up to 10 starts in 10 minutes) if PostgreSQL is still coming up.
 
-On **Zorin (machine 1)** (verified on 2026-12-23):
+On **Zorin (machine 1)** (verified):
 
 ```bash
 cd ~/MiniCloud
@@ -136,7 +136,7 @@ If `IP Address:127.0.0.1` is missing, run the reissue command above **before** s
 
 `deployments/systemd/minicloud-worker-local.service` runs a local in-process worker (`zorin-1`) as `minicloud` talking to `https://127.0.0.1:8443`, with state in `/var/lib/minicloud-worker` (`StateDirectory=minicloud-worker`, mode `0700`). It includes `RestartPreventExitStatus=78` (exit `78` = distrusted; behaviour added in slice `V3-5j`).
 
-On **Zorin (machine 1)** (verified on 2026-12-23; follows [Remote Worker](remote-worker.md) Steps 9 to 14):
+On **Zorin (machine 1)** (verified; follows [Remote Worker](remote-worker.md) Steps 9 to 14):
 
 1. Install and verify the unit (do **not** enable or start it until the node is enrolled and approved, or it will exit and burn its start limit):
    ```bash
@@ -201,7 +201,7 @@ curl --cacert "$HOME/.config/minicloud-tls/ca.crt" https://127.0.0.1:8443/readyz
 
 ## 6. Upgrading (Generic, on Zorin)
 
-*(Run on 2026-12-24 on `0165f8a`: backup `minicloud-20261224T051045Z-schema17.dump`, stop, migrate with 0 applied, install, start, `/readyz` ready; [run record](../runs/2026-12-24-v3-gate-run.md).)*
+*(Run on `0165f8a`: backup `minicloud-051045Z-schema17.dump`, stop, migrate with 0 applied, install, start, `/readyz` ready; [run record](../runs/v3-gate-run.md).)*
 
 1. Take a pre-migration backup (see [Database Backup & Mover](backup.md#part-5-before-every-migration-or-release-upgrade-owner)):
    ```bash
