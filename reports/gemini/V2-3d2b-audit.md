@@ -1,7 +1,6 @@
 Task: V2-3d2b-audit
 Branch: agent/gemini/V2-3d2b-audit
 Work tip (last commit before this report): e607a52
-Date: 2026-12-06
 
 **Summary.** Verdict: **PASS (with minor follow-ups)** — follow-up reproduction with a recording proxy and controls established that `F-V2-3d2b-audit-1` is **(C) not reproducible** (`[Decided]`). On `94562bc` (V2-3d2b merge), the core memory check (`MemoryFits`, `WorkerMemoryCheck`, `Admit` rule 5), `checkMu` serialization, 2 s hung-probe abandon/recovery, `deliverDecline` status/retry/budget/fallback matrix, Part 0 `DefaultMaxAttempts` lock separation, PostgreSQL two-worker admission, and rolling-upgrade registration against real `v1.3.0` and `v1.2.0` coordinators all passed (`[Decided]`). Two minor findings (`F-V2-3d2b-audit-2`, `F-V2-3d2b-audit-3`) and surviving mutant `M25` are scheduled for fix round 2 (`reports/claude/V2-3d2b-fix2.md`); `A8` is accepted (log-only difference); `F-V2-3d2b-audit-4` is Info, pre-existing. Baseline gates on `94562bc`: `make gate` 791/221/0 (`DB COVERAGE OK: 559`), `make test-db` 338/0/0, `make test-security` 84/0/0, `make test-compat` v1.3.0/v1.2.0 PASS. After adding our 3 probe files (`d7f859d`): `make gate` 802/224/0 (`DB COVERAGE OK: 562`), `make test-db` 341/0/0, `make test-security` 84/0/0, `make test-compat` PASS. After adding `TestAudit_V23d2b_Attack11_RegisterBodyWithV130Decoder` (`e607a52`): `make gate` 803/224/0 (`DB COVERAGE OK: 562`).
 
