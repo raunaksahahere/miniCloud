@@ -1,7 +1,6 @@
 Task: R15-CAPACITY
 Branch: agent/gemini/R15-capacity
 Work tip (last commit before this report): 75b4393
-Date: 2026-12-24
 
 # Handoff R15-CAPACITY
 
@@ -75,14 +74,14 @@ Branch / last commit: `agent/gemini/R15-capacity` (from `origin/main` `fea111f`,
 ```
 MUTATION EXIT=1
     capacity_docker_test.go:89: samples=113 maxRunning=3 [mc-att_2_f582070b1e79 mc-att_1_40f818e77b45 mc-att_3_bbcaa7b8f26c] sawQueuedWhileAtCap=false (queued=0) totalDeclines=0 endAvail=6945 MiB (delta -39 MiB)
-    capacity_docker_test.go:89: exceeded K=2 concurrent containers in Docker: maxRunning=3 (first over-cap at 2026-12-24T15:04:41.349225411+05:30: [mc-att_2_f582070b1e79 mc-att_1_40f818e77b45 mc-att_3_bbcaa7b8f26c])
+    capacity_docker_test.go:89: exceeded K=2 concurrent containers in Docker: maxRunning=3 (first over-cap at 15:04:41.349225411+05:30: [mc-att_2_f582070b1e79 mc-att_1_40f818e77b45 mc-att_3_bbcaa7b8f26c])
 --- FAIL: TestDocker_E2E_MemoryCapacity (11.91s)
     --- FAIL: TestDocker_E2E_MemoryCapacity/Limited (11.91s)
 ```
 - Flake observed in first `make test-docker` (`/tmp/r15-test-docker.log`, `PASS 43 SKIP 0 FAIL 1`):
 ```
     capacity_docker_test.go:89: samples=182 maxRunning=3 [mc-att_8_729fd0a95eb5 mc-att_7_b8da7cc2a4bf mc-att_6_ce49acb615c3] sawQueuedWhileAtCap=true (queued=3) totalDeclines=3 endAvail=6917 MiB (delta +129 MiB)
-    capacity_docker_test.go:89: exceeded K=2 concurrent containers in Docker: maxRunning=3 (first over-cap at 2026-12-24T15:15:41.125535834+05:30: [mc-att_8_729fd0a95eb5 mc-att_7_b8da7cc2a4bf mc-att_6_ce49acb615c3])
+    capacity_docker_test.go:89: exceeded K=2 concurrent containers in Docker: maxRunning=3 (first over-cap at 15:15:41.125535834+05:30: [mc-att_8_729fd0a95eb5 mc-att_7_b8da7cc2a4bf mc-att_6_ce49acb615c3])
 ```
 
 ### Final deterministic `capRepo` test — 5 consecutive runs (verbatim summary lines)
@@ -91,7 +90,7 @@ MUTATION EXIT=1
 worker ID (container label io.minicloud.worker_id) w-e2e-ef566c3d262abccf, image docker.io/library/busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
     capacity_docker_test.go:114: LIMITED: total=416 MiB avail=416 MiB reserve=64 MiB offer=352 MiB (fits 2*128=256 and 2*176=352; blocks 3*128=384 and 3*176=528)
     capacity_docker_test.go:114: samples=170 maxRunning=2 [mc-att_1_989f89aaa94a mc-att_2_efbd49a9ab77] sawQueuedWhileAtCap=true (queued=3) totalDeclines=0
-    capacity_docker_test.go:114: ordering OK: 1st finished 2026-12-24T09:47:23.274280632Z, 3rd started 2026-12-24T09:47:23.424116766Z (gap 149.836134ms)
+    capacity_docker_test.go:114: ordering OK: 1st finished 09:47:23.274280632Z, 3rd started 09:47:23.424116766Z (gap 149.836134ms)
     capacity_docker_test.go:117: CONTROL: total=1072 MiB avail=1072 MiB reserve=64 MiB offer=1008 MiB (fits 5 jobs of 176 MiB)
     capacity_docker_test.go:117: samples=58 maxRunning=5 [mc-att_5_cbf3bd2bf17c mc-att_1_927e02339041 mc-att_2_beb9e13f0ea1 mc-att_4_181d9f2512e0 mc-att_3_b1e954eb7a53] sawQueuedWhileAtCap=false (queued=0) totalDeclines=0
 --- PASS: TestDocker_E2E_MemoryCapacity (24.06s)
@@ -102,7 +101,7 @@ end check: no container with label io.minicloud.worker_id=w-e2e-ef566c3d262abccf
 worker ID (container label io.minicloud.worker_id) w-e2e-20ce163dd3dd545b, image docker.io/library/busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
     capacity_docker_test.go:114: LIMITED: total=416 MiB avail=416 MiB reserve=64 MiB offer=352 MiB (fits 2*128=256 and 2*176=352; blocks 3*128=384 and 3*176=528)
     capacity_docker_test.go:114: samples=169 maxRunning=2 [mc-att_2_7a87422260f2 mc-att_1_4a5713592752] sawQueuedWhileAtCap=true (queued=3) totalDeclines=0
-    capacity_docker_test.go:114: ordering OK: 1st finished 2026-12-24T09:47:47.47501049Z, 3rd started 2026-12-24T09:47:47.639836491Z (gap 164.826001ms)
+    capacity_docker_test.go:114: ordering OK: 1st finished 09:47:47.47501049Z, 3rd started 09:47:47.639836491Z (gap 164.826001ms)
     capacity_docker_test.go:117: CONTROL: total=1072 MiB avail=1072 MiB reserve=64 MiB offer=1008 MiB (fits 5 jobs of 176 MiB)
     capacity_docker_test.go:117: samples=58 maxRunning=5 [mc-att_2_2affa8aa3b87 mc-att_5_68b3d06ff35f mc-att_1_daae3ae2964f mc-att_4_87e9cda422ae mc-att_3_50392a4fdb2d] sawQueuedWhileAtCap=false (queued=0) totalDeclines=0
 --- PASS: TestDocker_E2E_MemoryCapacity (23.95s)
@@ -113,7 +112,7 @@ end check: no container with label io.minicloud.worker_id=w-e2e-20ce163dd3dd545b
 worker ID (container label io.minicloud.worker_id) w-e2e-185ab3e7f89f6de0, image docker.io/library/busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
     capacity_docker_test.go:114: LIMITED: total=416 MiB avail=416 MiB reserve=64 MiB offer=352 MiB (fits 2*128=256 and 2*176=352; blocks 3*128=384 and 3*176=528)
     capacity_docker_test.go:114: samples=167 maxRunning=2 [mc-att_2_b6cbc3be9a94 mc-att_1_4f24c91d8d4b] sawQueuedWhileAtCap=true (queued=3) totalDeclines=0
-    capacity_docker_test.go:114: ordering OK: 1st finished 2026-12-24T09:48:11.345739611Z, 3rd started 2026-12-24T09:48:11.397470316Z (gap 51.730705ms)
+    capacity_docker_test.go:114: ordering OK: 1st finished 09:48:11.345739611Z, 3rd started 09:48:11.397470316Z (gap 51.730705ms)
     capacity_docker_test.go:117: CONTROL: total=1072 MiB avail=1072 MiB reserve=64 MiB offer=1008 MiB (fits 5 jobs of 176 MiB)
     capacity_docker_test.go:117: samples=58 maxRunning=5 [mc-att_3_5f7b565a957e mc-att_5_b6024d2067b6 mc-att_1_1ef45f81dde5 mc-att_2_5d07c5709b4a mc-att_4_a1f1ac6103b8] sawQueuedWhileAtCap=false (queued=0) totalDeclines=0
 --- PASS: TestDocker_E2E_MemoryCapacity (23.68s)
@@ -124,7 +123,7 @@ end check: no container with label io.minicloud.worker_id=w-e2e-185ab3e7f89f6de0
 worker ID (container label io.minicloud.worker_id) w-e2e-cdaba6fa1ae40af7, image docker.io/library/busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
     capacity_docker_test.go:114: LIMITED: total=416 MiB avail=416 MiB reserve=64 MiB offer=352 MiB (fits 2*128=256 and 2*176=352; blocks 3*128=384 and 3*176=528)
     capacity_docker_test.go:114: samples=169 maxRunning=2 [mc-att_2_2bd14c9f2d5d mc-att_1_d40deb1b6c3a] sawQueuedWhileAtCap=true (queued=3) totalDeclines=0
-    capacity_docker_test.go:114: ordering OK: 1st finished 2026-12-24T09:48:35.393989999Z, 3rd started 2026-12-24T09:48:35.561820453Z (gap 167.830454ms)
+    capacity_docker_test.go:114: ordering OK: 1st finished 09:48:35.393989999Z, 3rd started 09:48:35.561820453Z (gap 167.830454ms)
     capacity_docker_test.go:117: CONTROL: total=1072 MiB avail=1072 MiB reserve=64 MiB offer=1008 MiB (fits 5 jobs of 176 MiB)
     capacity_docker_test.go:117: samples=58 maxRunning=5 [mc-att_5_151e3d8f0a51 mc-att_2_5cb6d4d656e8 mc-att_3_fa886321b178 mc-att_4_130e915621f5 mc-att_1_4d53f0fde1b2] sawQueuedWhileAtCap=false (queued=0) totalDeclines=0
 --- PASS: TestDocker_E2E_MemoryCapacity (23.98s)
@@ -135,7 +134,7 @@ end check: no container with label io.minicloud.worker_id=w-e2e-cdaba6fa1ae40af7
 worker ID (container label io.minicloud.worker_id) w-e2e-ebe35fb4b9038502, image docker.io/library/busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
     capacity_docker_test.go:114: LIMITED: total=416 MiB avail=416 MiB reserve=64 MiB offer=352 MiB (fits 2*128=256 and 2*176=352; blocks 3*128=384 and 3*176=528)
     capacity_docker_test.go:114: samples=169 maxRunning=2 [mc-att_1_cfc6d02fe11e mc-att_2_3f5bc80045d2] sawQueuedWhileAtCap=true (queued=3) totalDeclines=0
-    capacity_docker_test.go:114: ordering OK: 1st finished 2026-12-24T09:48:59.506452615Z, 3rd started 2026-12-24T09:48:59.695318891Z (gap 188.866276ms)
+    capacity_docker_test.go:114: ordering OK: 1st finished 09:48:59.506452615Z, 3rd started 09:48:59.695318891Z (gap 188.866276ms)
     capacity_docker_test.go:117: CONTROL: total=1072 MiB avail=1072 MiB reserve=64 MiB offer=1008 MiB (fits 5 jobs of 176 MiB)
     capacity_docker_test.go:117: samples=58 maxRunning=5 [mc-att_2_7878fc775c6d mc-att_3_19222553587a mc-att_4_6facc953f274 mc-att_1_309beba21b4e mc-att_5_f353ebecb3f9] sawQueuedWhileAtCap=false (queued=0) totalDeclines=0
 --- PASS: TestDocker_E2E_MemoryCapacity (23.99s)
@@ -162,7 +161,7 @@ index fb55919..503f638 100644
 MUTATION EXIT=1
     capacity_docker_test.go:114: LIMITED: total=416 MiB avail=416 MiB reserve=64 MiB offer=352 MiB (fits 2*128=256 and 2*176=352; blocks 3*128=384 and 3*176=528)
     capacity_docker_test.go:114: samples=113 maxRunning=3 [mc-att_3_69c95e907436 mc-att_1_5d9594a586c1 mc-att_2_df8cfa3cc836] sawQueuedWhileAtCap=false (queued=0) totalDeclines=0
-    capacity_docker_test.go:114: exceeded K=2 concurrent containers in Docker: maxRunning=3 (first over-cap at 2026-12-24T15:19:20.35043328+05:30: [mc-att_3_69c95e907436 mc-att_1_5d9594a586c1 mc-att_2_df8cfa3cc836])
+    capacity_docker_test.go:114: exceeded K=2 concurrent containers in Docker: maxRunning=3 (first over-cap at 15:19:20.35043328+05:30: [mc-att_3_69c95e907436 mc-att_1_5d9594a586c1 mc-att_2_df8cfa3cc836])
 --- FAIL: TestDocker_E2E_MemoryCapacity (12.00s)
     --- FAIL: TestDocker_E2E_MemoryCapacity/Limited (12.00s)
 end check: no container with label io.minicloud.worker_id=w-e2e-44f60c9a1eb6feac remains
