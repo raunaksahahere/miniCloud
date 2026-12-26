@@ -1,7 +1,6 @@
 Task: V3-4-ADR
 Branch: agent/claude/V3-4-ADR
 Work tip (last commit before this report): 3b15084
-Date: 2026-12-16
 
 # Handoff V3-4-ADR
 
@@ -84,22 +83,22 @@ GLIBC_2.34
 ```
 === RUN   TestProbeV34
     zz_v34_probe_test.go:72: P1 protocol: HTTP 200 HTTP/1.1 in 0s
-2026/12/16 18:34:50 http: TLS handshake error from 127.0.0.1:52414: tls: failed to verify certificate: x509: certificate has expired or is not yet valid: current time 2026-12-16T18:34:50+05:30 is after 2026-12-16T12:04:50Z
+18:34:50 http: TLS handshake error from 127.0.0.1:52414: tls: failed to verify certificate: x509: certificate has expired or is not yet valid: current time 18:34:50+05:30 is after 12:04:50Z
     zz_v34_probe_test.go:73: P2 expired client certificate: Get "https://127.0.0.1:43025/v1/enroll/status": remote error: tls: expired certificate after 0s
     zz_v34_probe_test.go:77: P3 one-way delay 100 ms: HTTP 200 HTTP/1.1 in 500ms
     zz_v34_probe_test.go:77: P3 one-way delay 400 ms: HTTP 200 HTTP/1.1 in 2.01s
-2026/12/16 18:34:54 http: TLS handshake error from 127.0.0.1:52448: read tcp 127.0.0.1:39141->127.0.0.1:52448: i/o timeout
+18:34:54 http: TLS handshake error from 127.0.0.1:52448: read tcp 127.0.0.1:39141->127.0.0.1:52448: i/o timeout
     zz_v34_probe_test.go:77: P3 one-way delay 800 ms: Get "https://127.0.0.1:43025/healthz": EOF after 2s
-2026/12/16 18:34:56 http: TLS handshake error from 127.0.0.1:52450: read tcp 127.0.0.1:39141->127.0.0.1:52450: i/o timeout
+18:34:56 http: TLS handshake error from 127.0.0.1:52450: read tcp 127.0.0.1:39141->127.0.0.1:52450: i/o timeout
     zz_v34_probe_test.go:77: P3 one-way delay 900 ms: Get "https://127.0.0.1:43025/healthz": EOF after 2s
-2026/12/16 18:34:58 http: TLS handshake error from 127.0.0.1:52452: read tcp 127.0.0.1:39141->127.0.0.1:52452: i/o timeout
+18:34:58 http: TLS handshake error from 127.0.0.1:52452: read tcp 127.0.0.1:39141->127.0.0.1:52452: i/o timeout
     zz_v34_probe_test.go:77: P3 one-way delay 1100 ms: Get "https://127.0.0.1:43025/healthz": EOF after 2.2s
-2026/12/16 18:35:00 http: TLS handshake error from 127.0.0.1:52092: read tcp 127.0.0.1:39141->127.0.0.1:52092: i/o timeout
+18:35:00 http: TLS handshake error from 127.0.0.1:52092: read tcp 127.0.0.1:39141->127.0.0.1:52092: i/o timeout
     zz_v34_probe_test.go:77: P3 one-way delay 1500 ms: Get "https://127.0.0.1:43025/healthz": EOF after 3s
-2026/12/16 18:35:01 WARN authentication failed cause="certificate names no node" count=1 route="GET /v1/enroll/status" remote=127.0.0.1:52096
+18:35:01 WARN authentication failed cause="certificate names no node" count=1 route="GET /v1/enroll/status" remote=127.0.0.1:52096
     zz_v34_probe_test.go:81: P4 before blackhole: HTTP 401 HTTP/1.1 in 0s
     zz_v34_probe_test.go:84: P4 request sent in a blackhole that heals after 5 s: Get "https://127.0.0.1:43025/v1/enroll/status": net/http: TLS handshake timeout after 10s
-2026/12/16 18:35:11 WARN authentication failed cause="certificate names no node" count=1 route="GET /v1/enroll/status" remote=127.0.0.1:56820
+18:35:11 WARN authentication failed cause="certificate names no node" count=1 route="GET /v1/enroll/status" remote=127.0.0.1:56820
     zz_v34_probe_test.go:85: P4 next request: HTTP 401 HTTP/1.1 in 0s
 --- PASS: TestProbeV34 (21.73s)
 PASS
@@ -216,12 +215,11 @@ Security review:
 Task: V3-4-ADR-fix1
 Branch: `agent/claude/V3-4-ADR`
 Work tip (last commit before this section): `b20fe46`
-Date: 2026-12-17
 
 Merged `origin/agent/gemini/V3-4-ADR-audit` (`30f8067`, fast-forward); `origin/main` was already contained. Design only: no code, migration, setting or test.
 
 What changed:
-- ADR-0027 Status is **Accepted** (2026-12-17). `docs/agents/TASKS.md` has one new entry at the end of the section.
+- ADR-0027 Status is **Accepted**. `docs/agents/TASKS.md` has one new entry at the end of the section.
 - Owner answers recorded in Section 14: OD-52 **A and B together**, OD-53 **A**, OD-54 **A**, OD-55 **A**, OD-56 **C**, and V3-4 **waits** for the real two-machine run if machine 2 is late. Sections 1, 3.1, 3.3, 4.3, 7, 8.1, 9.2, 11 and 15 now agree with them.
 - Section 11: no slice waits for an answer. V3-4a, V3-4b and V3-4c can start now. Because of OD-56 C, the systemd unit moved from V3-4c to V3-4e, after the two-machine run, so V3-4e now needs machine 2 for the unit's own test [Proposed].
 - OD-55 B size estimate added as future work (Proposed, no decision): medium, two slices, one migration, roughly 300 to 500 production lines and 600 to 1000 test lines. This is an estimate from code reading. The comparison figure (V3-3c2, 625 lines added in 13 files) is measured with `git diff --stat 24cb3e3^1 24cb3e3 -- internal cmd tests`.
