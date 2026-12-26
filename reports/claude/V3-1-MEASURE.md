@@ -1,7 +1,6 @@
 Task: V3-1-MEASURE
 Branch: agent/claude/V3-1-MEASURE
 Work tip (last commit before this report): deb6c6f
-Date: 2026-12-14
 
 # Handoff V3-1-MEASURE
 
@@ -468,7 +467,7 @@ Output (exit 0):
           stderr: ""
           [rc=0]
     probes_test.go:47: $ docker start -a mc-measure-9
-          stdout: "dd_rc=137\n-rw-r--r--    1 root     root      31436800 Dec 14 07:17 /work/f\n"
+          stdout: "dd_rc=137\n-rw-r--r--    1 root     root      31436800 07:17 /work/f\n"
           stderr: "Killed\n"
           [rc=0]
     probes_test.go:53:   state: ExitCode=0 Error="" OOMKilled=true Status=exited
@@ -510,7 +509,7 @@ Output (exit 0):
           Config.Entrypoint: null
           Config.User: "65534:65534"
           Config.WorkingDir: "/work"
-          Created: "2026-12-14T07:17:38.805532139Z"
+          Created: "07:17:38.805532139Z"
           HostConfig.AppArmorProfile: "\u003cABSENT\u003e"
           HostConfig.Binds: null
           HostConfig.CapAdd: null
@@ -545,7 +544,7 @@ Output (exit 0):
           stderr: ""
           [rc=0]
     probes_test.go:47: $ docker inspect mc-measure-14 --format after start: AppArmorProfile={{json .AppArmorProfile}} StartedAt={{.State.StartedAt}}
-          stdout: "after start: AppArmorProfile=\"\" StartedAt=2026-12-14T07:17:38.867089502Z\n"
+          stdout: "after start: AppArmorProfile=\"\" StartedAt=07:17:38.867089502Z\n"
           stderr: ""
           [rc=0]
     probes_test.go:172: === P7 non-root + read-only write barrier
@@ -554,7 +553,7 @@ Output (exit 0):
           stderr: ""
           [rc=0]
     probes_test.go:47: $ docker start -a mc-measure-15
-          stdout: "uid=65534(nobody) gid=65534(nobody) groups=65534(nobody)\nwrite /work/a: ok\nwrite /tmp/a: ok\nwrite /a: FAIL \nwrite /etc/a: FAIL \ndrwxrwxrwt    2 root     root            80 Dec 14 07:17 /tmp\ndrwxrwxrwt    2 root     root            60 Dec 14 07:17 /work\noverlay / overlay ro,relatime,lowerdir=/home/mcworker/.local/share/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/39/fs:/home/mcworker/.local/share/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/2/fs,upperdir=/home/mcworker/.local/share/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/40/fs,workdir=/home/mcworker/.local/share/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/40/work,redirect_dir=nofollow,userxattr 0 0\ntmpfs /tmp tmpfs rw,nosuid,nodev,noexec,relatime,size=8192k,uid=997,gid=985,inode64 0 0\ntmpfs /work tmpfs rw,nosuid,nodev,noexec,relatime,size=16384k,uid=997,gid=985,inode64 0 0\n"
+          stdout: "uid=65534(nobody) gid=65534(nobody) groups=65534(nobody)\nwrite /work/a: ok\nwrite /tmp/a: ok\nwrite /a: FAIL \nwrite /etc/a: FAIL \ndrwxrwxrwt    2 root     root            80 07:17 /tmp\ndrwxrwxrwt    2 root     root            60 07:17 /work\noverlay / overlay ro,relatime,lowerdir=/home/mcworker/.local/share/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/39/fs:/home/mcworker/.local/share/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/2/fs,upperdir=/home/mcworker/.local/share/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/40/fs,workdir=/home/mcworker/.local/share/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/40/work,redirect_dir=nofollow,userxattr 0 0\ntmpfs /tmp tmpfs rw,nosuid,nodev,noexec,relatime,size=8192k,uid=997,gid=985,inode64 0 0\ntmpfs /work tmpfs rw,nosuid,nodev,noexec,relatime,size=16384k,uid=997,gid=985,inode64 0 0\n"
           stderr: "sh: can't create /a: Read-only file system\nsh: can't create /etc/a: Read-only file system\n"
           [rc=0]
     probes_test.go:180: === P8 per-run cost, 10 runs, full flags, true

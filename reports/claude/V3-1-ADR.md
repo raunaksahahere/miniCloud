@@ -2,7 +2,6 @@
 Task: V3-1-ADR (design the Docker executor; design only, no code)
 Branch: agent/claude/V3-1-ADR (based on origin/main at 8c2bc4d)
 Work tip (last commit before this report): a82ae47
-Date: 2026-12-08
 
 What changed: `docs/adr/0024-docker-executor.md` (new, Status Proposed) in `52be240`; V3-1-ADR row and entry at the end of the Active table and section of `docs/agents/TASKS.md` in `a82ae47`. No code, no migration, no setting. The Docker installation was not changed: only read-only commands were run (below), no container was started.
 
@@ -17,7 +16,6 @@ Client: Docker Engine - Community
  API version:       1.57
  Go version:        go1.27.4
  Git commit:        c48360f
- Built:             Tue Nov 24 19:44:17 2026
  OS/Arch:           linux/amd64
  Context:           default
 
@@ -27,7 +25,6 @@ Server: Docker Engine - Community
   API version:      1.57 (minimum version 1.40)
   Go version:       go1.27.4
   Git commit:       54cd494
-  Built:            Tue Nov 24 19:44:40 2026
   OS/Arch:          linux/amd64
   Experimental:     false
  containerd:
@@ -109,7 +106,7 @@ $ id -nG
 [user] adm cdrom sudo dip plugdev users lpadmin sambashare docker
 
 $ ls -l /var/run/docker.sock
-srw-rw---- 1 root docker 0 Dec  7 20:19 /var/run/docker.sock
+srw-rw---- 1 root docker 0 20:19 /var/run/docker.sock
 
 $ dpkg -S /usr/bin/docker
 docker-ce-cli: /usr/bin/docker
@@ -251,7 +248,7 @@ Branch `agent/claude/V3-1-ADR`, work tip `a82ae47`, report in the next commit. G
 
 ## Fix round 1
 
-Task: V3-1-ADR fix round 1 (audit `reports/gemini/V3-1-ADR-audit.md` on `origin/agent/gemini/V3-1-ADR-audit`, tip `3f2dbc9`, verdict CHANGES REQUIRED). Branch `agent/claude/V3-1-ADR`, from `7146fd5`, `origin/main` merged first (`7bf0904`; `docs/agents/TASKS.md` conflict: both sides kept, nothing else changed). Date 2026-12-08. Only the ADR, the TASKS.md entry and this report changed; no Go code, no Makefile, no tests, no migration.
+Task: V3-1-ADR fix round 1 (audit `reports/gemini/V3-1-ADR-audit.md` on `origin/agent/gemini/V3-1-ADR-audit`, tip `3f2dbc9`, verdict CHANGES REQUIRED). Branch `agent/claude/V3-1-ADR`, from `7146fd5`, `origin/main` merged first (`7bf0904`; `docs/agents/TASKS.md` conflict: both sides kept, nothing else changed). Date. Only the ADR, the TASKS.md entry and this report changed; no Go code, no Makefile, no tests, no migration.
 
 ### FR1.1 Findings
 
@@ -273,7 +270,7 @@ Gemini's other claims checked against Part 2: P1 (attach with `--log-driver none
 
 Image pulled once: `docker pull busybox:1.37`, digest `sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec`; afterwards only `busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec`. Image kept for V3-1d. Every container `--network none`, labels `io.minicloud.managed=1` and `io.minicloud.test_run=v3-1-probe`, name `mc-probe-<n>`. Scripts in `~/mc-docker-probe/`, deleted at the end. No sudo, no daemon change, `minicloud-postgres` untouched.
 
-| # | Result (Docker 29.10.1, this machine, 2026-12-08) | ADR or audit contradicted? |
+| # | Result (Docker 29.10.1, this machine) | ADR or audit contradicted? |
 |---|---|---|
 | P1 | stdout and stderr separate on `start -a`; `docker logs` errors | no |
 | P2 | `--init`: exit 127/126, `State.Error` `""`, tini line on stderr, `docker start` rc = program code. No init: `docker start` rc 1, `Status` `created`, `State.Error` set. `sh -c nonexistent`: 127 both ways | **ADR wrong** (Section 7.5); audit right |
@@ -488,7 +485,7 @@ $ docker create --name mc-probe-9 --network none --label io.minicloud.managed=1 
 $ docker start -a mc-probe-9
 Killed
 dd_rc=137
--rw-r--r--    1 root     root      31375360 Dec  8 18:06 /work/f
+-rw-r--r--    1 root     root      31375360 18:06 /work/f
 [rc=0]
 ExitCode=0 Error="" OOMKilled=true Status=exited
 === P4 smallest --memory
@@ -575,7 +572,7 @@ $ docker create --name mc-probe-16 --network none --label io.minicloud.managed=1
   ],
   "AppArmorProfile": "",
   "HostConfig.AppArmorProfile": null,
-  "Created": "2026-12-08T18:06:39.554411246Z",
+  "Created": "18:06:39.554411246Z",
   "State.Status": "created",
   "State.StartedAt": "0001-01-01T00:00:00Z",
   "State.FinishedAt": "0001-01-01T00:00:00Z"
@@ -584,7 +581,7 @@ $ docker create --name mc-probe-16 --network none --label io.minicloud.managed=1
 $ docker start -a mc-probe-16
 hello
 [rc=0]
-after start: AppArmorProfile=docker-default StartedAt=2026-12-08T18:06:39.615168103Z
+after start: AppArmorProfile=docker-default StartedAt=18:06:39.615168103Z
 === P7 non-root + read-only write barrier (ADR /tmp flags, no mode on /tmp)
 $ docker create --name mc-probe-17 --network none --label io.minicloud.managed=1 --label io.minicloud.test_run=v3-1-probe --log-driver none --user 65534:65534 --read-only --tmpfs /work:rw,nosuid,nodev,size=16m,mode=1777 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,size=8m busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec sh -c 
   id; for p in /work/a /tmp/a /a /etc/a; do if echo x > $p 2>/tmp/e || echo x > $p 2>/work/e; then echo "write $p: ok"; else echo "write $p: FAIL $(cat /work/e 2>/dev/null)"; fi; done
@@ -601,8 +598,8 @@ write /a: FAIL
 sh: can't create /etc/a: Read-only file system
 sh: can't create /etc/a: Read-only file system
 write /etc/a: FAIL 
-drwxrwxrwt    2 root     root            80 Dec  8 18:06 /tmp
-drwxrwxrwt    2 root     root            60 Dec  8 18:06 /work
+drwxrwxrwt    2 root     root            80 18:06 /tmp
+drwxrwxrwt    2 root     root            60 18:06 /work
 overlay / overlay ro,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/136/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/107/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/137/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/137/work,nouserxattr 0 0
 tmpfs /tmp tmpfs rw,nosuid,nodev,noexec,relatime,size=8192k,inode64 0 0
 tmpfs /work tmpfs rw,nosuid,nodev,noexec,relatime,size=16384k,inode64 0 0
@@ -714,7 +711,7 @@ GATE PASSED (239 skipped; a skip is not a pass, AGENTS.md section 5) (full log: 
 
 ## Fix round 2
 
-Task: V3-1-ADR fix round 2 (audit section "Fix round 1 check" on `origin/agent/gemini/V3-1-ADR-audit`, tip `db3e188`: all of F-1 to F-7 fixed, two new Minor findings, one nit). Branch `agent/claude/V3-1-ADR` from `c658966`; `origin/main` (`bf5c537`) already contained, no merge needed. Date 2026-12-09. OD-30 to OD-35 stay open.
+Task: V3-1-ADR fix round 2 (audit section "Fix round 1 check" on `origin/agent/gemini/V3-1-ADR-audit`, tip `db3e188`: all of F-1 to F-7 fixed, two new Minor findings, one nit). Branch `agent/claude/V3-1-ADR` from `c658966`; `origin/main` (`bf5c537`) already contained, no merge needed. Date. OD-30 to OD-35 stay open.
 
 ### FR2.1 Fixes
 

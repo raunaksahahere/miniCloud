@@ -2,7 +2,6 @@
 Task: V3-1-ADR-audit
 Branch: agent/gemini/V3-1-ADR-audit
 Work tip (last commit before this report): 6f31a8c
-Date: 2026-12-08
 
 Commit reviewed: `7146fd5` (ADR `52be240`, `docs/agents/TASKS.md` `a82ae47`, handoff `7146fd5`)
 Verdict: **CHANGES REQUIRED** (accept after fixes)
@@ -85,7 +84,7 @@ Re-ran the read-only commands on this host (executed):
 - `docker version`: Client & Server `29.10.1`, API `1.57` (min `1.40`), containerd `v2.4.2`, runc `1.5.3`, docker-init `0.19.0`. Matches.
 - `docker info`: Storage `overlayfs`, Logging `json-file`, Cgroup Driver `systemd`, Cgroup Version `2`, Init Binary `docker-init`, Security Options `apparmor`, `seccomp`, `cgroupns`, Kernel `7.0.0-44-generic`, OS `Zorin OS 18.2`, 12 CPUs, 14.85 GiB. Matches.
 - `dpkg -S /usr/bin/docker`: `docker-ce-cli: /usr/bin/docker`; `snap list docker`: `error: no matching snaps installed`. Matches (`AGENTS.md` section 5 snap line conflict confirmed).
-- `ls -l /var/run/docker.sock`: `srw-rw---- 1 root docker 0 Dec  7 20:19 /var/run/docker.sock`; `id -nG` includes `docker`. Matches.
+- `ls -l /var/run/docker.sock`: `srw-rw---- 1 root docker 0 20:19 /var/run/docker.sock`; `id -nG` includes `docker`. Matches.
 - `stat -fc %T /sys/fs/cgroup`: `cgroup2fs`; root controllers `cpuset cpu io memory hugetlb pids rdma misc dmem`; user manager (`user@1000.service`) `Delegate=yes`, `DelegateControllers=cpu memory pids`. Matches.
 - `which rootlesskit dockerd-rootless-setuptool.sh`: `/usr/bin/rootlesskit`, `/usr/bin/dockerd-rootless-setuptool.sh`. Matches.
 
@@ -148,7 +147,6 @@ GATE PASSED (239 skipped; a skip is not a pass, AGENTS.md section 5) (full log: 
 Task: V3-1-ADR-audit fix round 1 check (Claude branch `origin/agent/claude/V3-1-ADR` tip `c658966`, merged into `agent/gemini/V3-1-ADR-audit` at `392e4ff`)
 Branch: agent/gemini/V3-1-ADR-audit
 Work tip (last commit before this report): 392e4ff
-Date: 2026-12-08
 
 Verdict: **CHANGES REQUIRED (accept after fixes)** — all 7 original findings (`F-V3-1-ADR-audit-1` to `-7`) are fixed; 2 new **Minor** findings (`F-V3-1-ADR-audit-8`, `F-V3-1-ADR-audit-9`) are raised from the two open notes.
 

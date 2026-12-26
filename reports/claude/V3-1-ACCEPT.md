@@ -2,14 +2,13 @@
 Task: V3-1-ACCEPT (record owner answers OD-30 to OD-35 in ADR-0024; design and docs only)
 Branch: agent/claude/V3-1-ACCEPT (based on origin/main at ddf9688)
 Work tip (last commit before this report): 287fbe8
-Date: 2026-12-09
 
 Branch / last commit: `agent/claude/V3-1-ACCEPT`, work tip `287fbe8` (this report is committed after it).
 
 What changed (by file):
 - `docs/adr/0024-docker-executor.md` (`3fc9b93`):
-  - Status: **Accepted (2026-12-09)**, with an "Owner answers" list. The orchestrator design that follows from the answers is labelled [Proposed] until this task merges; at that merge the remaining [Proposed] statements become Decided, as ADR-0023 did.
-  - New labels: `[Decided: owner OD-n]` and `[Unmeasured]`. The three `[Owner question OD-n]` labels (Sections 3.1, 5, 10.2) are now `[Decided: owner OD-n]`. In Section 15, each of OD-30 to OD-35 carries "Answered (owner, 2026-12-09): X"; the options are kept as the record, and the recommendations that were not taken (OD-30 A, OD-32 "A for dev slices") are marked "(not taken)".
+  - Status: **Accepted**, with an "Owner answers" list. The orchestrator design that follows from the answers is labelled [Proposed] until this task merges; at that merge the remaining [Proposed] statements become Decided, as ADR-0023 did.
+  - New labels: `[Decided: owner OD-n]` and `[Unmeasured]`. The three `[Owner question OD-n]` labels (Sections 3.1, 5, 10.2) are now `[Decided: owner OD-n]`. In Section 15, each of OD-30 to OD-35 carries "Answered (owner): X"; the options are kept as the record, and the recommendations that were not taken (OD-30 A, OD-32 "A for dev slices") are marked "(not taken)".
   - OD-30 C: the coordinator does not register `container` before V3-2, in any configuration, and there is no coordinator or worker setting for it before V3-2 (`cmd/worker` never builds the task). V3-1 tests run the `container` task, self-check, reapers and stop path at worker package level under the `docker` tag. A worker-level end-to-end test that needs a coordinator uses a test-only path compiled only under that tag (an httptest fake, or an in-process coordinator with in-memory storage whose registry the test adds `container` to). The coordinator-to-container run through `POST /v1/jobs` with PostgreSQL moves to V3-2. V3-1a gets a guard test (planned) that every coordinator configuration still answers 400 unknown task type. Updated: Sections 2, 4.1, 4.2, 4.4, 11.1, 11.3, 11.4, 12, AM-5.
   - OD-31 A, OD-33 A: "operator" is now "owner"; option B and C branches removed from Sections 4.2, 5, 6.1, 14.
   - OD-32 B now: new Section 10.3 (design facts for the runbook, each marked [Unmeasured] unless it cites Section 1.2): the account, subordinate IDs, lingering, how the worker reaches the daemon (worker runs as `mcworker`, `DOCKER_HOST=unix:///run/user/<uid>/docker.sock`), cgroup v2 delegation, an AppArmor note, the image store (busybox pulled into the `mcworker` daemon), how `make test-docker` reaches the daemon (options T1, T2, T3; **pick T1**: one root-owned wrapper run as `mcworker` through a single sudoers rule, with reasons), and the owner's own `docker` group membership (not required by V3-1, out of scope). New slice **V3-1r** (Gemini writes the runbook, owner runs the sudo steps) before any V3-1 Docker test; V3-1e no longer has the runbook. Sections 1.2 and 1.3 note that every measurement was taken on the rootful daemon and that V3-1b repeats the probes the design depends on under `mcworker`. Sections 3.2, 3.3, 6.1, 6.3, 6.4, 7.1, 9, 14 and 16 are updated for rootless.
@@ -70,14 +69,14 @@ Security review:
 
 ## Fix round 1
 
-Date: 2026-12-09. One commit on `agent/claude/V3-1-ACCEPT` (ADR and this report).
+One commit on `agent/claude/V3-1-ACCEPT` (ADR and this report).
 
 What changed in `docs/adr/0024-docker-executor.md`:
-- Status: owner answer **OD-36 A** (2026-12-09): a NOPASSWD `sudoers` rule for the T1 test wrapper; agents may run `make test-docker` without the owner's password. Also the **orchestrator confirmation** (2026-12-09) that V3-1 has no worker setting for container jobs; tests configure the worker in code. This settles open question 2 of the handoff (the stricter reading stands).
+- Status: owner answer **OD-36 A**: a NOPASSWD `sudoers` rule for the T1 test wrapper; agents may run `make test-docker` without the owner's password. Also the **orchestrator confirmation** that V3-1 has no worker setting for container jobs; tests configure the worker in code. This settles open question 2 of the handoff (the stricter reading stands).
 - Section 4.4: the "no worker setting before V3-2" sentence cites the orchestrator confirmation.
 - Section 10.3 item 7: the "Pick: T1" paragraph records `[Decided: owner OD-36]`, rule is NOPASSWD.
 - Section 12 (V3-1r row) and Section 14 (test wrapper row): refer to OD-36 A instead of the open question.
-- Section 15: intro says OD-30 to OD-36 were answered; OD-36 carries "Answered (owner, 2026-12-09): A."; its options stay as the record.
+- Section 15: intro says OD-30 to OD-36 were answered; OD-36 carries "Answered (owner): A."; its options stay as the record.
 
 Not changed: `docs/agents/TASKS.md` (not in this round's brief).
 
