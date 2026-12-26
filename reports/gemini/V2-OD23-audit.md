@@ -1,7 +1,6 @@
 Task: V2-OD23-audit (independent audit of benchmark scenario s5 and its results)
 Branch: agent/gemini/V2-OD23-audit
 Work tip (last commit before this report): 80fac23
-Date: 2026-11-30
 
 # V2-OD23 independent audit
 
@@ -39,14 +38,14 @@ All values below were recomputed directly from `series[*].values` in `docs/bench
 
 | File | Series | N | p50 (ms) | p90 (ms) | p95 (ms) | p99 (ms) | max (ms) | Per-node reports |
 |---|---|---|---|---|---|---|---|---|
-| `s5-2s-none-20261130-a5192b1.json` | `s5_gap_pooled` | 444 | 2004.320 | 2005.000 | 2005.158 | 2006.387 | 2006.976 | 150, 150, 150 |
-| `s5-2s-none-20261130-a5192b1.json` | `s5_sample_age_pooled` | 447 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 150, 150, 150 |
-| `s5-2s-jobs-20261130-a5192b1.json` | `s5_gap_pooled` | 444 | 2003.471 | 2004.964 | 2005.257 | 2006.054 | 2006.854 | 150, 150, 150 |
-| `s5-2s-jobs-20261130-a5192b1.json` | `s5_sample_age_pooled` | 447 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 150, 150, 150 |
-| `s5-10s-none-20261130-a5192b1.json` | `s5_gap_pooled` | 210 | 10003.101 | 10004.893 | 10005.008 | 10005.834 | 10007.135 | 72, 72, 72 |
-| `s5-10s-none-20261130-a5192b1.json` | `s5_sample_age_pooled` | 213 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 72, 72, 72 |
-| `s5-10s-jobs-20261130-a5192b1.json` | `s5_gap_pooled` | 210 | 10002.943 | 10004.648 | 10004.866 | 10005.053 | 10005.731 | 72, 72, 72 |
-| `s5-10s-jobs-20261130-a5192b1.json` | `s5_sample_age_pooled` | 213 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 72, 72, 72 |
+| `s5-2s-none-a5192b1.json` | `s5_gap_pooled` | 444 | 2004.320 | 2005.000 | 2005.158 | 2006.387 | 2006.976 | 150, 150, 150 |
+| `s5-2s-none-a5192b1.json` | `s5_sample_age_pooled` | 447 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 150, 150, 150 |
+| `s5-2s-jobs-a5192b1.json` | `s5_gap_pooled` | 444 | 2003.471 | 2004.964 | 2005.257 | 2006.054 | 2006.854 | 150, 150, 150 |
+| `s5-2s-jobs-a5192b1.json` | `s5_sample_age_pooled` | 447 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 150, 150, 150 |
+| `s5-10s-none-a5192b1.json` | `s5_gap_pooled` | 210 | 10003.101 | 10004.893 | 10005.008 | 10005.834 | 10007.135 | 72, 72, 72 |
+| `s5-10s-none-a5192b1.json` | `s5_sample_age_pooled` | 213 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 72, 72, 72 |
+| `s5-10s-jobs-a5192b1.json` | `s5_gap_pooled` | 210 | 10002.943 | 10004.648 | 10004.866 | 10005.053 | 10005.731 | 72, 72, 72 |
+| `s5-10s-jobs-a5192b1.json` | `s5_sample_age_pooled` | 213 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 72, 72, 72 |
 
 ## Gates and unit tests (executed on `go1.22.2` at `80fac23`)
 
