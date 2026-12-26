@@ -1,7 +1,6 @@
 Task: V3-2-DOCS-ADDENDUM
 Branch: agent/gemini/V3-2-DOCS-ADDENDUM
 Work tip (last commit before this report): 4de703b
-Date: 2026-12-15
 
 # Handoff V3-2-DOCS-ADDENDUM
 
@@ -10,7 +9,7 @@ Branch / last commit: `agent/gemini/V3-2-DOCS-ADDENDUM`, based on `origin/main` 
 ## What changed (by file)
 
 - `docs/adr/0025-authentication-and-transport-security.md`: replaced `TestGuard_OD30C_BinariesDoNotImportContainerPackage` in Section 1.1 and Section 7.4 with `TestGuard_OD30C_WorkerBuildsContainerTaskOnlyWithMTLSAndSetting` (AM-4, V3-2g PR #159 `10ac846`); updated Section 18 heading to `(V3-2a to V3-2g, recorded in V3-2h and V3-2-DOCS-ADDENDUM)` and added the V3-2g built-and-measured entry (`MINICLOUD_CONTAINER_IMAGES`, `MINICLOUD_WORKER_DOCKER_HOST`, `MINICLOUD_WORKER_CONTAINER_ENABLED`, `MINICLOUD_WORKER_DOCKER_PATH`, `MINICLOUD_WORKER_CONTAINER_IMAGES`; `ValidateRequirements` / `ResolveLimits` at submit; 60 s `ReapExpired` reaper on `a.clock`; `MINICLOUD_WORKER_ID` unset disabling the container task in `cmd/worker/main.go`, untested `F-V3-2g-audit-1`; in-process `storage.NewInMemoryRepository()` coordinator in `TestDocker_E2E_ContainerJobAuthOn` because the T1 wrapper passes no database URL, with PostgreSQL paths covered by `make test-db`; and real `make test-docker` `PASS 40 SKIP 0 FAIL 0` result).
-- `docs/adr/0024-docker-executor.md`: added the `[Note, 2026-12-15, V3-2g]` in Section 11.1 explaining why `TestDocker_E2E_ContainerJobAuthOn` runs the coordinator in-process on `storage.NewInMemoryRepository()` under the T1 wrapper; closed Section 13.1 item 6 (`ValidateDecline` task-type check, `TestValidateDecline_Table`, `TestConformance_Decline_ContainerUnavailableOnlyForContainerAttempts`, `TestPostgresDecline_ContainerUnavailable`) and item 15 (real `cmd/worker` SIGKILL and restart orphan reaping in `TestDocker_E2E_ContainerJobAuthOn`).
+- `docs/adr/0024-docker-executor.md`: added the `[Note, V3-2g]` in Section 11.1 explaining why `TestDocker_E2E_ContainerJobAuthOn` runs the coordinator in-process on `storage.NewInMemoryRepository()` under the T1 wrapper; closed Section 13.1 item 6 (`ValidateDecline` task-type check, `TestValidateDecline_Table`, `TestConformance_Decline_ContainerUnavailableOnlyForContainerAttempts`, `TestPostgresDecline_ContainerUnavailable`) and item 15 (real `cmd/worker` SIGKILL and restart orphan reaping in `TestDocker_E2E_ContainerJobAuthOn`).
 - `tests/docs/citation_allowlist.txt`: removed the two lines for the retired `TestGuard_OD30C_BinariesDoNotImportContainerPackage` entry.
 - `docs/security/test-plan.md`: added the executed `Container Jobs Auth, mTLS Gate & Real-Binary E2E` row to Section 3.2 with `TestDocker_E2E_ContainerJobAuthOn` (`make test-docker`: `PASS 40 SKIP 0 FAIL 0`) and the V3-2g unit/integration/guard/conformance tests.
 - `docs/configuration.md`: added `MINICLOUD_CONTAINER_JOBS_ENABLED`, `MINICLOUD_CONTAINER_IMAGES`, `MINICLOUD_WORKER_CONTAINER_ENABLED`, `MINICLOUD_WORKER_DOCKER_PATH`, `MINICLOUD_WORKER_DOCKER_HOST`, and `MINICLOUD_WORKER_CONTAINER_IMAGES` from `internal/config/config.go` (defaults, validation, and read-when conditions), and noted the `MINICLOUD_WORKER_ID` container-disable warning when unset.

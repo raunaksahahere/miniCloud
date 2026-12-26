@@ -1,7 +1,6 @@
 Task: V3-2-ADR
 Branch: agent/claude/V3-2-ADR
 Work tip (last commit before this report): 6ccfc11
-Date: 2026-12-14
 
 # Handoff V3-2-ADR
 
