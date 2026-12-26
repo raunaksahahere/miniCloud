@@ -1,6 +1,6 @@
 # Review V3-4b
 
-Commit reviewed: `d32c2a7` (`agent/gemini/V3-4b`), audited at `c450258` after merging `origin/main` (`ca494c6`). The only conflict was `docs/agents/TASKS.md`; both sides kept. Auditor: Claude Code. Date: 2026-12-18.
+Commit reviewed: `d32c2a7` (`agent/gemini/V3-4b`), audited at `c450258` after merging `origin/main` (`ca494c6`). The only conflict was `docs/agents/TASKS.md`; both sides kept. Auditor: Claude Code.
 
 Verdict: **CHANGES REQUIRED**. 2 major, 7 minor. All are gaps in the tests; no production bug was found. The majors are F-1 (a bypassed proxy can pass) and F-2 (the short-partition test does not prove that renewal survives the cut). Both have small fixes that were tried in a throwaway worktree.
 
