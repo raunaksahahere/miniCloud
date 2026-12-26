@@ -1,7 +1,6 @@
 Task: V3-4c-fix1
 Branch: agent/claude/V3-4c-fix1
 Work tip (last commit before this report): fe61941
-Date: 2026-12-17
 
 # Handoff V3-4c-fix1
 
@@ -235,7 +234,7 @@ bin/worker-static: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statical
 ##### [m1] ### Step 9 (block 1)
 $ (umask 077; ./bin/mc admin enroll-token create --expires 1h > "$HOME/.config/minicloud-tls/enroll.tok")
 $ stat -c '%a %s %n' "$HOME/.config/minicloud-tls/enroll.tok"
-enrollment token et_8698188d2b43351a89c214db, single use, expires 2026-12-17T23:22:33.061659+05:30; shown once, give it to the node in a 0600 file
+enrollment token et_8698188d2b43351a89c214db, single use, expires 23:22:33.061659+05:30; shown once, give it to the node in a 0600 file
 600 48 $S/m1/.config/minicloud-tls/enroll.tok
 [exit 0]
 
@@ -327,9 +326,9 @@ Approve only if this is the fingerprint the worker printed. Approve? [y/N] node 
 [exit 0]
 
 ##### [m2] Step 15
-{"time":"2026-12-17T22:22:35.399783713+05:30","level":"INFO","msg":"starting MiniCloud worker process...","worker_id":"mint-1"}
-{"time":"2026-12-17T22:22:35.399973745+05:30","level":"INFO","msg":"starting worker agent","worker_id":"mint-1","coordinator_url":"https://mc-coord:8443","slots":4}
-{"time":"2026-12-17T22:22:35.406860086+05:30","level":"INFO","msg":"worker successfully registered with coordinator","worker_id":"mint-1"}
+{"time":"22:22:35.399783713+05:30","level":"INFO","msg":"starting MiniCloud worker process...","worker_id":"mint-1"}
+{"time":"22:22:35.399973745+05:30","level":"INFO","msg":"starting worker agent","worker_id":"mint-1","coordinator_url":"https://mc-coord:8443","slots":4}
+{"time":"22:22:35.406860086+05:30","level":"INFO","msg":"worker successfully registered with coordinator","worker_id":"mint-1"}
 
 ##### [m1] ### Step 16 (block 1)
 $ ./bin/mc workers
@@ -351,8 +350,8 @@ Job Details:
   Task:         sleep
   State:        SUCCEEDED
   Attempt ID:   att_job_1_09abd25509c0_1
-  Created At:   2026-12-17T22:22:39+05:30
-  Updated At:   2026-12-17T22:22:39+05:30
+  Created At:   22:22:39+05:30
+  Updated At:   22:22:39+05:30
   Result:
     Exit Code:  0
     Output:     {"slept_ms":200}
@@ -368,8 +367,8 @@ worker drained: mint-1
 worker drained and idle: mint-1
 [exit 0]
 [worker exit 0]
-{"time":"2026-12-17T22:22:41.502168973+05:30","level":"INFO","msg":"worker agent shutting down","worker_id":"mint-1"}
-{"time":"2026-12-17T22:22:41.502190634+05:30","level":"INFO","msg":"worker process exited cleanly"}
+{"time":"22:22:41.502168973+05:30","level":"INFO","msg":"worker agent shutting down","worker_id":"mint-1"}
+{"time":"22:22:41.502190634+05:30","level":"INFO","msg":"worker process exited cleanly"}
 
 ##### [m1] ## Part 3 (block 2)
 $ make build-worker-static
@@ -390,10 +389,10 @@ $ sha256sum "$HOME/minicloud/worker.new"
 ##### [m2] ## Part 3 (block 4)
 $ mv "$HOME/minicloud/worker.new" "$HOME/minicloud/worker"
 [exit 0]
-{"time":"2026-12-17T22:22:41.748052613+05:30","level":"INFO","msg":"starting MiniCloud worker process...","worker_id":"mint-1"}
-{"time":"2026-12-17T22:22:41.748253306+05:30","level":"INFO","msg":"starting worker agent","worker_id":"mint-1","coordinator_url":"https://mc-coord:8443","slots":4}
-{"time":"2026-12-17T22:22:41.753973781+05:30","level":"INFO","msg":"worker successfully registered with coordinator","worker_id":"mint-1"}
-{"time":"2026-12-17T22:22:43.7580461+05:30","level":"INFO","msg":"worker drained by the coordinator; running attempts continue","worker_id":"mint-1"}
+{"time":"22:22:41.748052613+05:30","level":"INFO","msg":"starting MiniCloud worker process...","worker_id":"mint-1"}
+{"time":"22:22:41.748253306+05:30","level":"INFO","msg":"starting worker agent","worker_id":"mint-1","coordinator_url":"https://mc-coord:8443","slots":4}
+{"time":"22:22:41.753973781+05:30","level":"INFO","msg":"worker successfully registered with coordinator","worker_id":"mint-1"}
+{"time":"22:22:43.7580461+05:30","level":"INFO","msg":"worker drained by the coordinator; running attempts continue","worker_id":"mint-1"}
 
 ##### [m1] ## Part 3 (block 5)
 $ ./bin/mc admin worker undrain mint-1
@@ -406,13 +405,13 @@ mint-1      HEALTHY   4/4               22:22:45         [echo sleep sha256_loop
 
 ######## Part 5: re-enroll
 [worker exit 0]
-{"time":"2026-12-17T22:22:45.779970818+05:30","level":"INFO","msg":"worker agent shutting down","worker_id":"mint-1"}
-{"time":"2026-12-17T22:22:45.779991488+05:30","level":"INFO","msg":"worker process exited cleanly"}
+{"time":"22:22:45.779970818+05:30","level":"INFO","msg":"worker agent shutting down","worker_id":"mint-1"}
+{"time":"22:22:45.779991488+05:30","level":"INFO","msg":"worker process exited cleanly"}
 
 ##### [m1] ### Step 9 (block 1)
 $ (umask 077; ./bin/mc admin enroll-token create --node 8414fb39-335d-46b0-8fda-46140c53b4ef --expires 1h > "$HOME/.config/minicloud-tls/enroll.tok")
 $ stat -c '%a %s %n' "$HOME/.config/minicloud-tls/enroll.tok"
-enrollment token et_7231532cb4bbc5aad9ee1739, single use, expires 2026-12-17T23:22:45.82362+05:30; shown once, give it to the node in a 0600 file
+enrollment token et_7231532cb4bbc5aad9ee1739, single use, expires 23:22:45.82362+05:30; shown once, give it to the node in a 0600 file
 600 48 $S/m1/.config/minicloud-tls/enroll.tok
 [exit 0]
 
@@ -445,9 +444,9 @@ node 8414fb39-335d-46b0-8fda-46140c53b4ef (mint-1)
 certificate fingerprint sha256:f42bef5fa1df3fa8f387b0aa8060423dba7ea93c4befb2a285aaf1834dad164d
 Approve only if this is the fingerprint the worker printed. Approve? [y/N] node approved: 8414fb39-335d-46b0-8fda-46140c53b4ef sha256:f42bef5fa1df3fa8f387b0aa8060423dba7ea93c4befb2a285aaf1834dad164d
 [exit 0]
-{"time":"2026-12-17T22:22:46.062768772+05:30","level":"INFO","msg":"starting MiniCloud worker process...","worker_id":"mint-1"}
-{"time":"2026-12-17T22:22:46.062997799+05:30","level":"INFO","msg":"starting worker agent","worker_id":"mint-1","coordinator_url":"https://mc-coord:8443","slots":4}
-{"time":"2026-12-17T22:22:46.068747589+05:30","level":"INFO","msg":"worker successfully registered with coordinator","worker_id":"mint-1"}
+{"time":"22:22:46.062768772+05:30","level":"INFO","msg":"starting MiniCloud worker process...","worker_id":"mint-1"}
+{"time":"22:22:46.062997799+05:30","level":"INFO","msg":"starting worker agent","worker_id":"mint-1","coordinator_url":"https://mc-coord:8443","slots":4}
+{"time":"22:22:46.068747589+05:30","level":"INFO","msg":"worker successfully registered with coordinator","worker_id":"mint-1"}
 
 ######## Part 5: machine 1 address changes to 192.168.1.26
 -- mc by new IP:
@@ -458,8 +457,8 @@ Job Details:
   Task:         echo
   State:        SUCCEEDED
   Attempt ID:   att_job_1_9ac188043db6_1
-  Created At:   2026-12-17T22:22:52+05:30
-  Updated At:   2026-12-17T22:23:06+05:30
+  Created At:   22:22:52+05:30
+  Updated At:   22:23:06+05:30
   Result:
     Exit Code:  0
     Output:     {"echo":{"m":1}}
@@ -483,8 +482,8 @@ NODE                                   NAME     STATE      SERIAL               
 8414fb39-335d-46b0-8fda-46140c53b4ef   mint-1   approved   39347cea9b2aa2cfcdf7ab3e4d1954e8   approved     sha256:f42bef5fa1df3fa8f387b0aa8060423dba7ea93c4befb2a285aaf1834dad164d   2027-03-17T22:22:45.953825+05:30   -
 [exit 0]
 [worker exit 0]
-{"time":"2026-12-17T22:23:06.367327935+05:30","level":"INFO","msg":"worker agent shutting down","worker_id":"mint-1"}
-{"time":"2026-12-17T22:23:06.367343835+05:30","level":"INFO","msg":"worker process exited cleanly"}
+{"time":"22:23:06.367327935+05:30","level":"INFO","msg":"worker agent shutting down","worker_id":"mint-1"}
+{"time":"22:23:06.367343835+05:30","level":"INFO","msg":"worker process exited cleanly"}
 
 ##### [m1] ## Part 4 (block 2)
 $ ./bin/mc admin node revoke 8414fb39-335d-46b0-8fda-46140c53b4ef

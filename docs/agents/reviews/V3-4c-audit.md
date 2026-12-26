@@ -1,10 +1,10 @@
 # Review V3-4c
 
-Commit reviewed: `6880373` (`agent/gemini/V3-4c`; `origin/main` at `415e83c` merged, already up to date). Auditor: Claude Code. Date: 2026-12-17.
+Commit reviewed: `6880373` (`agent/gemini/V3-4c`; `origin/main` at `415e83c` merged, already up to date). Auditor: Claude Code.
 
 Verdict: **CHANGES REQUIRED**. 2 major, 7 minor. Both majors are in Step 6 (firewall) of `docs/runbooks/remote-worker.md`, and both are text-only fixes. The static build, the `docs/configuration.md` change and every MiniCloud command in the runbook work.
 
-**For the owner, before 2026-12-18:** until the runbook is fixed, use these commands in place of the Step 6 block:
+**For the owner, before:** until the runbook is fixed, use these commands in place of the Step 6 block:
 
 ```bash
 sudo ufw status verbose          # write down whether it says inactive
