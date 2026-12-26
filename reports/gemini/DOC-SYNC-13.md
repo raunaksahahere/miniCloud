@@ -1,20 +1,19 @@
 Task: DOC-SYNC-13
 Branch: agent/gemini/DOC-SYNC-13
 Work tip (last commit before this report): cf7c199
-Date: 2026-12-06
 
 # DOC-SYNC-13 Report
 
 ## Files changed and amendment conventions
 
-- `docs/adr/0023-resource-aware-placement.md`: appended `## 21. Amendment 2026-12-06: V2-3d1 results` after Section 20, following Section 20's convention (bold lead, `[Decided: ...]`, `Section X's text is unchanged`). Records orchestrator decisions 1 to 5, 7 (known flake), and 8 (measured query cost), plus known gaps from `reports/claude/V2-3d1.md` and `reports/gemini/V2-3d1-audit.md`.
-- `docs/adr/0015-retry-policy-and-failure-classification.md`: added a new dated `## Amendment 2026-12-06 (V2-3d1)` section (existing `## Amendment 2026-12-05 (V2-3c)` is for V2-3c, not V2-3d1) containing **AM-5** with `[Decided: shipped in V2-3d1, merge 8472e1e, audited]`.
-- `docs/adr/0014-lease-model-and-expiry.md`: added a new dated `## Amendment 2026-12-06 (V2-3d1)` section (existing `## Amendment 2026-12-01` is for C1, not V2-3d1) containing **AM-8** with `[Decided: shipped in V2-3d1, merge 8472e1e, audited]`.
-- `docs/state-machine.md`: added a new dated `## Amendment 2026-12-06 (V2-3d1)` section (existing `## Amendment 2026-12-05 (V2-3c)` is for V2-3c, not V2-3d1) containing **AM-12, cap part** (Invariants 2, 4, 5) with `[Decided: shipped in V2-3d1, merge 8472e1e, audited]`.
+- `docs/adr/0023-resource-aware-placement.md`: appended `## 21. Amendment: V2-3d1 results` after Section 20, following Section 20's convention (bold lead, `[Decided: ...]`, `Section X's text is unchanged`). Records orchestrator decisions 1 to 5, 7 (known flake), and 8 (measured query cost), plus known gaps from `reports/claude/V2-3d1.md` and `reports/gemini/V2-3d1-audit.md`.
+- `docs/adr/0015-retry-policy-and-failure-classification.md`: added a new dated `## Amendment (V2-3d1)` section (existing `## Amendment (V2-3c)` is for V2-3c, not V2-3d1) containing **AM-5** with `[Decided: shipped in V2-3d1, merge 8472e1e, audited]`.
+- `docs/adr/0014-lease-model-and-expiry.md`: added a new dated `## Amendment (V2-3d1)` section (existing `## Amendment` is for C1, not V2-3d1) containing **AM-8** with `[Decided: shipped in V2-3d1, merge 8472e1e, audited]`.
+- `docs/state-machine.md`: added a new dated `## Amendment (V2-3d1)` section (existing `## Amendment (V2-3c)` is for V2-3c, not V2-3d1) containing **AM-12, cap part** (Invariants 2, 4, 5) with `[Decided: shipped in V2-3d1, merge 8472e1e, audited]`.
 - `docs/agents/TASKS.md`: moved V2-3d1 from Active to Done (`PR #90, merge commit 8472e1e, audit PR #91, merge commit 522d8f2 (PASS with findings)`), released `internal/domain`, `internal/storage`, and `internal/storage/storagetest` holds (`Released by V2-3d1 (merge commit 8472e1e)`). Added no V2-3d2 entry.
-- `docs/PROJECT_STATE.md`: updated Section 0 date (`2026-12-06`), current milestone, current implementation task (`V2-3d2` next, not started), current baseline (`522d8f2`), next migration number (`000010`), and added `- **Known flakes:**`.
-- `README.md`: updated Status line to reflect V2-3 slices a, b, c, d1 merged and audited (2026-12-06), V2-3d2 and V2-3e remaining.
-- `docs/roadmap.md`: updated overview, Section 2a intro, and V2-3 table row to reflect V2-3d1 merged and audited (2026-12-06), V2-3d2 and V2-3e remaining.
+- `docs/PROJECT_STATE.md`: updated Section 0 date (``), current milestone, current implementation task (`V2-3d2` next, not started), current baseline (`522d8f2`), next migration number (`000010`), and added `- **Known flakes:**`.
+- `README.md`: updated Status line to reflect V2-3 slices a, b, c, d1 merged and audited, V2-3d2 and V2-3e remaining.
+- `docs/roadmap.md`: updated overview, Section 2a intro, and V2-3 table row to reflect V2-3d1 merged and audited, V2-3d2 and V2-3e remaining.
 
 ## Sources for every number in `docs/PROJECT_STATE.md`
 

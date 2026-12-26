@@ -1,7 +1,6 @@
 Task: DOC-SYNC-6
 Branch: agent/gemini/DOC-SYNC-6
 Work tip (last commit before this report): 29a6f5c
-Date: 2026-12-02
 
 # Handoff DOC-SYNC-6
 

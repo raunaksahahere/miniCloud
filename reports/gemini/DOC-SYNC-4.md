@@ -1,7 +1,6 @@
 Task: DOC-SYNC-4
 Branch: agent/gemini/DOC-SYNC-4
 Work tip (last commit before this report): c6bfcef
-Date: 2026-11-30
 
 # DOC-SYNC-4 Final Report
 
@@ -21,7 +20,7 @@ Date: 2026-11-30
 
 4. `docs/PROJECT_STATE.md` (sections 0 and 1):
    - Section 0 "Current milestone": updated to state V2-1 is complete (V2-1a PR #77 `abd6190` / audit #78 `0c62e08`, V2-1b PR #79 `e0abb28` / audit #80 `411ea09`, V2-1c PR #81 `331c241` / audit #82 `612e0f3`, V2-1d PR #83 `872034c` / audit #84 `65246d9`, V2-1e merge commit `43a1f3c` / audit merge commit `f71b488`), with next steps `V2-OD23` then V2-3 (blocked on its ADR and owner answers OD-21 to OD-24 and D-1).
-   - Section 0 "Current implementation task": updated to `V2-OD23` in progress (owner-approved 2026-11-30) and `DOC-SYNC-4`, and added `DEV-GOPIN-1` (`bd3dee0`), `DOC-SYNC-3` (`6109c02`), and `V2-1e` (`43a1f3c`, audit `f71b488`) to merged since `v1.1.0`.
+   - Section 0 "Current implementation task": updated to `V2-OD23` in progress (owner-approved) and `DOC-SYNC-4`, and added `DEV-GOPIN-1` (`bd3dee0`), `DOC-SYNC-3` (`6109c02`), and `V2-1e` (`43a1f3c`, audit `f71b488`) to merged since `v1.1.0`.
    - Section 0 "Current baseline": added new first entry for `main` at `f71b488` with executed results (`make gate` 578 PASS / 136 SKIP / 0 FAIL, `make test-db` 212 PASS / 0 SKIP / 0 FAIL, `make test-security` 84 PASS / 0 SKIP / 0 FAIL; outage test not re-run), keeping historical entries intact.
    - Section 1 "Current Milestone": updated to match section 0.
    - Sources: `git log --merges --oneline -15 origin/main`, executed `make gate`, `make test-db`, and `make test-security`.

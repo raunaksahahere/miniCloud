@@ -1,7 +1,6 @@
 Task: DOC-SYNC-11 (record V2-3b and its audit, the D1 amendment, and a release-checklist step; docs only)
 Branch: agent/gemini/DOC-SYNC-11
 Work tip (last commit before this report): bc8a297
-Date: 2026-12-05
 
 # Handoff DOC-SYNC-11
 
@@ -16,11 +15,11 @@ Every statement is labelled **[Decided]** (fixed by the task spec, owner/orchest
 
 1. `docs/PROJECT_STATE.md` (Section 0 only):
    - Recorded V2-3b (`2e5c21e`, ADR-0023 slice 2: migration `000009`, node and demand snapshots, `NodeSnapshot`, `make test-compat COMPAT_TAG=<tag>`; placement unchanged; 39 of 39 mutants killed) and V2-3b-audit (`07cecde`: **PASS with findings**). [Decided]
-   - Copied both audit findings and their dispositions from `reports/gemini/V2-3b-audit.md` and the task spec: `F-V2-3b-audit-1` (`Makefile:161` unquoted `$(COMPAT_TAG)` shell injection, open and scheduled to be fixed in V2-3c, Part 0; orchestrator decision 2026-12-05 rating it Minor while the audit rated it Major) and `F-V2-3b-audit-2` (test coverage gaps in `NodeSnapshot`, closed by the audit's own probe tests merged in `07cecde`). [Decided]
+   - Copied both audit findings and their dispositions from `reports/gemini/V2-3b-audit.md` and the task spec: `F-V2-3b-audit-1` (`Makefile:161` unquoted `$(COMPAT_TAG)` shell injection, open and scheduled to be fixed in V2-3c, Part 0; orchestrator decision rating it Minor while the audit rated it Major) and `F-V2-3b-audit-2` (test coverage gaps in `NodeSnapshot`, closed by the audit's own probe tests merged in `07cecde`). [Decided]
    - Recorded `DOC-SYNC-10` (`5a63711`) and `V2-3b` (`2e5c21e`, audit `07cecde`) in the merged lists, updated `Next migration number: 000010`, and recorded that V2-3c (Claude, admission and unplaceable jobs) is owner-approved and not started (starts after DOC-SYNC-11 is merged). [Decided]
    - Updated the current baseline to `main` at `07cecde`: `make gate` `639/155/0` with `DB COVERAGE OK: 307` (explaining the `+2 PASS` and `+3 SKIP` / `+3 DB COVERAGE` difference from `637/152/0` and `304` on `2e5c21e` due to the 5 audit probe tests in `internal/storage/zz_audit_v23b_test.go` and `internal/storage/postgres/zz_audit_v23b_test.go`), plus V2-3b's `make test-db` `242/0/0`, `make test-security` `84/0/0`, `make test-outage CONFIRM=minicloud-postgres` `3/0/0`, and `make test-compat` passing for `v1.3.0` and `v1.2.0` on schema 9. [Decided]
 2. `docs/adr/0023-resource-aware-placement.md`:
-   - Appended Section 19 (`## 19. Amendment 2026-12-05: rollback target and the own-arm node (V2-3b decisions D1 and 1)`) after Section 18, recording Rollback target (D1), Section 15.1, Section 9.2 supersession, and the own-arm node orchestrator decision, each labelled `[Decided]` with its source. No other ADR text was changed. [Decided]
+   - Appended Section 19 (`## 19. Amendment: rollback target and the own-arm node (V2-3b decisions D1 and 1)`) after Section 18, recording Rollback target (D1), Section 15.1, Section 9.2 supersession, and the own-arm node orchestrator decision, each labelled `[Decided]` with its source. No other ADR text was changed. [Decided]
 3. `docs/release/RELEASE_CHECKLIST.md`:
    - Added Step 1 item 3 (`Run schema compatibility check (when the schema version increased)`) for `make test-compat COMPAT_TAG=<latest release>`. [Proposed by the orchestrator; owner did not object]
 4. `docs/agents/TASKS.md`:
@@ -42,17 +41,17 @@ diff --git a/docs/adr/0023-resource-aware-placement.md b/docs/adr/0023-resource-
 index fb02705..2cd0fd8 100644
 --- a/docs/adr/0023-resource-aware-placement.md
 +++ b/docs/adr/0023-resource-aware-placement.md
-@@ -724,3 +724,10 @@ Every owner value is answered (Section 16; OV-4 and OV-14a to OV-14e on 2026-12-
+@@ -724,3 +724,10 @@ Every owner value is answered (Section 16; OV-4 and OV-14a to OV-14e
  - An explicit value must be `10 s` to `1 h` and at least `2 ×` the interval.
  - Why: with a flat `60 s` default, a valid telemetry interval above `30 s` would stop the coordinator from starting after an upgrade.
  - Applied in `internal/config/config.go`, V2-3a merge `76083d2`.
 +
-+## 19. Amendment 2026-12-05: rollback target and the own-arm node (V2-3b decisions D1 and 1)
++## 19. Amendment: rollback target and the own-arm node (V2-3b decisions D1 and 1)
 +
-+- **Rollback target (D1) [Decided: owner decision D1, `reports/claude/V2-3b.md`]:** The rollback target is the latest release, not a fixed tag. The check is `make test-compat COMPAT_TAG=<tag>` (default: the latest release, `v1.3.0` on 2026-12-03). It builds `cmd/coordinator` and `cmd/migrate` at the tag in a throwaway worktree under `~/mc-mut-claude`. In a new schema of the builder's own test database, the old `migrate` brings the schema to the tag's version and this tree's `migrate` to 9. The old `migrate` is then run again and must apply nothing. The old coordinator must answer `GET /readyz` 200 and complete one submit-claim-commit. Skipped without `MINICLOUD_TEST_DATABASE_URL`; not part of `make test-db`. Executed in V2-3b for `v1.3.0` and `v1.2.0`: both pass.
++- **Rollback target (D1) [Decided: owner decision D1, `reports/claude/V2-3b.md`]:** The rollback target is the latest release, not a fixed tag. The check is `make test-compat COMPAT_TAG=<tag>` (default: the latest release, `v1.3.0`). It builds `cmd/coordinator` and `cmd/migrate` at the tag in a throwaway worktree under `~/mc-mut-claude`. In a new schema of the builder's own test database, the old `migrate` brings the schema to the tag's version and this tree's `migrate` to 9. The old `migrate` is then run again and must apply nothing. The old coordinator must answer `GET /readyz` 200 and complete one submit-claim-commit. Skipped without `MINICLOUD_TEST_DATABASE_URL`; not part of `make test-db`. Executed in V2-3b for `v1.3.0` and `v1.2.0`: both pass.
 +- **Section 15.1 [Decided: owner decision D1, `reports/claude/V2-3b.md`]:** The row `make test-compat-v120` (planned target) is replaced by `make test-compat COMPAT_TAG=<tag>` (default the latest release), run for the latest release and for `v1.2.0` once per slice that changes the schema. Implemented in V2-3b.
 +- **Section 9.2 [Decided: V2-3b compat runs, `reports/claude/V2-3b.md`]:** The sentence "Starting the old binary on schema 9 is designed, not executed" is superseded by the result above. Section 9.2's text is unchanged.
-+- **The own-arm node [Decided: orchestrator decision, 2026-12-05]:** Until V2-3c, a claim snapshots the worker's current node. From V2-3c, an own-arm claim snapshots the reservation's node (Section 5.4), with the node-changed revoke. Section 5.4's text is unchanged.
++- **The own-arm node [Decided: orchestrator decision]:** Until V2-3c, a claim snapshots the worker's current node. From V2-3c, an own-arm claim snapshots the reservation's node (Section 5.4), with the node-changed revoke. Section 5.4's text is unchanged.
 diff --git a/docs/release/RELEASE_CHECKLIST.md b/docs/release/RELEASE_CHECKLIST.md
 index 70ccb75..b71e37b 100644
 --- a/docs/release/RELEASE_CHECKLIST.md
@@ -126,7 +125,7 @@ None. [Decided]
 
 ## Fix round 1
 
-Date: 2026-12-05. Work tip before this report update: `67307ea`. [Decided]
+Work tip before this report update: `67307ea`. [Decided]
 
 Note: the `[Decided: owner decision D1, reports/claude/V2-3b.md]` label shown in the earlier ADR-0023 diff above is the superseded one; `67307ea` replaces it as shown below. [Decided]
 
@@ -139,16 +138,16 @@ diff --git a/docs/adr/0023-resource-aware-placement.md b/docs/adr/0023-resource-
 index 2cd0fd8..4b0b23e 100644
 --- a/docs/adr/0023-resource-aware-placement.md
 +++ b/docs/adr/0023-resource-aware-placement.md
-@@ -727,7 +727,7 @@ Every owner value is answered (Section 16; OV-4 and OV-14a to OV-14e on 2026-12-
+@@ -727,7 +727,7 @@ Every owner value is answered (Section 16; OV-4 and OV-14a to OV-14e
  
- ## 19. Amendment 2026-12-05: rollback target and the own-arm node (V2-3b decisions D1 and 1)
+ ## 19. Amendment: rollback target and the own-arm node (V2-3b decisions D1 and 1)
  
--- **Rollback target (D1) [Decided: owner decision D1, `reports/claude/V2-3b.md`]:** The rollback target is the latest release, not a fixed tag. The check is `make test-compat COMPAT_TAG=<tag>` (default: the latest release, `v1.3.0` on 2026-12-03). It builds `cmd/coordinator` and `cmd/migrate` at the tag in a throwaway worktree under `~/mc-mut-claude`. In a new schema of the builder's own test database, the old `migrate` brings the schema to the tag's version and this tree's `migrate` to 9. The old `migrate` is then run again and must apply nothing. The old coordinator must answer `GET /readyz` 200 and complete one submit-claim-commit. Skipped without `MINICLOUD_TEST_DATABASE_URL`; not part of `make test-db`. Executed in V2-3b for `v1.3.0` and `v1.2.0`: both pass.
+-- **Rollback target (D1) [Decided: owner decision D1, `reports/claude/V2-3b.md`]:** The rollback target is the latest release, not a fixed tag. The check is `make test-compat COMPAT_TAG=<tag>` (default: the latest release, `v1.3.0`). It builds `cmd/coordinator` and `cmd/migrate` at the tag in a throwaway worktree under `~/mc-mut-claude`. In a new schema of the builder's own test database, the old `migrate` brings the schema to the tag's version and this tree's `migrate` to 9. The old `migrate` is then run again and must apply nothing. The old coordinator must answer `GET /readyz` 200 and complete one submit-claim-commit. Skipped without `MINICLOUD_TEST_DATABASE_URL`; not part of `make test-db`. Executed in V2-3b for `v1.3.0` and `v1.2.0`: both pass.
 -- **Section 15.1 [Decided: owner decision D1, `reports/claude/V2-3b.md`]:** The row `make test-compat-v120` (planned target) is replaced by `make test-compat COMPAT_TAG=<tag>` (default the latest release), run for the latest release and for `v1.2.0` once per slice that changes the schema. Implemented in V2-3b.
-+- **Rollback target (D1) [Decided: orchestrator decision D1 of the V2-3b task spec, not the owner's PV-01 decision D1; reports/claude/V2-3b.md]:** The rollback target is the latest release, not a fixed tag. The check is `make test-compat COMPAT_TAG=<tag>` (default: the latest release, `v1.3.0` on 2026-12-03). It builds `cmd/coordinator` and `cmd/migrate` at the tag in a throwaway worktree under `~/mc-mut-claude`. In a new schema of the builder's own test database, the old `migrate` brings the schema to the tag's version and this tree's `migrate` to 9. The old `migrate` is then run again and must apply nothing. The old coordinator must answer `GET /readyz` 200 and complete one submit-claim-commit. Skipped without `MINICLOUD_TEST_DATABASE_URL`; not part of `make test-db`. Executed in V2-3b for `v1.3.0` and `v1.2.0`: both pass.
++- **Rollback target (D1) [Decided: orchestrator decision D1 of the V2-3b task spec, not the owner's PV-01 decision D1; reports/claude/V2-3b.md]:** The rollback target is the latest release, not a fixed tag. The check is `make test-compat COMPAT_TAG=<tag>` (default: the latest release, `v1.3.0`). It builds `cmd/coordinator` and `cmd/migrate` at the tag in a throwaway worktree under `~/mc-mut-claude`. In a new schema of the builder's own test database, the old `migrate` brings the schema to the tag's version and this tree's `migrate` to 9. The old `migrate` is then run again and must apply nothing. The old coordinator must answer `GET /readyz` 200 and complete one submit-claim-commit. Skipped without `MINICLOUD_TEST_DATABASE_URL`; not part of `make test-db`. Executed in V2-3b for `v1.3.0` and `v1.2.0`: both pass.
 +- **Section 15.1 [Decided: orchestrator decision D1 of the V2-3b task spec, not the owner's PV-01 decision D1; reports/claude/V2-3b.md]:** The row `make test-compat-v120` (planned target) is replaced by `make test-compat COMPAT_TAG=<tag>` (default the latest release), run for the latest release and for `v1.2.0` once per slice that changes the schema. Implemented in V2-3b.
  - **Section 9.2 [Decided: V2-3b compat runs, `reports/claude/V2-3b.md`]:** The sentence "Starting the old binary on schema 9 is designed, not executed" is superseded by the result above. Section 9.2's text is unchanged.
- - **The own-arm node [Decided: orchestrator decision, 2026-12-05]:** Until V2-3c, a claim snapshots the worker's current node. From V2-3c, an own-arm claim snapshots the reservation's node (Section 5.4), with the node-changed revoke. Section 5.4's text is unchanged.
+ - **The own-arm node [Decided: orchestrator decision]:** Until V2-3c, a claim snapshots the worker's current node. From V2-3c, an own-arm claim snapshots the reservation's node (Section 5.4), with the node-changed revoke. Section 5.4's text is unchanged.
 ```
 
 2. **Removed stale V2-3c start clause (`docs/PROJECT_STATE.md` lines 9–10):**

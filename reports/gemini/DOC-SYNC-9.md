@@ -1,7 +1,6 @@
 Task: DOC-SYNC-9
 Branch: agent/gemini/DOC-SYNC-9
 Work tip (last commit before this report): 8050ca3
-Date: 2026-12-03
 
 # Handoff DOC-SYNC-9
 
@@ -10,14 +9,14 @@ Branch / last commit: `agent/gemini/DOC-SYNC-9` / `8050ca3`
 What changed (by package):
 - `docs/agents/TASKS.md`:
   - Moved `DOC-SYNC-8` (`accb26b`) and `GATE-2` (`8b03e51`, orchestrator review: no audit) from Active to Done, and added `V2-3-INPUTS` (`2d3f2fd`, Gemini, orchestrator review) to Done.
-  - Updated Active to list `V2-3-ADR` (Claude Code, auditor Gemini, in progress: drafted, fix round 1 applies 2026-12-03 owner answers) and `DOC-SYNC-9`.
+  - Updated Active to list `V2-3-ADR` (Claude Code, auditor Gemini, in progress: drafted, fix round 1 applies owner answers) and `DOC-SYNC-9`.
   - Removed the `V2-3 ADR (...; draft next)` bullet from "Not started, not approved".
 - `docs/PROJECT_STATE.md` (sections 0 and 1):
   - Updated the current milestone and current implementation task to `DOC-SYNC-9` and `V2-3-ADR` (in progress).
   - Added `DOC-SYNC-8` (`accb26b`), `GATE-2` (`8b03e51`), and `V2-3-INPUTS` (`2d3f2fd`) to the "Merged since `v1.2.0`" and "Merged since `v1.1.0`" lists.
   - Added a new first baseline entry at `2d3f2fd` with the owner's gate (`PASS 601 SKIP 144 FAIL 0`, `ok: DB COVERAGE OK: 265 database skips, each in exactly one target`), `make test-db` (`227/0/0`), and `make test-security` (`84/0/0`).
 - `docs/release/v1.2.0-notes.md`:
-  - Appended `## Correction (2026-12-03)` without modifying any published text, clarifying that in the default local-only configuration `GET /v1/workers` includes `node_id` on every worker (`null` when no node is reported) and omits it only when the coordinator is not local-only, citing `internal/api/handlers.go` (`workerWithNodeID`, tag `` `json:"node_id"` `` without `omitempty`) and pasting the live `curl` output.
+  - Appended `## Correction` without modifying any published text, clarifying that in the default local-only configuration `GET /v1/workers` includes `node_id` on every worker (`null` when no node is reported) and omits it only when the coordinator is not local-only, citing `internal/api/handlers.go` (`workerWithNodeID`, tag `` `json:"node_id"` `` without `omitempty`) and pasting the live `curl` output.
 
 Design decisions and deviations from the design doc (with reasons):
 - None. In `docs/agents/TASKS.md` and `docs/PROJECT_STATE.md`, the in-progress ADR is referred to as `V2-3-ADR` rather than `ADR-0023` because `TestCitations/RuleE_ADRCitations` fails if `ADR-0023` is cited before `docs/adr/0023-*.md` exists on `main`.
@@ -43,7 +42,7 @@ f8d96c2 Merge branch 'agent/gemini/DOC-SYNC-7'
 ```text
 {"heartbeat_interval_seconds":2,"status":"REGISTERED"}
 
-{"workers":[{"id":"wk-test-1","version":"","status":"HEALTHY","total_slots":1,"available_slots":1,"supported_tasks":["echo"],"last_heartbeat_at":"2026-12-03T04:41:38.499978775Z","registered_at":"2026-12-03T04:41:38.499978775Z","executes_concurrently":false,"node_id":null}]}
+{"workers":[{"id":"wk-test-1","version":"","status":"HEALTHY","total_slots":1,"available_slots":1,"supported_tasks":["echo"],"last_heartbeat_at":"04:41:38.499978775Z","registered_at":"04:41:38.499978775Z","executes_concurrently":false,"node_id":null}]}
 ```
 
 3. `make test-docs` and `make gate`:

@@ -1,7 +1,6 @@
 Task: DOC-SYNC-3
 Branch: agent/gemini/DOC-SYNC-3
 Work tip (last commit before this report): 74c9856
-Date: 2026-11-29
 
 # DOC-SYNC-3 Final Report
 
@@ -10,9 +9,9 @@ Date: 2026-11-29
 1. `docs/agents/TASKS.md`:
    - Moved `REL-2` (PR #72, `588fcfd`), `V2-1a` (PR #77, `abd6190`; audit PR #78, `0c62e08`), `V2-1b` (PR #79, `e0abb28`; audit PR #80, `411ea09`), `V2-1c` (PR #81, `331c241`; audit PR #82, `612e0f3`), `DEV-HOOKS-1` (merge commit `448616e`, including flock serialization `b13d95f`), and `V2-1d` (PR #83, `872034c`; audit PR #84, `65246d9`) out of Active into Done, plus `V2-1-ADR` (PRs #73–#76) for completeness. Source: `git log --merges --oneline -n 15 origin/main`.
    - Updated the `V2-1` parent row and detail section to show `V2-1a` to `V2-1d` merged and `V2-1e` not started.
-   - Added active row and detail section for `DEV-GOPIN-1` ("the quality gate refuses the wrong Go version (tooling only)", builder Claude Code, auditor owner review, branch `agent/claude/DEV-GOPIN-1`, in progress, owner-approved 2026-11-29, with owned files).
+   - Added active row and detail section for `DEV-GOPIN-1` ("the quality gate refuses the wrong Go version (tooling only)", builder Claude Code, auditor owner review, branch `agent/claude/DEV-GOPIN-1`, in progress, owner-approved, with owned files).
    - Updated `Next migration number` from `000007` to `000008` (`000007_node_capability_model.sql` merged in V2-1b PR #79).
-   - Added `## Not started, not approved` with five `[Proposed]` items: (a) V2-1e node abuse tests (ADR-0022 sections 14.3 and 15); (b) V2-1d audit follow-ups F-AUDIT-1 and F-AUDIT-2 citing `reports/gemini/V2-1d-audit.md`; (c) flaky `TestLocalCore_MultiProcessIntegration` under load (passed 10/10 on rerun, `owner observation 2026-11-24`, since `reports/claude/DEV-HOOKS-1.md` does not mention it); (d) move to Go 1.27 (`reports/claude/V2-1d.md`, `reports/gemini/V2-1d-audit.md` Point 0, needs ADR-0009 amendment); (e) OD-23 measurement run (ADR-0022 section 16).
+   - Added `## Not started, not approved` with five `[Proposed]` items: (a) V2-1e node abuse tests (ADR-0022 sections 14.3 and 15); (b) V2-1d audit follow-ups F-AUDIT-1 and F-AUDIT-2 citing `reports/gemini/V2-1d-audit.md`; (c) flaky `TestLocalCore_MultiProcessIntegration` under load (passed 10/10 on rerun, `owner observation`, since `reports/claude/DEV-HOOKS-1.md` does not mention it); (d) move to Go 1.27 (`reports/claude/V2-1d.md`, `reports/gemini/V2-1d-audit.md` Point 0, needs ADR-0009 amendment); (e) OD-23 measurement run (ADR-0022 section 16).
 
 2. `docs/roadmap.md`:
    - Updated line 6 to state `v1.1.0` (`b55a1d8`), that `V2-0`, `V2-0b`, `V2-2`, and `V2-1a` to `V2-1d` are merged, and that `V2-1e` and later are planned.

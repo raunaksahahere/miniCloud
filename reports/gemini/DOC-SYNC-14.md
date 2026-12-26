@@ -1,20 +1,19 @@
 Task: DOC-SYNC-14 (docs sync after V2-3d2a and its audit)
 Branch: agent/gemini/DOC-SYNC-14
 Work tip (last commit before this report): 13a5614
-Date: 2026-12-06
 
 Base: `origin/main` at `dc3e033` (`Merge pull request #94 from BlaZe08-Dev/agent/gemini/V2-3d2a-audit`). Docs only; no `.go`, `.sql`, `Makefile`, script or test file was edited.
 
 ## Files changed and conventions used
 
-- `docs/adr/0023-resource-aware-placement.md`: appended `## 22. Amendment 2026-12-06: V2-3d2a results` after Section 21, using the style of Sections 20 and 21 (bold lead, `[Decided: ...]` label, "Section X's text is unchanged", earlier sections and Status/Section 15 untouched). Recorded orchestrator decisions 1–9, builder ADR differences 1–7 (with Section 4.1 and 7.1 clarifications inside Section 22 itself, `[Decided: shipped in V2-3d2a, merge a9802eb, audit dc3e033]`), known behaviour `F-V2-3d2a-audit-1`, known gaps and open follow-ups, and scheduled test additions `F-V2-3d2a-audit-2`/`-3` (V2-3d2b fix round, not yet merged).
+- `docs/adr/0023-resource-aware-placement.md`: appended `## 22. Amendment: V2-3d2a results` after Section 21, using the style of Sections 20 and 21 (bold lead, `[Decided: ...]` label, "Section X's text is unchanged", earlier sections and Status/Section 15 untouched). Recorded orchestrator decisions 1–9, builder ADR differences 1–7 (with Section 4.1 and 7.1 clarifications inside Section 22 itself, `[Decided: shipped in V2-3d2a, merge a9802eb, audit dc3e033]`), known behaviour `F-V2-3d2a-audit-1`, known gaps and open follow-ups, and scheduled test additions `F-V2-3d2a-audit-2`/`-3` (V2-3d2b fix round, not yet merged).
 - `docs/protocol.md`: documented as `[Decided]` the `F-V2-3d2a-audit-1` case-folding/Unicode simple folding note in Section 2 (`json.DefaultOptionsV1()`), `POST /v1/jobs` `requirements` (shape, limits, two-pass decode errors, real 201 and error examples, and note that `V2-3d2b` is not yet shipped so demand jobs are held back) in Section 3.1, `GET /v1/jobs/{job_id}` `requirements` and `unplaceable` in Section 3.2, `DECLINED` attempt shape in Section 3.3, `checks_resources` in `GET /v1/workers` (Section 3.5) and `POST /v1/workers/register` (Section 4.1), poll `requirements` and `resource_check` in Section 6.2, `409 DECLINE_NOT_ALLOWED` in Section 6.3, and `POST /v1/jobs/{job_id}/attempts/{attempt_id}/decline` in Section 8.1.
 - `docs/schema.md`: updated the `workers.checks_resources` bullet in Section 9 (where the field was already listed) to record that the register field and `GET /v1/workers` shipped in V2-3d2a and the worker half arrives in V2-3d2b.
 - `docs/configuration.md`: left unchanged. It does not currently list `MINICLOUD_PLACEMENT_MAX_DECLINES` or any placement fields, and the task rule is not to invent new sections where nothing lists fields.
 - `CHANGELOG.md`: added `[Unreleased]` `Added`, `Changed` (OV-12 edge), and `Fixed` (`MINICLOUD_PLACEMENT_MAX_DECLINES` wiring, `mc`/`sectest` used-attempts counts, and V2-3d1 Part 0 fixes) entries from the builder's V2-3d2a text, without V2-3d2b worker text.
 - `docs/agents/TASKS.md`: moved `V2-3d2a` from `Active` to `Done` (PR #93 `a9802eb`, audit PR #94 `dc3e033`, PASS with findings) and `Done task details`, and released its holds (`internal/domain`, `internal/storage`, `internal/storage/storagetest`, `internal/api`, `internal/coordinator`, `cmd`) as "Released by V2-3d2a (merge commit `a9802eb`)". No V2-3d2b entry added.
 - `docs/PROJECT_STATE.md`: updated current milestone, current implementation task (`V2-3d2b` in progress), current baseline on `dc3e033`, and known flakes (including `make test-db` + `make test-security` `AssignmentPassLockID` concurrency note); kept next migration number `000010` and earlier baselines.
-- `README.md` and `docs/roadmap.md`: updated status lines only (`V2-3d2a` merged and audited 2026-12-06; `V2-3d2b` and `V2-3e` remain; split wording fixed).
+- `README.md` and `docs/roadmap.md`: updated status lines only (`V2-3d2a` merged and audited; `V2-3d2b` and `V2-3e` remain; split wording fixed).
 - `docs/agents/handoffs/P4-22-evidence/investigation.md`: fixed two drifted line citations.
 
 ## Citations changed

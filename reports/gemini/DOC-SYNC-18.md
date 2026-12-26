@@ -1,7 +1,6 @@
 Task: DOC-SYNC-18
 Branch: agent/gemini/DOC-SYNC-18
 Work tip (last commit before this report): 883e941
-Date: 2026-12-08
 
 # DOC-SYNC-18: record V2-3h-measure, V2-3h, V2-3h-audit, V2-3i, V2-3i-audit, and two owner decisions
 
@@ -21,11 +20,11 @@ Docs only. No production or test code was modified.
 
 ## Changes by file
 
-- `docs/adr/0023-resource-aware-placement.md`: added Section 26 (`Amendment 2026-12-08: Dispatch indexes (V2-3h and V2-3i) and owner decisions`) recording the two owner decisions (2026-12-06 Redis / V2-4; 2026-12-08 `fifo_pull` first read), `V2-3h-measure`, `V2-3h`, `V2-3h-audit`, `V2-3i`, `V2-3i-audit`, and the migration release note; added `[Superseded by Section 26]` notes in Section 25 where `V2-3g` said no index/migration and `F-V2-3g-audit-1` said no index now.
-- `docs/post-v1/OPEN_DECISIONS.md`: recorded the 2026-12-06 owner decision on `OD-18` (V2 released without Redis; V2-4 is a separate decision after the release). Both owner decisions are recorded in `docs/adr/0023-resource-aware-placement.md` Section 26.
+- `docs/adr/0023-resource-aware-placement.md`: added Section 26 (`Amendment: Dispatch indexes (V2-3h and V2-3i) and owner decisions`) recording the two owner decisions (Redis / V2-4; `fifo_pull` first read), `V2-3h-measure`, `V2-3h`, `V2-3h-audit`, `V2-3i`, `V2-3i-audit`, and the migration release note; added `[Superseded by Section 26]` notes in Section 25 where `V2-3g` said no index/migration and `F-V2-3g-audit-1` said no index now.
+- `docs/post-v1/OPEN_DECISIONS.md`: recorded the owner decision on `OD-18` (V2 released without Redis; V2-4 is a separate decision after the release). Both owner decisions are recorded in `docs/adr/0023-resource-aware-placement.md` Section 26.
 - `docs/PROJECT_STATE.md`: updated `Current milestone`, `Current implementation task` (including `Next migration number: 000012`), and `Current baseline` (`47a48d7`, `make gate` `855/239/0`, `DB COVERAGE OK: 660`).
-- `docs/roadmap.md`: updated overview, section 2a intro, and `V2-3` row with `V2-3h-measure`, `V2-3h`, `V2-3i`, their audits, schema version 11, remaining V2 items (V2 gate, then release), and the 2026-12-06 V2-4 (Redis) owner decision.
-- `docs/security/test-plan.md`: marked the Redis Streams / message-broker rows in Section 2.1 (`Duplicate Message Delivery` Redis Streams part, and `Broker Interruption & Reconnection`) as deferred with `V2-4` (owner, 2026-12-06), not part of the V2 release; left the in-memory queue evidence unchanged.
+- `docs/roadmap.md`: updated overview, section 2a intro, and `V2-3` row with `V2-3h-measure`, `V2-3h`, `V2-3i`, their audits, schema version 11, remaining V2 items (V2 gate, then release), and the V2-4 (Redis) owner decision.
+- `docs/security/test-plan.md`: marked the Redis Streams / message-broker rows in Section 2.1 (`Duplicate Message Delivery` Redis Streams part, and `Broker Interruption & Reconnection`) as deferred with `V2-4` (owner), not part of the V2 release; left the in-memory queue evidence unchanged.
 - `docs/agents/TASKS.md`: updated the `Next migration number` touch-point row to `000012`; moved `V2-3h-measure`, `V2-3h`, `V2-3h-audit`, `V2-3i`, and `V2-3i-audit` to `Done` (one row each with PR and merge commit) and moved their detail sections to `Done task details`; added `DOC-SYNC-18` row and entry in `Active`.
 
 ## Quality gates
