@@ -72,7 +72,7 @@ const (
 	MaxHardwareHistory = 10
 )
 
-// Telemetry interval and expiry (OD-23, owner decision 2026-11-30). The coordinator assigns the
+// Telemetry interval and expiry (OD-23, owner decision). The coordinator assigns the
 // interval; the worker cannot choose or extend it.
 const (
 	// DefaultTelemetryInterval is the coordinator's default MINICLOUD_NODE_TELEMETRY_INTERVAL.
@@ -433,7 +433,7 @@ func appendHashString(buf []byte, v *string) []byte {
 	return append(buf, *v...)
 }
 
-// Hardware change limit (OD-23, owner decision 2026-11-30): at most MaxChanges changed hardware
+// Hardware change limit (OD-23, owner decision): at most MaxChanges changed hardware
 // versions per node in any rolling Window. The 60 s cooldown it replaces is not kept.
 const (
 	// DefaultHardwareMaxChanges and DefaultHardwareChangeWindow are the coordinator defaults of

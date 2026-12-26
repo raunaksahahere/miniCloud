@@ -15,7 +15,7 @@ import (
 )
 
 // ConnectAttemptLimit bounds the TCP connection plus TLS handshake to one coordinator URL when
-// MINICLOUD_COORDINATOR_URL lists several (ADR-0028 Section 18.2 RA-6). [Decided: orchestrator, 2026-12-23] 3 s, a constant (it applies only to a list): a TLS 1.3
+// MINICLOUD_COORDINATOR_URL lists several (ADR-0028 Section 18.2 RA-6). [Decided: orchestrator] 3 s, a constant (it applies only to a list): a TLS 1.3
 // handshake on a LAN or VPN takes one or two round trips, far below 1 s; with the default 30 s lease
 // a renewal has 10 s, so one dead URL leaves 7 s and two dead URLs leave 4 s for the request.
 // The caller's own deadline still applies on top. A var only so tests can shorten it.

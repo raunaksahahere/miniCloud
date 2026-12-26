@@ -103,7 +103,7 @@ func TestConfig_PlacementSettings_Validation(t *testing.T) {
 		toKey   = "MINICLOUD_PLACEMENT_UNPLACEABLE_TIMEOUT"
 		telKey  = "MINICLOUD_NODE_TELEMETRY_INTERVAL"
 	)
-	// An unset cool-down scales with the telemetry interval (owner decision 2026-12-03, V2-3a).
+	// An unset cool-down scales with the telemetry interval (owner decision, V2-3a).
 	for tel, want := range map[string]time.Duration{"30s": time.Minute, "31s": 62 * time.Second, "5m": 10 * time.Minute} {
 		clearPlacementEnv(t)
 		t.Setenv(telKey, tel)
