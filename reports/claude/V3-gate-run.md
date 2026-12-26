@@ -1,7 +1,6 @@
 Task: V3-GATE-RUN
 Branch: agent/claude/V3-gate-run
 Work tip (last commit before this report): 7261be4
-Date: 2026-12-24
 
 # Handoff V3-GATE-RUN
 
@@ -21,7 +20,7 @@ Date: 2026-12-24
 | 11 both laptops | | | | open, owner |
 | 12 release build after the tag | | | | open, owner |
 
-Times, skip reasons and log lines: `docs/runs/2026-12-24-v3-gate-run.md`.
+Times, skip reasons and log lines: `docs/runs/v3-gate-run.md`.
 
 What changed: the run record (new), and the first paragraph and row B6 of `docs/security/v3-gate.md`. No code. The "run again" rows of that document are not updated.
 
