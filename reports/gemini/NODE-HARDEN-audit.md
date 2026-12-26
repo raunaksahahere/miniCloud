@@ -1,7 +1,6 @@
 Task: NODE-HARDEN-AUDIT
 Branch: agent/gemini/NODE-HARDEN-audit
 Work tip (last commit before this report): 5cdfd1c
-Date: 2026-12-01
 
 # NODE-HARDEN Independent Audit Report
 
