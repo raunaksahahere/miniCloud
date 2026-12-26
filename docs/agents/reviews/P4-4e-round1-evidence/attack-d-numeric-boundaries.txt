@@ -1,5 +1,4 @@
 # cmd: python3 /tmp/p4-4e-attacks/attack_d.py
-Thursday 29 October 2026 12:18:20 PM UTC
 === Attack D: Numeric Boundaries ===
 
 --- Field 1: max_attempts in POST /v1/jobs ---

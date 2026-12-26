@@ -1,7 +1,6 @@
 Task: P4-4e fix round 3 (MALFORMED_JSON is not a fallback trigger)
 Branch: agent/claude/P4-4e
 Work tip (last commit before this report): 42369bb
-Date: 2026-10-29
 
 P4-4e fix round 3 is done and pushed on agent/claude/P4-4e.
 

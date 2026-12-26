@@ -10,9 +10,9 @@
         oversize_worker_test.go:138: [memory] T+4.12s job/attempts: RUNNING a1=LOST a2=LOST a3=RUNNING
         oversize_worker_test.go:138: [memory] T+5.33s attempt stuck RUNNING with no result stored; expiring its lease and sweeping
         oversize_worker_test.go:138: [memory] T+5.43s job/attempts: FAILED a1=LOST a2=LOST a3=LOST
-        oversize_worker_test.go:138: [memory] worker log: {"time":"2026-10-29T18:39:28.847582052+05:30","level":"WARN","msg":"coordinator permanently rejected result (non-retryable)","job_id":"job_1_7c1abb4ecf5c","attempt_id":"att_1_14ce7bd420d9","status":400,"err":"report failed with st
-        oversize_worker_test.go:138: [memory] worker log: {"time":"2026-10-29T18:39:30.716007254+05:30","level":"WARN","msg":"coordinator permanently rejected result (non-retryable)","job_id":"job_1_7c1abb4ecf5c","attempt_id":"att_2_1349d1a870f8","status":400,"err":"report failed with st
-        oversize_worker_test.go:138: [memory] worker log: {"time":"2026-10-29T18:39:32.944959835+05:30","level":"WARN","msg":"coordinator permanently rejected result (non-retryable)","job_id":"job_1_7c1abb4ecf5c","attempt_id":"att_3_79c9a0c52400","status":400,"err":"report failed with st
+        oversize_worker_test.go:138: [memory] worker log: {"time":"18:39:28.847582052+05:30","level":"WARN","msg":"coordinator permanently rejected result (non-retryable)","job_id":"job_1_7c1abb4ecf5c","attempt_id":"att_1_14ce7bd420d9","status":400,"err":"report failed with st
+        oversize_worker_test.go:138: [memory] worker log: {"time":"18:39:30.716007254+05:30","level":"WARN","msg":"coordinator permanently rejected result (non-retryable)","job_id":"job_1_7c1abb4ecf5c","attempt_id":"att_2_1349d1a870f8","status":400,"err":"report failed with st
+        oversize_worker_test.go:138: [memory] worker log: {"time":"18:39:32.944959835+05:30","level":"WARN","msg":"coordinator permanently rejected result (non-retryable)","job_id":"job_1_7c1abb4ecf5c","attempt_id":"att_3_79c9a0c52400","status":400,"err":"report failed with st
         oversize_worker_test.go:139: [memory] attempt 1: LOST class=LEASE_EXPIRED exit=0 output=0 bytes error="lease expired: worker failed to renew"
         oversize_worker_test.go:139: [memory] attempt 2: LOST class=LEASE_EXPIRED exit=0 output=0 bytes error="lease expired: worker failed to renew"
         oversize_worker_test.go:139: [memory] attempt 3: LOST class=LEASE_EXPIRED exit=0 output=0 bytes error="lease expired: worker failed to renew"

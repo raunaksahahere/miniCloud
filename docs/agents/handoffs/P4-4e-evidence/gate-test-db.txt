@@ -357,287 +357,287 @@ PASS
 ok  	github.com/BlaZe08-Dev/Minicloud/internal/storage/postgres	68.953s
 === RUN   TestCoordinator_RetryBackoffWithJitter
 === RUN   TestCoordinator_RetryBackoffWithJitter/deterministic_jitter_follows_ComputeBackoff_per_attempt
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_1_3e6415f3456e task_type=echo state=QUEUED max_attempts=4
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_1_3e6415f3456e attempt_id=att_1_ecf69f413f60 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_1_3e6415f3456e attempt_id=att_1_ecf69f413f60 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_1_3e6415f3456e attempt_id=att_2_ce630c1cbed6 attempt_no=2 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_1_3e6415f3456e attempt_id=att_2_ce630c1cbed6 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_1_3e6415f3456e attempt_id=att_3_3d7e589a64ea attempt_no=3 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_1_3e6415f3456e attempt_id=att_3_3d7e589a64ea final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_1_3e6415f3456e task_type=echo state=QUEUED max_attempts=4
+16:39:06 INFO job dispatched to worker job_id=job_1_3e6415f3456e attempt_id=att_1_ecf69f413f60 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_1_3e6415f3456e attempt_id=att_1_ecf69f413f60 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO job dispatched to worker job_id=job_1_3e6415f3456e attempt_id=att_2_ce630c1cbed6 attempt_no=2 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_1_3e6415f3456e attempt_id=att_2_ce630c1cbed6 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO job dispatched to worker job_id=job_1_3e6415f3456e attempt_id=att_3_3d7e589a64ea attempt_no=3 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_1_3e6415f3456e attempt_id=att_3_3d7e589a64ea final_state=RETRYING exit_code=1 error_class=TRANSIENT
 === RUN   TestCoordinator_RetryBackoffWithJitter/default_random_source_stays_inside_the_jitter_range
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_2_4b5564abd065 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_2_4b5564abd065 attempt_id=att_1_81f054d40b40 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_2_4b5564abd065 attempt_id=att_1_81f054d40b40 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_3_c63a13383da1 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_3_c63a13383da1 attempt_id=att_1_fefaf8a46413 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_3_c63a13383da1 attempt_id=att_1_fefaf8a46413 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_4_1d1408b840e1 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_4_1d1408b840e1 attempt_id=att_1_67194c309c30 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_4_1d1408b840e1 attempt_id=att_1_67194c309c30 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_5_0374ad705d42 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_5_0374ad705d42 attempt_id=att_1_1221b30357d9 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_5_0374ad705d42 attempt_id=att_1_1221b30357d9 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_6_71cca359d3ff task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_6_71cca359d3ff attempt_id=att_1_da084715092a attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_6_71cca359d3ff attempt_id=att_1_da084715092a final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_7_18e6e82aafd4 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_7_18e6e82aafd4 attempt_id=att_1_31914c796084 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_7_18e6e82aafd4 attempt_id=att_1_31914c796084 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_8_188cb4a02be0 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_8_188cb4a02be0 attempt_id=att_1_0a16e5a05881 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_8_188cb4a02be0 attempt_id=att_1_0a16e5a05881 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_9_89003c85c674 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_9_89003c85c674 attempt_id=att_1_7477723442d3 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_9_89003c85c674 attempt_id=att_1_7477723442d3 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_10_b4717743585d task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_10_b4717743585d attempt_id=att_1_aaa4c32d8692 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_10_b4717743585d attempt_id=att_1_aaa4c32d8692 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_11_c81936900aec task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_11_c81936900aec attempt_id=att_1_577bba4987b8 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_11_c81936900aec attempt_id=att_1_577bba4987b8 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_12_966e688002c5 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_12_966e688002c5 attempt_id=att_1_8e1379116e87 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_12_966e688002c5 attempt_id=att_1_8e1379116e87 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_13_682cd1333293 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_13_682cd1333293 attempt_id=att_1_ae78bbec0757 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_13_682cd1333293 attempt_id=att_1_ae78bbec0757 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_14_e10f966f80f2 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_14_e10f966f80f2 attempt_id=att_1_e8e562bf1983 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_14_e10f966f80f2 attempt_id=att_1_e8e562bf1983 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_15_05cd64a8733c task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_15_05cd64a8733c attempt_id=att_1_356782167761 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_15_05cd64a8733c attempt_id=att_1_356782167761 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_16_19681668497d task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_16_19681668497d attempt_id=att_1_9804a5be461a attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_16_19681668497d attempt_id=att_1_9804a5be461a final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_17_573887f3a460 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_17_573887f3a460 attempt_id=att_1_a26627a56f4d attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_17_573887f3a460 attempt_id=att_1_a26627a56f4d final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_18_b661e9176e15 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_18_b661e9176e15 attempt_id=att_1_8941caf3f544 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_18_b661e9176e15 attempt_id=att_1_8941caf3f544 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_19_ce420e34e901 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_19_ce420e34e901 attempt_id=att_1_27bb41af7f96 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_19_ce420e34e901 attempt_id=att_1_27bb41af7f96 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_20_3d660d3db831 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_20_3d660d3db831 attempt_id=att_1_d32d4a18a168 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_20_3d660d3db831 attempt_id=att_1_d32d4a18a168 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_21_65298f96d661 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_21_65298f96d661 attempt_id=att_1_d928b6600cc3 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_21_65298f96d661 attempt_id=att_1_d928b6600cc3 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_22_728f9bd018c0 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_22_728f9bd018c0 attempt_id=att_1_390301eb483c attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_22_728f9bd018c0 attempt_id=att_1_390301eb483c final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_23_132525a75bcd task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_23_132525a75bcd attempt_id=att_1_3201c20362f3 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_23_132525a75bcd attempt_id=att_1_3201c20362f3 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_24_71c88ed91a8b task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_24_71c88ed91a8b attempt_id=att_1_0d0cae92f6de attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_24_71c88ed91a8b attempt_id=att_1_0d0cae92f6de final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_25_5f29ca473e34 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_25_5f29ca473e34 attempt_id=att_1_b363bf88e84a attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_25_5f29ca473e34 attempt_id=att_1_b363bf88e84a final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_26_43ed991a7ce5 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_26_43ed991a7ce5 attempt_id=att_1_fafa0b1c2292 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_26_43ed991a7ce5 attempt_id=att_1_fafa0b1c2292 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_27_5acd6b735594 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_27_5acd6b735594 attempt_id=att_1_d24ff4c31aea attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_27_5acd6b735594 attempt_id=att_1_d24ff4c31aea final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_28_2b8342bc38ff task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_28_2b8342bc38ff attempt_id=att_1_e70e334e2f7a attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_28_2b8342bc38ff attempt_id=att_1_e70e334e2f7a final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_29_e3afe43d0606 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_29_e3afe43d0606 attempt_id=att_1_333a6e73bd8f attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_29_e3afe43d0606 attempt_id=att_1_333a6e73bd8f final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_30_e3f1627bcc66 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_30_e3f1627bcc66 attempt_id=att_1_2371957d6a36 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_30_e3f1627bcc66 attempt_id=att_1_2371957d6a36 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_31_86408c76c3e2 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_31_86408c76c3e2 attempt_id=att_1_ba0cc0121ed0 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_31_86408c76c3e2 attempt_id=att_1_ba0cc0121ed0 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_32_1527a96927f2 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_32_1527a96927f2 attempt_id=att_1_c6aa9a3f0f85 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_32_1527a96927f2 attempt_id=att_1_c6aa9a3f0f85 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_33_7b0313a8f359 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_33_7b0313a8f359 attempt_id=att_1_5f884a1a0bea attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_33_7b0313a8f359 attempt_id=att_1_5f884a1a0bea final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_34_b3aac1bb3b01 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_34_b3aac1bb3b01 attempt_id=att_1_16f98a7e42e5 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_34_b3aac1bb3b01 attempt_id=att_1_16f98a7e42e5 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_35_e2a034b9c5e3 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_35_e2a034b9c5e3 attempt_id=att_1_9a68c2ee4b81 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_35_e2a034b9c5e3 attempt_id=att_1_9a68c2ee4b81 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_36_73f09fa484f9 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_36_73f09fa484f9 attempt_id=att_1_1351b5d47cda attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_36_73f09fa484f9 attempt_id=att_1_1351b5d47cda final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_37_66d2fd28ac82 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_37_66d2fd28ac82 attempt_id=att_1_fc80f232e9a8 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_37_66d2fd28ac82 attempt_id=att_1_fc80f232e9a8 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_38_2f8999d16a29 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_38_2f8999d16a29 attempt_id=att_1_944d52750d10 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_38_2f8999d16a29 attempt_id=att_1_944d52750d10 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_39_d91bd1496d9d task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_39_d91bd1496d9d attempt_id=att_1_169e5adabde3 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_39_d91bd1496d9d attempt_id=att_1_169e5adabde3 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_40_4398eb709211 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_40_4398eb709211 attempt_id=att_1_1203c41a05a3 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_40_4398eb709211 attempt_id=att_1_1203c41a05a3 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_41_c985adcb69a7 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_41_c985adcb69a7 attempt_id=att_1_f2ee8d8287ca attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_41_c985adcb69a7 attempt_id=att_1_f2ee8d8287ca final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_42_1d7685954b46 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_42_1d7685954b46 attempt_id=att_1_24898b75cdd7 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_42_1d7685954b46 attempt_id=att_1_24898b75cdd7 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_43_36ea646a979e task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_43_36ea646a979e attempt_id=att_1_e7cc5da9b6bd attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_43_36ea646a979e attempt_id=att_1_e7cc5da9b6bd final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_44_bdc6c28909aa task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_44_bdc6c28909aa attempt_id=att_1_2803e0331bb0 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_44_bdc6c28909aa attempt_id=att_1_2803e0331bb0 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_45_e3261ebfcd85 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_45_e3261ebfcd85 attempt_id=att_1_2f87fdf80c4b attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_45_e3261ebfcd85 attempt_id=att_1_2f87fdf80c4b final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_46_652695b1e1f7 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_46_652695b1e1f7 attempt_id=att_1_1448537d49c4 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_46_652695b1e1f7 attempt_id=att_1_1448537d49c4 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_47_ed7001734636 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_47_ed7001734636 attempt_id=att_1_6c97fbd85e64 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_47_ed7001734636 attempt_id=att_1_6c97fbd85e64 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_48_5d8fb1fa1d56 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_48_5d8fb1fa1d56 attempt_id=att_1_415b5f4032e8 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_48_5d8fb1fa1d56 attempt_id=att_1_415b5f4032e8 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_49_f7ee4c250874 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_49_f7ee4c250874 attempt_id=att_1_2e8fdfd63991 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_49_f7ee4c250874 attempt_id=att_1_2e8fdfd63991 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_50_45b2ae5b24fc task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_50_45b2ae5b24fc attempt_id=att_1_57f7cb9db7cc attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_50_45b2ae5b24fc attempt_id=att_1_57f7cb9db7cc final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_51_6ca9de202a9d task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_51_6ca9de202a9d attempt_id=att_1_2f21445d9594 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_51_6ca9de202a9d attempt_id=att_1_2f21445d9594 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_2_4b5564abd065 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_2_4b5564abd065 attempt_id=att_1_81f054d40b40 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_2_4b5564abd065 attempt_id=att_1_81f054d40b40 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_3_c63a13383da1 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_3_c63a13383da1 attempt_id=att_1_fefaf8a46413 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_3_c63a13383da1 attempt_id=att_1_fefaf8a46413 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_4_1d1408b840e1 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_4_1d1408b840e1 attempt_id=att_1_67194c309c30 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_4_1d1408b840e1 attempt_id=att_1_67194c309c30 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_5_0374ad705d42 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_5_0374ad705d42 attempt_id=att_1_1221b30357d9 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_5_0374ad705d42 attempt_id=att_1_1221b30357d9 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_6_71cca359d3ff task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_6_71cca359d3ff attempt_id=att_1_da084715092a attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_6_71cca359d3ff attempt_id=att_1_da084715092a final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_7_18e6e82aafd4 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_7_18e6e82aafd4 attempt_id=att_1_31914c796084 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_7_18e6e82aafd4 attempt_id=att_1_31914c796084 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_8_188cb4a02be0 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_8_188cb4a02be0 attempt_id=att_1_0a16e5a05881 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_8_188cb4a02be0 attempt_id=att_1_0a16e5a05881 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_9_89003c85c674 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_9_89003c85c674 attempt_id=att_1_7477723442d3 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_9_89003c85c674 attempt_id=att_1_7477723442d3 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_10_b4717743585d task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_10_b4717743585d attempt_id=att_1_aaa4c32d8692 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_10_b4717743585d attempt_id=att_1_aaa4c32d8692 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_11_c81936900aec task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_11_c81936900aec attempt_id=att_1_577bba4987b8 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_11_c81936900aec attempt_id=att_1_577bba4987b8 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_12_966e688002c5 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_12_966e688002c5 attempt_id=att_1_8e1379116e87 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_12_966e688002c5 attempt_id=att_1_8e1379116e87 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_13_682cd1333293 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_13_682cd1333293 attempt_id=att_1_ae78bbec0757 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_13_682cd1333293 attempt_id=att_1_ae78bbec0757 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_14_e10f966f80f2 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_14_e10f966f80f2 attempt_id=att_1_e8e562bf1983 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_14_e10f966f80f2 attempt_id=att_1_e8e562bf1983 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_15_05cd64a8733c task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_15_05cd64a8733c attempt_id=att_1_356782167761 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_15_05cd64a8733c attempt_id=att_1_356782167761 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_16_19681668497d task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_16_19681668497d attempt_id=att_1_9804a5be461a attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_16_19681668497d attempt_id=att_1_9804a5be461a final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_17_573887f3a460 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_17_573887f3a460 attempt_id=att_1_a26627a56f4d attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_17_573887f3a460 attempt_id=att_1_a26627a56f4d final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_18_b661e9176e15 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_18_b661e9176e15 attempt_id=att_1_8941caf3f544 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_18_b661e9176e15 attempt_id=att_1_8941caf3f544 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_19_ce420e34e901 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_19_ce420e34e901 attempt_id=att_1_27bb41af7f96 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_19_ce420e34e901 attempt_id=att_1_27bb41af7f96 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_20_3d660d3db831 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_20_3d660d3db831 attempt_id=att_1_d32d4a18a168 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_20_3d660d3db831 attempt_id=att_1_d32d4a18a168 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_21_65298f96d661 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_21_65298f96d661 attempt_id=att_1_d928b6600cc3 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_21_65298f96d661 attempt_id=att_1_d928b6600cc3 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_22_728f9bd018c0 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_22_728f9bd018c0 attempt_id=att_1_390301eb483c attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_22_728f9bd018c0 attempt_id=att_1_390301eb483c final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_23_132525a75bcd task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_23_132525a75bcd attempt_id=att_1_3201c20362f3 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_23_132525a75bcd attempt_id=att_1_3201c20362f3 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_24_71c88ed91a8b task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_24_71c88ed91a8b attempt_id=att_1_0d0cae92f6de attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_24_71c88ed91a8b attempt_id=att_1_0d0cae92f6de final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_25_5f29ca473e34 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_25_5f29ca473e34 attempt_id=att_1_b363bf88e84a attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_25_5f29ca473e34 attempt_id=att_1_b363bf88e84a final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_26_43ed991a7ce5 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_26_43ed991a7ce5 attempt_id=att_1_fafa0b1c2292 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_26_43ed991a7ce5 attempt_id=att_1_fafa0b1c2292 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_27_5acd6b735594 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_27_5acd6b735594 attempt_id=att_1_d24ff4c31aea attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_27_5acd6b735594 attempt_id=att_1_d24ff4c31aea final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_28_2b8342bc38ff task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_28_2b8342bc38ff attempt_id=att_1_e70e334e2f7a attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_28_2b8342bc38ff attempt_id=att_1_e70e334e2f7a final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_29_e3afe43d0606 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_29_e3afe43d0606 attempt_id=att_1_333a6e73bd8f attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_29_e3afe43d0606 attempt_id=att_1_333a6e73bd8f final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_30_e3f1627bcc66 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_30_e3f1627bcc66 attempt_id=att_1_2371957d6a36 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_30_e3f1627bcc66 attempt_id=att_1_2371957d6a36 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_31_86408c76c3e2 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_31_86408c76c3e2 attempt_id=att_1_ba0cc0121ed0 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_31_86408c76c3e2 attempt_id=att_1_ba0cc0121ed0 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_32_1527a96927f2 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_32_1527a96927f2 attempt_id=att_1_c6aa9a3f0f85 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_32_1527a96927f2 attempt_id=att_1_c6aa9a3f0f85 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_33_7b0313a8f359 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_33_7b0313a8f359 attempt_id=att_1_5f884a1a0bea attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_33_7b0313a8f359 attempt_id=att_1_5f884a1a0bea final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_34_b3aac1bb3b01 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_34_b3aac1bb3b01 attempt_id=att_1_16f98a7e42e5 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_34_b3aac1bb3b01 attempt_id=att_1_16f98a7e42e5 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_35_e2a034b9c5e3 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_35_e2a034b9c5e3 attempt_id=att_1_9a68c2ee4b81 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_35_e2a034b9c5e3 attempt_id=att_1_9a68c2ee4b81 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_36_73f09fa484f9 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_36_73f09fa484f9 attempt_id=att_1_1351b5d47cda attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_36_73f09fa484f9 attempt_id=att_1_1351b5d47cda final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_37_66d2fd28ac82 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_37_66d2fd28ac82 attempt_id=att_1_fc80f232e9a8 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_37_66d2fd28ac82 attempt_id=att_1_fc80f232e9a8 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_38_2f8999d16a29 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_38_2f8999d16a29 attempt_id=att_1_944d52750d10 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_38_2f8999d16a29 attempt_id=att_1_944d52750d10 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_39_d91bd1496d9d task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_39_d91bd1496d9d attempt_id=att_1_169e5adabde3 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_39_d91bd1496d9d attempt_id=att_1_169e5adabde3 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_40_4398eb709211 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_40_4398eb709211 attempt_id=att_1_1203c41a05a3 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_40_4398eb709211 attempt_id=att_1_1203c41a05a3 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_41_c985adcb69a7 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_41_c985adcb69a7 attempt_id=att_1_f2ee8d8287ca attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_41_c985adcb69a7 attempt_id=att_1_f2ee8d8287ca final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_42_1d7685954b46 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_42_1d7685954b46 attempt_id=att_1_24898b75cdd7 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_42_1d7685954b46 attempt_id=att_1_24898b75cdd7 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_43_36ea646a979e task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_43_36ea646a979e attempt_id=att_1_e7cc5da9b6bd attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_43_36ea646a979e attempt_id=att_1_e7cc5da9b6bd final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_44_bdc6c28909aa task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_44_bdc6c28909aa attempt_id=att_1_2803e0331bb0 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_44_bdc6c28909aa attempt_id=att_1_2803e0331bb0 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_45_e3261ebfcd85 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_45_e3261ebfcd85 attempt_id=att_1_2f87fdf80c4b attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_45_e3261ebfcd85 attempt_id=att_1_2f87fdf80c4b final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_46_652695b1e1f7 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_46_652695b1e1f7 attempt_id=att_1_1448537d49c4 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_46_652695b1e1f7 attempt_id=att_1_1448537d49c4 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_47_ed7001734636 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_47_ed7001734636 attempt_id=att_1_6c97fbd85e64 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_47_ed7001734636 attempt_id=att_1_6c97fbd85e64 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_48_5d8fb1fa1d56 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_48_5d8fb1fa1d56 attempt_id=att_1_415b5f4032e8 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_48_5d8fb1fa1d56 attempt_id=att_1_415b5f4032e8 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_49_f7ee4c250874 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_49_f7ee4c250874 attempt_id=att_1_2e8fdfd63991 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_49_f7ee4c250874 attempt_id=att_1_2e8fdfd63991 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_50_45b2ae5b24fc task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_50_45b2ae5b24fc attempt_id=att_1_57f7cb9db7cc attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_50_45b2ae5b24fc attempt_id=att_1_57f7cb9db7cc final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_51_6ca9de202a9d task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_51_6ca9de202a9d attempt_id=att_1_2f21445d9594 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_51_6ca9de202a9d attempt_id=att_1_2f21445d9594 final_state=RETRYING exit_code=1 error_class=TRANSIENT
 --- PASS: TestCoordinator_RetryBackoffWithJitter (0.03s)
     --- PASS: TestCoordinator_RetryBackoffWithJitter/deterministic_jitter_follows_ComputeBackoff_per_attempt (0.00s)
     --- PASS: TestCoordinator_RetryBackoffWithJitter/default_random_source_stays_inside_the_jitter_range (0.03s)
 === RUN   TestCoordinator_CommitResult_FailureClassification
 === RUN   TestCoordinator_CommitResult_FailureClassification/PERMANENT_fails_without_retry
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_52_37433bb8ec2c task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_52_37433bb8ec2c attempt_id=att_1_1dc68527166c attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_52_37433bb8ec2c attempt_id=att_1_1dc68527166c final_state=FAILED exit_code=1 error_class=PERMANENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_52_37433bb8ec2c task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_52_37433bb8ec2c attempt_id=att_1_1dc68527166c attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_52_37433bb8ec2c attempt_id=att_1_1dc68527166c final_state=FAILED exit_code=1 error_class=PERMANENT
 === RUN   TestCoordinator_CommitResult_FailureClassification/omitted_class_is_UNKNOWN_and_retries
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_53_797537ee153f task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_53_797537ee153f attempt_id=att_1_689960527a91 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_53_797537ee153f attempt_id=att_1_689960527a91 final_state=RETRYING exit_code=1 error_class=UNKNOWN
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_53_797537ee153f task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_53_797537ee153f attempt_id=att_1_689960527a91 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_53_797537ee153f attempt_id=att_1_689960527a91 final_state=RETRYING exit_code=1 error_class=UNKNOWN
 === RUN   TestCoordinator_CommitResult_FailureClassification/budget_is_bounded_by_max_attempts
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_54_6d1e9a4d99ea task_type=echo state=QUEUED max_attempts=2
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_54_6d1e9a4d99ea attempt_id=att_1_d9f5809ca014 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_54_6d1e9a4d99ea attempt_id=att_1_d9f5809ca014 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_54_6d1e9a4d99ea attempt_id=att_2_726fce589da7 attempt_no=2 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_54_6d1e9a4d99ea attempt_id=att_2_726fce589da7 final_state=FAILED exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_54_6d1e9a4d99ea task_type=echo state=QUEUED max_attempts=2
+16:39:06 INFO job dispatched to worker job_id=job_54_6d1e9a4d99ea attempt_id=att_1_d9f5809ca014 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_54_6d1e9a4d99ea attempt_id=att_1_d9f5809ca014 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO job dispatched to worker job_id=job_54_6d1e9a4d99ea attempt_id=att_2_726fce589da7 attempt_no=2 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_54_6d1e9a4d99ea attempt_id=att_2_726fce589da7 final_state=FAILED exit_code=1 error_class=TRANSIENT
 === RUN   TestCoordinator_CommitResult_FailureClassification/rejected_classes_change_nothing
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_55_fa2068b17d86 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_55_fa2068b17d86 attempt_id=att_1_5fd957ae8c76 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 WARN result rejected: invalid error classification job_id=job_55_fa2068b17d86 attempt_id=att_1_5fd957ae8c76
-2026/10/29 16:39:06 WARN result rejected: invalid error classification job_id=job_55_fa2068b17d86 attempt_id=att_1_5fd957ae8c76
-2026/10/29 16:39:06 WARN result rejected: invalid error classification job_id=job_55_fa2068b17d86 attempt_id=att_1_5fd957ae8c76
-2026/10/29 16:39:06 WARN result rejected: invalid error classification job_id=job_55_fa2068b17d86 attempt_id=att_1_5fd957ae8c76
-2026/10/29 16:39:06 WARN result rejected: invalid error classification job_id=job_55_fa2068b17d86 attempt_id=att_1_5fd957ae8c76
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_55_fa2068b17d86 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_55_fa2068b17d86 attempt_id=att_1_5fd957ae8c76 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 WARN result rejected: invalid error classification job_id=job_55_fa2068b17d86 attempt_id=att_1_5fd957ae8c76
+16:39:06 WARN result rejected: invalid error classification job_id=job_55_fa2068b17d86 attempt_id=att_1_5fd957ae8c76
+16:39:06 WARN result rejected: invalid error classification job_id=job_55_fa2068b17d86 attempt_id=att_1_5fd957ae8c76
+16:39:06 WARN result rejected: invalid error classification job_id=job_55_fa2068b17d86 attempt_id=att_1_5fd957ae8c76
+16:39:06 WARN result rejected: invalid error classification job_id=job_55_fa2068b17d86 attempt_id=att_1_5fd957ae8c76
 --- PASS: TestCoordinator_CommitResult_FailureClassification (0.00s)
     --- PASS: TestCoordinator_CommitResult_FailureClassification/PERMANENT_fails_without_retry (0.00s)
     --- PASS: TestCoordinator_CommitResult_FailureClassification/omitted_class_is_UNKNOWN_and_retries (0.00s)
     --- PASS: TestCoordinator_CommitResult_FailureClassification/budget_is_bounded_by_max_attempts (0.00s)
     --- PASS: TestCoordinator_CommitResult_FailureClassification/rejected_classes_change_nothing (0.00s)
 === RUN   TestCoordinator_CommitResult_CancelWinsOverRetry
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_56_dc12da54765b task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_56_dc12da54765b attempt_id=att_1_d905dee1d77b attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job cancellation requested job_id=job_56_dc12da54765b state=CANCEL_REQUESTED
-2026/10/29 16:39:06 INFO job result committed job_id=job_56_dc12da54765b attempt_id=att_1_d905dee1d77b final_state=CANCELLED exit_code=1 error_class=TRANSIENT
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_56_dc12da54765b task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_56_dc12da54765b attempt_id=att_1_d905dee1d77b attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job cancellation requested job_id=job_56_dc12da54765b state=CANCEL_REQUESTED
+16:39:06 INFO job result committed job_id=job_56_dc12da54765b attempt_id=att_1_d905dee1d77b final_state=CANCELLED exit_code=1 error_class=TRANSIENT
 --- PASS: TestCoordinator_CommitResult_CancelWinsOverRetry (0.00s)
 === RUN   TestCoordinator_DefaultMaxAttempts_Configurable
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_57_eeb824e344a7 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_57_eeb824e344a7 task_type=echo state=QUEUED max_attempts=3
 --- PASS: TestCoordinator_DefaultMaxAttempts_Configurable (0.00s)
 === RUN   TestCoordinator_TransientFailureThenSuccess
-2026/10/29 16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_58_40458a1afa3d task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_58_40458a1afa3d attempt_id=att_1_057eed415852 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_58_40458a1afa3d attempt_id=att_1_057eed415852 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_58_40458a1afa3d attempt_id=att_2_4a5121fc4bf2 attempt_no=2 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 INFO job result committed job_id=job_58_40458a1afa3d attempt_id=att_2_4a5121fc4bf2 final_state=SUCCEEDED exit_code=0 error_class=""
+16:39:06 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_58_40458a1afa3d task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_58_40458a1afa3d attempt_id=att_1_057eed415852 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_58_40458a1afa3d attempt_id=att_1_057eed415852 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+16:39:06 INFO job dispatched to worker job_id=job_58_40458a1afa3d attempt_id=att_2_4a5121fc4bf2 attempt_no=2 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO job result committed job_id=job_58_40458a1afa3d attempt_id=att_2_4a5121fc4bf2 final_state=SUCCEEDED exit_code=0 error_class=""
 --- PASS: TestCoordinator_TransientFailureThenSuccess (0.00s)
 === RUN   TestService_WorkerLiveness_ReaperAndRecovery
-2026/10/29 16:39:06 INFO worker registered worker_id=worker-1 version="" slots=2 supported_tasks=[echo]
-2026/10/29 16:39:06 WARN reaped inactive workers due to heartbeat timeout count=1 worker_ids=[worker-1] timeout=10s
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_59_8cdb1fc2dc35 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_59_8cdb1fc2dc35 attempt_id=att_1_a531f23abdc2 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO worker registered worker_id=worker-1 version="" slots=2 supported_tasks=[echo]
+16:39:06 WARN reaped inactive workers due to heartbeat timeout count=1 worker_ids=[worker-1] timeout=10s
+16:39:06 INFO job submitted and queued job_id=job_59_8cdb1fc2dc35 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_59_8cdb1fc2dc35 attempt_id=att_1_a531f23abdc2 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
 --- PASS: TestService_WorkerLiveness_ReaperAndRecovery (0.00s)
 === RUN   TestService_UnhealthyWorker_CommitAccepted
-2026/10/29 16:39:06 INFO worker registered worker_id=worker-1 version="" slots=2 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_60_d3fc74325865 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_60_d3fc74325865 attempt_id=att_1_c7cd46c3e66b attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:39:06 WARN reaped inactive workers due to heartbeat timeout count=1 worker_ids=[worker-1] timeout=10s
-2026/10/29 16:39:06 INFO job result committed job_id=job_60_d3fc74325865 attempt_id=att_1_c7cd46c3e66b final_state=SUCCEEDED exit_code=0 error_class=""
+16:39:06 INFO worker registered worker_id=worker-1 version="" slots=2 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_60_d3fc74325865 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_60_d3fc74325865 attempt_id=att_1_c7cd46c3e66b attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 WARN reaped inactive workers due to heartbeat timeout count=1 worker_ids=[worker-1] timeout=10s
+16:39:06 INFO job result committed job_id=job_60_d3fc74325865 attempt_id=att_1_c7cd46c3e66b final_state=SUCCEEDED exit_code=0 error_class=""
 --- PASS: TestService_UnhealthyWorker_CommitAccepted (0.00s)
 === RUN   TestService_WorkerMismatch_Rejected
-2026/10/29 16:39:06 INFO worker registered worker_id=worker-1 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO worker registered worker_id=worker-2 version="" slots=1 supported_tasks=[echo]
-2026/10/29 16:39:06 INFO job submitted and queued job_id=job_61_3357582767f9 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:39:06 INFO job dispatched to worker job_id=job_61_3357582767f9 attempt_id=att_1_885b295f657e attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+16:39:06 INFO worker registered worker_id=worker-1 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO worker registered worker_id=worker-2 version="" slots=1 supported_tasks=[echo]
+16:39:06 INFO job submitted and queued job_id=job_61_3357582767f9 task_type=echo state=QUEUED max_attempts=3
+16:39:06 INFO job dispatched to worker job_id=job_61_3357582767f9 attempt_id=att_1_885b295f657e attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
 --- PASS: TestService_WorkerMismatch_Rejected (0.00s)
 === RUN   TestService_ReaperHeartbeatRace
 --- PASS: TestService_ReaperHeartbeatRace (0.10s)
@@ -697,32 +697,32 @@ PASS
 ok  	github.com/BlaZe08-Dev/Minicloud/internal/coordinator	1.193s
 === RUN   TestPostgresWiring_CoordinatorRestartGrace_SurvivingCommit
 === RUN   TestPostgresWiring_CoordinatorRestartGrace_SurvivingCommit/startup_grace_protects_the_surviving_worker
-2026/10/29 16:40:17 INFO worker registered worker_id=survivor version=v slots=1 supported_tasks=[echo]
-2026/10/29 16:40:17 INFO job submitted and queued job_id=job_1_ddb23336dde5 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:40:17 INFO job dispatched to worker job_id=job_1_ddb23336dde5 attempt_id=att_job_1_ddb23336dde5_1 attempt_no=1 worker_id=survivor policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 WARN lease sweeper opened an outage grace window: reaping suppressed until=2026-10-29T11:10:47.126Z window=30s
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/10/29 16:40:17 INFO job result committed job_id=job_1_ddb23336dde5 attempt_id=att_job_1_ddb23336dde5_1 final_state=SUCCEEDED exit_code=0 error_class=""
+16:40:17 INFO worker registered worker_id=survivor version=v slots=1 supported_tasks=[echo]
+16:40:17 INFO job submitted and queued job_id=job_1_ddb23336dde5 task_type=echo state=QUEUED max_attempts=3
+16:40:17 INFO job dispatched to worker job_id=job_1_ddb23336dde5 attempt_id=att_job_1_ddb23336dde5_1 attempt_no=1 worker_id=survivor policy=fifo_pull reason="claimed by polling worker with capacity"
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 WARN lease sweeper opened an outage grace window: reaping suppressed until=11:10:47.126Z window=30s
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO lease sweeper: expired attempts held back by grace suppressed=1
+16:40:17 INFO job result committed job_id=job_1_ddb23336dde5 attempt_id=att_job_1_ddb23336dde5_1 final_state=SUCCEEDED exit_code=0 error_class=""
 === RUN   TestPostgresWiring_CoordinatorRestartGrace_SurvivingCommit/control_without_grace_reaps_and_rejects_the_late_commit
-2026/10/29 16:40:17 INFO worker registered worker_id=survivor version=v slots=1 supported_tasks=[echo]
-2026/10/29 16:40:17 INFO job submitted and queued job_id=job_2_43f867ad9906 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 16:40:17 INFO job dispatched to worker job_id=job_2_43f867ad9906 attempt_id=att_job_2_43f867ad9906_1 attempt_no=1 worker_id=survivor policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 16:40:17 INFO lease sweeper closed an expired attempt job_id=job_2_43f867ad9906 attempt_id=att_job_2_43f867ad9906_1 attempt_state=LOST job_state=RETRYING
+16:40:17 INFO worker registered worker_id=survivor version=v slots=1 supported_tasks=[echo]
+16:40:17 INFO job submitted and queued job_id=job_2_43f867ad9906 task_type=echo state=QUEUED max_attempts=3
+16:40:17 INFO job dispatched to worker job_id=job_2_43f867ad9906 attempt_id=att_job_2_43f867ad9906_1 attempt_no=1 worker_id=survivor policy=fifo_pull reason="claimed by polling worker with capacity"
+16:40:17 INFO lease sweeper closed an expired attempt job_id=job_2_43f867ad9906 attempt_id=att_job_2_43f867ad9906_1 attempt_state=LOST job_state=RETRYING
 --- PASS: TestPostgresWiring_CoordinatorRestartGrace_SurvivingCommit (0.99s)
     --- PASS: TestPostgresWiring_CoordinatorRestartGrace_SurvivingCommit/startup_grace_protects_the_surviving_worker (0.53s)
     --- PASS: TestPostgresWiring_CoordinatorRestartGrace_SurvivingCommit/control_without_grace_reaps_and_rejects_the_late_commit (0.46s)

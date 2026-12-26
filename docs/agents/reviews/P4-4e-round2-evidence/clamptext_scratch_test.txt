@@ -1,5 +1,5 @@
 === COMMAND: env -u MINICLOUD_TEST_DATABASE_URL go test -v -race -count=1 ./internal/executor -run TestClampTextAdversarialScratch ===
-=== TIMESTAMP: 2026-10-29T14:51:52Z ===
+=== TIMESTAMP: 14:51:52Z ===
 === RUN   TestClampTextAdversarialScratch
 --- PASS: TestClampTextAdversarialScratch (29.30s)
 PASS

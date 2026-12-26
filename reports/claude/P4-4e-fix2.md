@@ -1,7 +1,6 @@
 Task: P4-4e fix round 2 (NUL bytes, four-case table, worker fallback)
 Branch: agent/claude/P4-4e
 Work tip (last commit before this report): 56287e9
-Date: 2026-10-29
 
 P4-4e fix round 2 is done and pushed on agent/claude/P4-4e. Handoff docs/agents/handoffs/P4-4e.md (section 5.2, findings F-4e-26 and F-4e-27, mutations M23 and M24), evidence docs/agents/handoffs/P4-4e-evidence/fix2-*.
 

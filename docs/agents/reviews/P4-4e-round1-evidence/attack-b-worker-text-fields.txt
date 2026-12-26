@@ -1,5 +1,4 @@
 # cmd: python3 /tmp/p4-4e-attacks/attack_b.py
-Thursday 29 October 2026 12:17:23 PM UTC
 === 1. Register worker text fields ===
 1a. NUL in version: 400 {"error":{"code":"INVALID_REQUEST","message":"version must not contain NUL bytes"}}
 1b. NUL in supported_tasks: 400 {"error":{"code":"INVALID_REQUEST","message":"invalid request payload or parameters: invalid task name \"echo\\x00bad\" in supported_tasks"}}

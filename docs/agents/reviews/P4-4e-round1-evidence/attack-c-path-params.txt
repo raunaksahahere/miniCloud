@@ -1,5 +1,4 @@
 # cmd: python3 /tmp/p4-4e-attacks/attack_c.py
-Thursday 29 October 2026 12:17:56 PM UTC
 === Path parameter identifier fuzzing across endpoints ===
 
 --- Endpoint: GET /v1/jobs/{id} ---
