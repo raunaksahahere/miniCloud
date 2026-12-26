@@ -113,8 +113,8 @@ index 5505931..c45d127 100644
 @@ -258,0 +259 @@ Detailed in [docs/phase4-plan.md](phase4-plan.md):
 +  - **SEC-024 (Informational, Open, within SEC-004):** CommitAttempt on a terminal job evaluates job terminality before the attempt lease token, so a bogus token naming the active attempt still closes it and frees the slot (`internal/storage/inmemory.go` func `CommitAttempt`, `internal/storage/postgres/repository.go` func `CommitAttempt`); recorded in ADR-0014 and `docs/security/findings.md`.
 @@ -267 +268 @@ Detailed in [docs/phase4-plan.md](phase4-plan.md):
--- **Date:** 2026-10-26
-+- **Date:** 2026-10-28
+-- **Date:**
++- **Date:**
 @@ -280 +281 @@ go test ./tests/docs
 -ok  	github.com/BlaZe08-Dev/Minicloud/tests/docs	0.354s
 +ok  	github.com/BlaZe08-Dev/Minicloud/tests/docs	0.596s
@@ -162,7 +162,7 @@ diff --git a/docs/adr/0016-cancellation-semantics.md b/docs/adr/0016-cancellatio
 index 3bdd56f..c4b3e14 100644
 --- a/docs/adr/0016-cancellation-semantics.md
 +++ b/docs/adr/0016-cancellation-semantics.md
-@@ -19 +19 @@ Accepted by Owner (2026-10-26)
+@@ -19 +19 @@ Accepted by Owner
 -MiniCloud currently implements cancellation atomically in storage via `repo.CancelJob`:
 +Before slice 4a (baseline at f6c7ec8) MiniCloud implemented cancellation atomically in storage via `repo.CancelJob`:
 @@ -24 +24 @@ MiniCloud currently implements cancellation atomically in storage via `repo.Canc
