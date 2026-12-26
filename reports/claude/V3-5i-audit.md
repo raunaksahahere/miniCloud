@@ -1,7 +1,6 @@
 Task: V3-5i-audit
 Branch: agent/claude/V3-5i-audit
 Work tip (last commit before this report): 86e1acd
-Date: 2026-12-18
 
 # Review V3-5i
 Commit reviewed: `origin/agent/gemini/V3-5i` at `9d2c678`, with `origin/main` (`2e8e35b`) merged in.

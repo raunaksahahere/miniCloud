@@ -2,7 +2,7 @@
 
 Audited: `origin/agent/gemini/V3-5i` at `9d2c678`, with `origin/main` (`2e8e35b`) merged in (merge `cb3dcfe`, no conflicts).
 Spec: ADR-0028 Section 20.2, fix-round F-3 (anchor check, `reports/claude/V3-5-ADR.md`), row V3-5i, AM-14.
-Date: 2026-12-18. Auditor branch: `agent/claude/V3-5i-audit`. Database: `minicloud_claude_test` only (preflight OK);
+Auditor branch: `agent/claude/V3-5i-audit`. Database: `minicloud_claude_test` only (preflight OK);
 `MINICLOUD_TEST_DATABASE_URL` was exported from `.env` and never put on a command line. Mutants ran in the throwaway
 worktree `~/mc-mut-claude/repo`, which was removed afterwards.
 
@@ -183,7 +183,7 @@ ok  	github.com/BlaZe08-Dev/MiniCloud/internal/api	0.182s
 | M4 | `n < 0` check dropped from `after_id` parsing | `TestAudit_AfterIDValues`, `TestAudit_ScopeAndAfterID` | **caught**: `after_id=-1: 200 ...` |
 | M5 | puller anchor ignores `at` | `TestAuditPull_PagingRestoreAndReset`, `..._AnchorDeletedStopsPuller` | **caught**: `expected anchor check failure at 1053, got code=0` |
 | M6 | `--reset-cursor` does not start a new file | `TestAuditPull_FileModes`, `TestAuditPull_PagingRestoreAndReset` | **caught**: `expected 1 reset file, got []` |
-| M7 | `umask 077` → `022` and month file `0o600` → `0o644` (compound: either alone is masked by the other) | `TestAuditPull_FileModes` | **caught**: `audit-2026-12.jsonl: -rw-r--r--, want 0600` |
+| M7 | `umask 077` → `022` and month file `0o600` → `0o644` (compound: either alone is masked by the other) | `TestAuditPull_FileModes` | **caught**: `audit-YYYY-MM.jsonl: -rw-r--r--, want 0600` |
 | M8 | without `after_id`, the handler also calls `ListAuditEventsAfter(0)` | `TestAudit_AfterIDValues`, `TestAudit_ScopeAndAfterID` | **caught**: `no after_id: [1 2 3], want [1 2 3] reversed` |
 
 ## Attacks attempted that did NOT find issues
