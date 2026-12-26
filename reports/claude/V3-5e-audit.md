@@ -1,7 +1,6 @@
 Task: V3-5e-audit
 Branch: agent/claude/V3-5e-audit
 Work tip (last commit before this report): see `git log`; review in docs/agents/reviews/V3-5e-audit.md
-Date: 2026-12-18
 
 # Handoff V3-5e-audit
 
