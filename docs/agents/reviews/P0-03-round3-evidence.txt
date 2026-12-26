@@ -119,8 +119,8 @@ Job Details:
   Task:         echo
   State:        QUEUED
   Attempt ID:   
-  Created At:   2026-10-28T15:38:17Z
-  Updated At:   2026-10-28T15:38:17Z
+  Created At:   15:38:17Z
+  Updated At:   15:38:17Z
 rc=0
 ### block7 again after README's 'about a second' (sleep 1)
 Job Details:
@@ -128,8 +128,8 @@ Job Details:
   Task:         echo
   State:        SUCCEEDED
   Attempt ID:   att_1_4d0b6d0ac437
-  Created At:   2026-10-28T15:38:17Z
-  Updated At:   2026-10-28T15:38:17Z
+  Created At:   15:38:17Z
+  Updated At:   15:38:17Z
   Result:
     Exit Code:  0
     Output:     {"echo":{"message":"hello minicloud"}}
@@ -172,8 +172,8 @@ Job Details:
   Task:         echo
   State:        QUEUED
   Attempt ID:   
-  Created At:   2026-10-28T15:38:20Z
-  Updated At:   2026-10-28T15:38:20Z
+  Created At:   15:38:20Z
+  Updated At:   15:38:20Z
 rc=0
 ### block7 again after README's 'about a second' (sleep 1)
 Job Details:
@@ -181,8 +181,8 @@ Job Details:
   Task:         echo
   State:        SUCCEEDED
   Attempt ID:   att_1_519304af947b
-  Created At:   2026-10-28T15:38:20Z
-  Updated At:   2026-10-28T15:38:20Z
+  Created At:   15:38:20Z
+  Updated At:   15:38:20Z
   Result:
     Exit Code:  0
     Output:     {"echo":{"message":"hello minicloud"}}
@@ -242,7 +242,7 @@ ss_rc=1
 
 === 08 - Gemini's /tmp/test_quickstart.sh (not in repo): identity and differences ===
 $ ls -l --time-style=full-iso /tmp/test_quickstart.sh; sha256sum /tmp/test_quickstart.sh; grep -n -E "8080|18080|healthz|readyz|sleep|awk|timeout|registered|COORDINATOR_URL" /tmp/test_quickstart.sh; echo ---handoff strings absent from script?; for s in "Coordinator is ready" "Worker registered successfully" "Extracted job_id" "18080" "readyz" "Cleanup: killing" "PID"; do printf "%s: " "$s"; grep -c -- "$s" /tmp/test_quickstart.sh; done
--rwxrwxr-x 1 blazeee blazeee 1806 2026-10-28 18:39:03.224129448 +0530 /tmp/test_quickstart.sh
+-rwxrwxr-x 1 blazeee blazeee 1806 18:39:03.224129448 +0530 /tmp/test_quickstart.sh
 86374db042822c865742da802bcc46ed98e4d477dae416751b28c87fb8abe3b7  /tmp/test_quickstart.sh
 14:  echo "Checking ports 8080 and 8085 with ss -tulpn:"
 15:  ss -tulpn | grep -E ':808[05]' || echo "Ports 8080 and 8085 are free."
