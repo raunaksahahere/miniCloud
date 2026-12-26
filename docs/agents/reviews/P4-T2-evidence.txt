@@ -1,7 +1,6 @@
 ================================================================================
 EVIDENCE LOG: AUDIT OF P4-T2 (CITATION CHECKER SCOPING FOR FROZEN REVIEW RECORDS)
 ================================================================================
-Date: 2026-10-29
 Auditor: Gemini (branch: agent/gemini/P4-T2-review)
 Audit clone: /tmp/audit-t2
 Builder branch: agent/claude/P4-T2
@@ -55,19 +54,19 @@ Exit code: 0
 $ env -u MINICLOUD_TEST_DATABASE_URL go test -v -race -count=1 ./...
 PASS 204 SKIP 35 FAIL 0
 Tail of /tmp/gate-v.log:
-    sec022_probe_test.go:61: poll #1: HTTP 200 {"assignment":{"job_id":"job_1_e5d7cd38ec1d","attempt_id":"att_1_085d530cd385","attempt_no":1,"lease_token":"8_QkuNAkHtN-kHJEtQyvV7L-Cy9vPt5I2dycShFu-JU","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60,"lease_expires_at":"2026-10-29T09:09:53.429815834Z","lease_duration_seconds":30}}
-2026/10/29 14:39:23 INFO job cancellation requested job_id=job_1_e5d7cd38ec1d state=CANCEL_REQUESTED
+    sec022_probe_test.go:61: poll #1: HTTP 200 {"assignment":{"job_id":"job_1_e5d7cd38ec1d","attempt_id":"att_1_085d530cd385","attempt_no":1,"lease_token":"8_QkuNAkHtN-kHJEtQyvV7L-Cy9vPt5I2dycShFu-JU","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60,"lease_expires_at":"09:09:53.429815834Z","lease_duration_seconds":30}}
+14:39:23 INFO job cancellation requested job_id=job_1_e5d7cd38ec1d state=CANCEL_REQUESTED
     sec022_probe_test.go:71: cancel #1: HTTP 200 {"job_id":"job_1_e5d7cd38ec1d","message":"cancellation processed","state":"CANCEL_REQUESTED"}
-2026/10/29 14:39:23 INFO job cancellation requested job_id=job_1_e5d7cd38ec1d state=CANCEL_REQUESTED
+14:39:23 INFO job cancellation requested job_id=job_1_e5d7cd38ec1d state=CANCEL_REQUESTED
     sec022_probe_test.go:73: cancel #2: HTTP 200 {"job_id":"job_1_e5d7cd38ec1d","message":"cancellation processed","state":"CANCEL_REQUESTED"}
-2026/10/29 14:39:23 INFO job result committed job_id=job_1_e5d7cd38ec1d attempt_id=att_1_085d530cd385 final_state=SUCCEEDED exit_code=0 error_class=""
+14:39:23 INFO job result committed job_id=job_1_e5d7cd38ec1d attempt_id=att_1_085d530cd385 final_state=SUCCEEDED exit_code=0 error_class=""
     sec022_probe_test.go:77: late worker commit: HTTP 200 {"job_state":"SUCCEEDED","status":"COMMITTED"}
-    sec022_probe_test.go:80: job A after commit: HTTP 200 {"id":"job_1_e5d7cd38ec1d","task_type":"echo","payload":{"message":"probe"},"state":"SUCCEEDED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_1_085d530cd385","created_at":"2026-10-29T09:09:23.42540561Z","updated_at":"2026-10-29T09:09:23.434998446Z","cancel_requested_at":"2026-10-29T09:09:23.432168119Z","result":{"exit_code":0,"output":"done"}}
-    sec022_probe_test.go:84: attempts of job A: HTTP 200 {"attempts":[{"id":"att_1_085d530cd385","job_id":"job_1_e5d7cd38ec1d","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"1feef51287e4186dfacda3e82b77d28463a7834cca29b73249e6ed70d56e8293","state":"COMPLETED","started_at":"2026-10-29T09:09:23.429665491Z","finished_at":"2026-10-29T09:09:23.434998446Z","lease_expires_at":"2026-10-29T09:09:53.429815834Z","exit_code":0,"output":"done"}],"job_id":"job_1_e5d7cd38ec1d"}
-    sec022_probe_test.go:94: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":1,"supported_tasks":["echo"],"last_heartbeat_at":"2026-10-29T09:09:23.423398002Z","registered_at":"2026-10-29T09:09:23.423398002Z"}]}
-2026/10/29 14:39:23 INFO job submitted and queued job_id=job_2_e5c984dcb81b task_type=echo state=QUEUED max_attempts=3
-2026/10/29 14:39:23 INFO job dispatched to worker job_id=job_2_e5c984dcb81b attempt_id=att_2_cd6e6c697038 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
-    sec022_probe_test.go:111: poll #2 (job job_2_e5c984dcb81b queued): HTTP 200 {"assignment":{"job_id":"job_2_e5c984dcb81b","attempt_id":"att_2_cd6e6c697038","attempt_no":1,"lease_token":"Z4L52cm7Jt58KoEvI7KKQXGh712j3T2spYR3TrSuiQM","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60,"lease_expires_at":"2026-10-29T09:09:53.445813373Z","lease_duration_seconds":30}}
+    sec022_probe_test.go:80: job A after commit: HTTP 200 {"id":"job_1_e5d7cd38ec1d","task_type":"echo","payload":{"message":"probe"},"state":"SUCCEEDED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_1_085d530cd385","created_at":"09:09:23.42540561Z","updated_at":"09:09:23.434998446Z","cancel_requested_at":"09:09:23.432168119Z","result":{"exit_code":0,"output":"done"}}
+    sec022_probe_test.go:84: attempts of job A: HTTP 200 {"attempts":[{"id":"att_1_085d530cd385","job_id":"job_1_e5d7cd38ec1d","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"1feef51287e4186dfacda3e82b77d28463a7834cca29b73249e6ed70d56e8293","state":"COMPLETED","started_at":"09:09:23.429665491Z","finished_at":"09:09:23.434998446Z","lease_expires_at":"09:09:53.429815834Z","exit_code":0,"output":"done"}],"job_id":"job_1_e5d7cd38ec1d"}
+    sec022_probe_test.go:94: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":1,"supported_tasks":["echo"],"last_heartbeat_at":"09:09:23.423398002Z","registered_at":"09:09:23.423398002Z"}]}
+14:39:23 INFO job submitted and queued job_id=job_2_e5c984dcb81b task_type=echo state=QUEUED max_attempts=3
+14:39:23 INFO job dispatched to worker job_id=job_2_e5c984dcb81b attempt_id=att_2_cd6e6c697038 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
+    sec022_probe_test.go:111: poll #2 (job job_2_e5c984dcb81b queued): HTTP 200 {"assignment":{"job_id":"job_2_e5c984dcb81b","attempt_id":"att_2_cd6e6c697038","attempt_no":1,"lease_token":"Z4L52cm7Jt58KoEvI7KKQXGh712j3T2spYR3TrSuiQM","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60,"lease_expires_at":"09:09:53.445813373Z","lease_duration_seconds":30}}
 === RUN   TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot/postgres
     sec022_probe_test.go:44: skipping postgres probe: MINICLOUD_TEST_DATABASE_URL is unset
 --- PASS: TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot (0.03s)
@@ -208,10 +207,10 @@ Exit code: 0
 
 Extracting 4 real files from P0-03 review branches...
 Files placed at docs/agents/reviews/:
--rw-rw-r-- 1 blazeee blazeee 200503 Oct 29 14:46 docs/agents/reviews/P0-03-round2-evidence.txt
--rw-rw-r-- 1 blazeee blazeee  25936 Oct 29 14:46 docs/agents/reviews/P0-03-round2.md
--rw-rw-r-- 1 blazeee blazeee  89117 Oct 29 14:46 docs/agents/reviews/P0-03-round3-evidence.txt
--rw-rw-r-- 1 blazeee blazeee  26420 Oct 29 14:46 docs/agents/reviews/P0-03-round3.md
+-rw-rw-r-- 1 blazeee blazeee 200503 14:46 docs/agents/reviews/P0-03-round2-evidence.txt
+-rw-rw-r-- 1 blazeee blazeee  25936 14:46 docs/agents/reviews/P0-03-round2.md
+-rw-rw-r-- 1 blazeee blazeee  89117 14:46 docs/agents/reviews/P0-03-round3-evidence.txt
+-rw-rw-r-- 1 blazeee blazeee  26420 14:46 docs/agents/reviews/P0-03-round3.md
 
 --- Run 1: make test-docs with BUILDER'S tests/docs (branch agent/claude/P4-T2, head 68c97f1) ---
 $ make test-docs
