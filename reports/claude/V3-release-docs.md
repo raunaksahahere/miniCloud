@@ -1,7 +1,6 @@
 Task: V3-RELEASE-DOCS
 Branch: agent/claude/V3-release-docs
 Work tip (last commit before this report): ee22c6b
-Date: 2026-12-23
 
 # V3-RELEASE-DOCS: prepare v1.5.0
 
@@ -28,7 +27,7 @@ Date: 2026-12-23
 
 ## Claims in the notes and where each was checked
 
-"Live" is a run on 2026-12-23 with binaries built from tag `v1.4.0` and from this tree, on loopback, in a throwaway schema of `minicloud_claude_test`. "Code" is confirmed by code reading.
+"Live" is a run with binaries built from tag `v1.4.0` and from this tree, on loopback, in a throwaway schema of `minicloud_claude_test`. "Code" is confirmed by code reading.
 
 | Claim | Checked in |
 |---|---|
@@ -58,9 +57,9 @@ Date: 2026-12-23
 | v1.4.0 worker works with `off`, not with `on` | `make test-mixed-fleet` below; live for `https` |
 | "Turn authentication on", steps 1 to 6 | Live, in that order, through a finished job by a normal client |
 | Old jobs 404 for a normal client, visible to the admin | Live; `jobs:read_all`: code |
-| Rollback | `docs/runs/2026-12-23-v3-gate-g1.md`; not run again here |
+| Rollback | `docs/runs/v3-gate-g1.md`; not run again here |
 | Known limits | `docs/security/v3-gate.md` Sections 2, 4 and 5; run records in `docs/runs/` |
-| No load test across two machines | True by the records: `tests/stress` starts all processes on one machine; `docs/runs/2026-12-18-two-machine.md` used a few jobs per step, `docs/runs/2026-12-23-two-places.md` echo jobs |
+| No load test across two machines | True by the records: `tests/stress` starts all processes on one machine; `docs/runs/two-machine.md` used a few jobs per step, `docs/runs/two-places.md` echo jobs |
 
 **Could not be confirmed:** a rollback with container jobs or drained workers left over (the notes say it was not tested); the behaviour of `systemd` after exit 78; anything marked "Not tried on real machines" in the notes. The blocking time is from one laptop with small, almost all finished rows, and other work was running (load 1.98).
 
