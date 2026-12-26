@@ -1,7 +1,6 @@
 Task: V3-2f-audit
 Branch: agent/gemini/V3-2f-audit
 Work tip (last commit before this report): afc4a2d
-Date: 2026-12-15
 
 # Review V3-2f
 Commit reviewed: `48fe53d` (`origin/agent/claude/V3-2f`, work tip `820794c`)
