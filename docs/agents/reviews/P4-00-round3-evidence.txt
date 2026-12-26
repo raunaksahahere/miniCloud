@@ -728,19 +728,19 @@ docs/PROJECT_STATE.md:21:  - **Security Findings Register (SEC-022):** Documente
 docs/PROJECT_STATE.md:171:  - Existing-test impact: Duplicate cancel on `CANCEL_REQUESTED` becomes an idempotent no-op returning HTTP 200 with state `CANCEL_REQUESTED`. Slice 4a changes duplicate-cancel behavior (job remains in `CANCEL_REQUESTED` rather than prematurely jumping to `CANCELLED`), but changes zero HTTP status codes. Existing test `CancelJob_QueuedAndRunning` (`internal/storage/storagetest/conformance.go:299-363`, line 335) and `TestInMemoryRepository_SubmitJob_And_CancelJob_Events` (`internal/storage/inmemory_test.go:559-611`, line 607) only tested duplicate cancel on terminal `QUEUED`/`CANCELLED`. Zero existing assertions broken. Add `TestConformance_CancelJob_IdempotentCancelRequested` (planned test).
 docs/PROJECT_STATE.md:176:- **Exit Criteria:** In-memory repository passes expanded shared conformance suite; property test generator executes >= 1,000 random event traces without invariant violations; `-race -count=1` clean. Mandatory mutation proofs for transition guards, duplicate cancel idempotency, and retry backoff.
 docs/PROJECT_STATE.md:202:  - Exhaustive race resolution (cancel vs completion, cancel vs lease expiry, duplicate cancels).
-docs/PROJECT_STATE.md:259:- **Date:** 2026-10-26
-docs/adr/0003-pull-based-worker-protocol.md:4:Accepted (2026-10-20, Amended in Phase 3)
-docs/adr/0004-version-boundaries-and-compatibility.md:4:Accepted by project owner (2026-10-20).
-docs/adr/0005-docker-isolation-in-v3.md:4:Accepted by project owner (2026-10-20).
-docs/adr/0006-redis-streams-dispatch-evaluation-in-v2.md:4:Accepted for evaluation by project owner (2026-10-20). Final transport decision pending benchmark results.
-docs/adr/0007-worker-liveness-and-recovery.md:4:Accepted (2026-10-20)
-docs/adr/0008-dispatch-transport-queue-interface.md:4:Accepted (2026-10-20)
+docs/PROJECT_STATE.md:259:- **Date:**
+docs/adr/0003-pull-based-worker-protocol.md:4:Accepted (Amended in Phase 3)
+docs/adr/0004-version-boundaries-and-compatibility.md:4:Accepted by project owner.
+docs/adr/0005-docker-isolation-in-v3.md:4:Accepted by project owner.
+docs/adr/0006-redis-streams-dispatch-evaluation-in-v2.md:4:Accepted for evaluation by project owner. Final transport decision pending benchmark results.
+docs/adr/0007-worker-liveness-and-recovery.md:4:Accepted
+docs/adr/0008-dispatch-transport-queue-interface.md:4:Accepted
 docs/adr/0008-dispatch-transport-queue-interface.md:40:   - Because delivery is at-least-once, a duplicate delivery signal may be received for an already-dispatched or cancelled job.
 docs/adr/0008-dispatch-transport-queue-interface.md:42:   - If the job is no longer `QUEUED` (e.g., already `RUNNING`, `CANCELLED`, or `FAILED`), the coordinator drops the duplicate item, acknowledges it (`Ack`), and claims the next item.
 docs/adr/0009-postgres-persistence-and-driver.md:26:- **Status & Maintenance:** `lib/pq` has been in maintenance mode and deprecated by its maintainers since 2020. The official repository recommends modern drivers (primarily `pgx`).
 docs/adr/0009-postgres-persistence-and-driver.md:69:     - `go list -m all` confirms all direct and transitive dependencies (`github.com/jackc/pgx/v5 v5.7.1`, `github.com/jackc/pgpassfile v1.0.0`, `github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761`, `github.com/jackc/puddle/v2 v2.2.2`, `golang.org/x/crypto v0.27.0`, `golang.org/x/text v0.18.0`) declare `go <= 1.22`.
 docs/adr/0011-postgres-dispatch-and-recovery.md:284:   If a duplicate delivery signal arrives for a job that is already running, cancelled, or terminal, the update matches 0 rows and fails fast.
-docs/adr/0014-lease-model-and-expiry.md:90:    "lease_expires_at": "2026-10-26T20:15:30Z",
+docs/adr/0014-lease-model-and-expiry.md:90:    "lease_expires_at": "20:15:30Z",
 docs/adr/0016-cancellation-semantics.md:8:  - Idempotent duplicate cancellation on `CANCEL_REQUESTED` returning HTTP 200 with state `CANCEL_REQUESTED` (no status code change).
 docs/adr/0016-cancellation-semantics.md:35:- Duplicate cancels on `CANCEL_REQUESTED` must be safe and idempotent (an owner decision; the blueprint is silent on duplicate cancels).
 docs/adr/0016-cancellation-semantics.md:44:1. **Idempotent Duplicate Cancel on `CANCEL_REQUESTED`**:
@@ -748,7 +748,7 @@ docs/adr/0016-cancellation-semantics.md:46:   - *New Behavior*: A duplicate canc
 docs/adr/0016-cancellation-semantics.md:66:4. **If Job is in `CANCEL_REQUESTED` (Duplicate Cancel)**:
 docs/adr/0016-cancellation-semantics.md:69:   - Duplicate cancellation returns HTTP 200 with the identical response body as the initial request, changes nothing, and adds no duplicate audit events. There is no `duplicate` response field.
 docs/adr/0016-cancellation-semantics.md:73:*Note on Cancel Status Codes (Unchanged from Today):* The cancellation handler (`internal/api/handlers.go:267`) returns HTTP 200 `OK` for all valid cancellation requests (whether the job was `QUEUED`, `RETRYING`, `RUNNING`, or already `CANCEL_REQUESTED`). Cancel status codes are completely unchanged from today. There is no HTTP 202 Accepted, no ADR-0004 compatibility exception, and no `duplicate` response field. Other HTTP status codes returned by `/cancel` remain unchanged: 400 (`INVALID_REQUEST`), 404 (`JOB_NOT_FOUND`), 409 (`JOB_ALREADY_TERMINAL`), and 503 (`SERVICE_UNAVAILABLE`).
-docs/adr/0016-cancellation-semantics.md:83:       "lease_expires_at": "2026-10-26T20:20:00Z",
+docs/adr/0016-cancellation-semantics.md:83:       "lease_expires_at": "20:20:00Z",
 docs/adr/0016-cancellation-semantics.md:138:#### Race 3: Duplicate Cancellation Requests
 docs/adr/0016-cancellation-semantics.md:144:    - If job is in `CANCEL_REQUESTED`: Idempotently return HTTP 200 `OK` with `state: "CANCEL_REQUESTED"`, `message: "cancellation processed"` (same body as initial request, no state change, no duplicate event).
 docs/adr/0016-cancellation-semantics.md:147:  - Existing tests `CancelJob_QueuedAndRunning` in `internal/storage/storagetest/conformance.go:299-363` (specifically line 335) and `TestInMemoryRepository_SubmitJob_And_CancelJob_Events` in `internal/storage/inmemory_test.go:559` (specifically line 607) test duplicate cancel on terminal `QUEUED -> CANCELLED`, asserting `ErrJobAlreadyTerminal`. Neither test asserts duplicate cancel on `CANCEL_REQUESTED`.
@@ -787,43 +787,43 @@ docs/phase4-plan.md:51:     - All cancellation requests for valid jobs (`QUEUED`
 docs/phase4-plan.md:82:    - Handle idempotent duplicate cancel on `CANCEL_REQUESTED`.
 docs/phase4-plan.md:92:    - Mutating duplicate cancel logic to return error or transition to `CANCELLED` must cause `TestConformance_CancelJob_IdempotentCancelRequested` (planned test) to fail.
 docs/phase4-plan.md:218:  - Resolve cancellation races (cancel vs completion, cancel vs lease expiry, duplicate cancels).
-docs/protocol.md:55:  "created_at": "2026-10-19T22:00:00Z"
-docs/protocol.md:75:  "created_at": "2026-10-19T22:00:00Z",
-docs/protocol.md:76:  "updated_at": "2026-10-19T22:00:05Z",
-docs/protocol.md:103:      "started_at": "2026-10-19T22:00:01Z",
-docs/protocol.md:104:      "finished_at": "2026-10-19T22:00:04Z",
+docs/protocol.md:55:  "created_at": "22:00:00Z"
+docs/protocol.md:75:  "created_at": "22:00:00Z",
+docs/protocol.md:76:  "updated_at": "22:00:05Z",
+docs/protocol.md:103:      "started_at": "22:00:01Z",
+docs/protocol.md:104:      "finished_at": "22:00:04Z",
 docs/protocol.md:135:**Response (200 OK — Duplicate Cancellation on Running Job):**
 docs/protocol.md:136:A duplicate cancel on a job in `CANCEL_REQUESTED` returns HTTP 200 with the exact same response body as the first cancellation request, without modifying job or attempt state:
 docs/protocol.md:151:*Note on Cancel Status Codes (Unchanged from Today):* In Milestone 1–3 and continuing through Phase 4, the cancellation handler (`internal/api/handlers.go:267`) unconditionally returns HTTP 200 `OK` with `{"job_id": "...", "state": "...", "message": "cancellation processed"}` for all valid jobs (`QUEUED`, `RETRYING`, `RUNNING`, or duplicate cancels on `CANCEL_REQUESTED`). Cancel status codes are completely unchanged from today: every successful cancel returns HTTP 200 `OK`. There is no HTTP 202 `Accepted`, no ADR-0004 compatibility exception, and no `duplicate` response field.
-docs/protocol.md:168:      "last_heartbeat_at": "2026-10-19T22:00:10Z",
-docs/protocol.md:169:      "registered_at": "2026-10-19T21:55:00Z"
-docs/protocol.md:372:  "lease_expires_at": "2026-10-26T20:30:00Z",
-docs/protocol.md:381:  "lease_expires_at": "2026-10-26T20:30:00Z",
-docs/protocol.md:437:    "lease_expires_at": "2026-10-26T20:30:00Z",
+docs/protocol.md:168:      "last_heartbeat_at": "22:00:10Z",
+docs/protocol.md:169:      "registered_at": "21:55:00Z"
+docs/protocol.md:372:  "lease_expires_at": "20:30:00Z",
+docs/protocol.md:381:  "lease_expires_at": "20:30:00Z",
+docs/protocol.md:437:    "lease_expires_at": "20:30:00Z",
 docs/roadmap.md:55:   - Update `internal/domain` FSM with new transitions (`RUNNING -> RETRYING`, `CANCEL_REQUESTED -> CANCELLED`, `RETRYING -> RUNNING`), duplicate cancel idempotency, and state naming reconciliation (`AttemptCancelled`, `AttemptLost`).
 docs/roadmap.md:66:   - Implement cooperative cancellation via Go `context.Context` in worker executor and resolve concurrent cancellation races with duplicate cancel idempotency (HTTP 200).
 docs/security/findings.md:34:| **SEC-022** | Medium | Open (executed) | Storage Layer (In-Memory & Postgres) | Duplicate CancelJob on CANCEL_REQUESTED marks job CANCELLED prematurely while attempt remains RUNNING; late commit rejected as terminal without closing attempt, permanently leaking worker slot. | `TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot` (audit probe test, planned for slice 4a) |
 docs/security/findings.md:296:### SEC-022: Duplicate CancelJob Leaks Worker Slot Permanently via Premature Finalization
-docs/security/findings.md:316:2026/10/27 14:40:41 INFO worker registered worker_id=w_probe version=v1 slots=1 supported_tasks=[echo]
-docs/security/findings.md:318:2026/10/27 14:40:41 INFO job submitted and queued job_id=job_1_1db394b06001 task_type=echo state=QUEUED max_attempts=3
-docs/security/findings.md:319:2026/10/27 14:40:41 INFO job dispatched to worker job_id=job_1_1db394b06001 attempt_id=att_1_814035c62de7 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
-docs/security/findings.md:321:2026/10/27 14:40:41 INFO job cancellation requested job_id=job_1_1db394b06001 state=CANCEL_REQUESTED
-docs/security/findings.md:323:2026/10/27 14:40:41 INFO job cancellation requested job_id=job_1_1db394b06001 state=CANCELLED
-docs/security/findings.md:325:2026/10/27 14:40:41 WARN rejecting result for already-terminal job job_id=job_1_1db394b06001 attempt_id=att_1_814035c62de7
-docs/security/findings.md:327:    sec022_probe_test.go:83: job A after commit: HTTP 200 {"id":"job_1_1db394b06001","task_type":"echo","payload":{"message":"probe"},"state":"CANCELLED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_1_814035c62de7","created_at":"2026-10-27T09:10:41.112698084Z","updated_at":"2026-10-27T09:10:41.118406352Z"}
-docs/security/findings.md:328:    sec022_probe_test.go:87: attempts of job A: HTTP 200 {"attempts":[{"id":"att_1_814035c62de7","job_id":"job_1_1db394b06001","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"e621d9ebcf05dcd155deb64931a1c7b3a0ba544f5c7903a3c418cecce697bc35","state":"RUNNING","started_at":"2026-10-27T09:10:41.115900697Z","exit_code":0,"output":""}],"job_id":"job_1_1db394b06001"}
-docs/security/findings.md:329:    sec022_probe_test.go:97: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":0,"supported_tasks":["echo"],"last_heartbeat_at":"2026-10-27T09:10:41.109979741Z","registered_at":"2026-10-27T09:10:41.109979741Z"}]}
-docs/security/findings.md:330:2026/10/27 14:40:41 INFO job submitted and queued job_id=job_2_9e0a0eef31cb task_type=echo state=QUEUED max_attempts=3
-docs/security/findings.md:335:2026/10/27 14:40:41 INFO worker registered worker_id=w_probe version=v1 slots=1 supported_tasks=[echo]
-docs/security/findings.md:337:2026/10/27 14:40:41 INFO job submitted and queued job_id=job_3_527689fa5dc1 task_type=echo state=QUEUED max_attempts=3
-docs/security/findings.md:338:2026/10/27 14:40:41 INFO job dispatched to worker job_id=job_3_527689fa5dc1 attempt_id=att_job_3_527689fa5dc1_1 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
-docs/security/findings.md:340:2026/10/27 14:40:41 INFO job cancellation requested job_id=job_3_527689fa5dc1 state=CANCEL_REQUESTED
-docs/security/findings.md:342:2026/10/27 14:40:41 INFO job cancellation requested job_id=job_3_527689fa5dc1 state=CANCELLED
-docs/security/findings.md:344:2026/10/27 14:40:41 WARN rejecting result for already-terminal job job_id=job_3_527689fa5dc1 attempt_id=att_job_3_527689fa5dc1_1
-docs/security/findings.md:346:    sec022_probe_test.go:83: job A after commit: HTTP 200 {"id":"job_3_527689fa5dc1","task_type":"echo","payload":{"message":"probe"},"state":"CANCELLED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_job_3_527689fa5dc1_1","created_at":"2026-10-27T14:40:41.556294+05:30","updated_at":"2026-10-27T14:40:41.603219+05:30"}
-docs/security/findings.md:347:    sec022_probe_test.go:87: attempts of job A: HTTP 200 {"attempts":[{"id":"att_job_3_527689fa5dc1_1","job_id":"job_3_527689fa5dc1","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"d62a6acd3d483bba2f045158447fadde2998c5ec273800db26a59046a17bc3c2","state":"RUNNING","started_at":"2026-10-27T14:40:41.589419+05:30","exit_code":0,"output":""}],"job_id":"job_3_527689fa5dc1"}
-docs/security/findings.md:348:    sec022_probe_test.go:97: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":0,"supported_tasks":["echo"],"last_heartbeat_at":"2026-10-27T14:40:41.547834+05:30","registered_at":"2026-10-27T14:40:41.547834+05:30"}]}
-docs/security/findings.md:350:2026/10/27 14:40:41 INFO job submitted and queued job_id=job_4_fda8c600b9b5 task_type=echo state=QUEUED max_attempts=3
+docs/security/findings.md:316:14:40:41 INFO worker registered worker_id=w_probe version=v1 slots=1 supported_tasks=[echo]
+docs/security/findings.md:318:14:40:41 INFO job submitted and queued job_id=job_1_1db394b06001 task_type=echo state=QUEUED max_attempts=3
+docs/security/findings.md:319:14:40:41 INFO job dispatched to worker job_id=job_1_1db394b06001 attempt_id=att_1_814035c62de7 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
+docs/security/findings.md:321:14:40:41 INFO job cancellation requested job_id=job_1_1db394b06001 state=CANCEL_REQUESTED
+docs/security/findings.md:323:14:40:41 INFO job cancellation requested job_id=job_1_1db394b06001 state=CANCELLED
+docs/security/findings.md:325:14:40:41 WARN rejecting result for already-terminal job job_id=job_1_1db394b06001 attempt_id=att_1_814035c62de7
+docs/security/findings.md:327:    sec022_probe_test.go:83: job A after commit: HTTP 200 {"id":"job_1_1db394b06001","task_type":"echo","payload":{"message":"probe"},"state":"CANCELLED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_1_814035c62de7","created_at":"09:10:41.112698084Z","updated_at":"09:10:41.118406352Z"}
+docs/security/findings.md:328:    sec022_probe_test.go:87: attempts of job A: HTTP 200 {"attempts":[{"id":"att_1_814035c62de7","job_id":"job_1_1db394b06001","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"e621d9ebcf05dcd155deb64931a1c7b3a0ba544f5c7903a3c418cecce697bc35","state":"RUNNING","started_at":"09:10:41.115900697Z","exit_code":0,"output":""}],"job_id":"job_1_1db394b06001"}
+docs/security/findings.md:329:    sec022_probe_test.go:97: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":0,"supported_tasks":["echo"],"last_heartbeat_at":"09:10:41.109979741Z","registered_at":"09:10:41.109979741Z"}]}
+docs/security/findings.md:330:14:40:41 INFO job submitted and queued job_id=job_2_9e0a0eef31cb task_type=echo state=QUEUED max_attempts=3
+docs/security/findings.md:335:14:40:41 INFO worker registered worker_id=w_probe version=v1 slots=1 supported_tasks=[echo]
+docs/security/findings.md:337:14:40:41 INFO job submitted and queued job_id=job_3_527689fa5dc1 task_type=echo state=QUEUED max_attempts=3
+docs/security/findings.md:338:14:40:41 INFO job dispatched to worker job_id=job_3_527689fa5dc1 attempt_id=att_job_3_527689fa5dc1_1 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
+docs/security/findings.md:340:14:40:41 INFO job cancellation requested job_id=job_3_527689fa5dc1 state=CANCEL_REQUESTED
+docs/security/findings.md:342:14:40:41 INFO job cancellation requested job_id=job_3_527689fa5dc1 state=CANCELLED
+docs/security/findings.md:344:14:40:41 WARN rejecting result for already-terminal job job_id=job_3_527689fa5dc1 attempt_id=att_job_3_527689fa5dc1_1
+docs/security/findings.md:346:    sec022_probe_test.go:83: job A after commit: HTTP 200 {"id":"job_3_527689fa5dc1","task_type":"echo","payload":{"message":"probe"},"state":"CANCELLED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_job_3_527689fa5dc1_1","created_at":"14:40:41.556294+05:30","updated_at":"14:40:41.603219+05:30"}
+docs/security/findings.md:347:    sec022_probe_test.go:87: attempts of job A: HTTP 200 {"attempts":[{"id":"att_job_3_527689fa5dc1_1","job_id":"job_3_527689fa5dc1","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"d62a6acd3d483bba2f045158447fadde2998c5ec273800db26a59046a17bc3c2","state":"RUNNING","started_at":"14:40:41.589419+05:30","exit_code":0,"output":""}],"job_id":"job_3_527689fa5dc1"}
+docs/security/findings.md:348:    sec022_probe_test.go:97: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":0,"supported_tasks":["echo"],"last_heartbeat_at":"14:40:41.547834+05:30","registered_at":"14:40:41.547834+05:30"}]}
+docs/security/findings.md:350:14:40:41 INFO job submitted and queued job_id=job_4_fda8c600b9b5 task_type=echo state=QUEUED max_attempts=3
 docs/security/findings.md:382:  1. Handle duplicate cancel on `CANCEL_REQUESTED` as an idempotent no-op returning HTTP 200 with `state: "CANCEL_REQUESTED"` and message `"cancellation processed"` (same body as initial cancel, no status code change).
 docs/security/test-plan.md:56:| **Duplicate Cancellation Idempotency** | Multiple concurrent or sequential cancel requests on a `CANCEL_REQUESTED` job. | Idempotently returns HTTP 200 with state `CANCEL_REQUESTED` (same response body as first cancel) with zero duplicate audit events; attempt remains running. | `TestConformance_CancelJob_IdempotentCancelRequested` (planned test, designed, not executed) |
 docs/security/threat-model.md:40:| | | | **Unauthenticated API Access**: Anyone reaching port 8080 can submit/cancel jobs (SEC-004). | Coordinator binds to `127.0.0.1:8080` by default (`internal/config/config.go:43`). | accepted risk |
@@ -1198,7 +1198,7 @@ $ p(){ echo "--- $1:$2"; awk -v a=$2 -v b=$3 'NR>=a&&NR<=b{printf "%d: %s\n", NR
 30: 	svc := coordinator.NewService(repo, sched, reg, 10*time.Second)
 --- docs/agents/reviews/P4-00-evidence.txt:32
 32:     sec022_probe_test.go:74: cancel #1: HTTP 200 {"job_id":"job_3_527689fa5dc1","message":"cancellation processed","state":"CANCEL_REQUESTED"}
-33: 2026/10/27 14:40:41 INFO job cancellation requested job_id=job_3_527689fa5dc1 state=CANCELLED
+33: 14:40:41 INFO job cancellation requested job_id=job_3_527689fa5dc1 state=CANCELLED
 34:     sec022_probe_test.go:76: cancel #2: HTTP 200 {"job_id":"job_3_527689fa5dc1","message":"cancellation processed","state":"CANCELLED"}
 --- internal/worker/client.go:324
 324: 	for attempt := 0; attempt < 5; attempt++ {
