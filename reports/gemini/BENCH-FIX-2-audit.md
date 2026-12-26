@@ -1,7 +1,6 @@
 Task: BENCH-FIX-2-audit (audit BENCH-FIX-2 with real binaries, race tests, and mutation proofs)
 Branch: agent/gemini/BENCH-FIX-2-audit
 Work tip (last commit before this report): 4f1ec01
-Date: 2026-12-06
 
 # Review BENCH-FIX-2
 
@@ -12,7 +11,7 @@ Labels: **[Decided]** = shipped code, real command output, or files read. **[Pro
 
 ## Findings
 
-- **F-BENCH-FIX-2-audit-1 (Info)** — Concurrent `.md` creation between `checkResultFree` and `writeNew` leaves an orphan `.json` [Decided]. Repro in Attack 6d: `mcbench` wrote `s2-20261206-64a11cf.json` (18335 bytes) before failing on `writeNew` for `.md` (`file exists`), leaving the pre-existing `.md` (9 bytes) untouched. Documented by the builder as a known gap; acceptable [Proposed].
+- **F-BENCH-FIX-2-audit-1 (Info)** — Concurrent `.md` creation between `checkResultFree` and `writeNew` leaves an orphan `.json` [Decided]. Repro in Attack 6d: `mcbench` wrote `s2-64a11cf.json` (18335 bytes) before failing on `writeNew` for `.md` (`file exists`), leaving the pre-existing `.md` (9 bytes) untouched. Documented by the builder as a known gap; acceptable [Proposed].
 - **F-BENCH-FIX-2-audit-2 (Info)** — Sending `SIGINT` immediately after workers register in `s6 -real` can hit `mcbench: get node: HTTP 404` before `RunS6Real` enters its polling loop [Decided]. Observed in Attack 4 when `SIGINT` arrived at the instant `pgrep -cx worker` reached 2; pre-existing `s6.go` startup behaviour, and `stop()` + `os.RemoveAll` still cleaned up all processes and temp directories with no result written [Decided].
 
 ## Handoff claims re-run
@@ -99,20 +98,20 @@ after kill -9: coord=0 worker=0 tmp=0 out_files=0
 ```
 === Attack 6a: Run s2 twice into /tmp/mcbench-audit-a6.HmM3ud ===
 first run exit=0
-... s2-20261206-64a11cf.json (13808 bytes), s2-20261206-64a11cf.md (1715 bytes)
+... s2-64a11cf.json (13808 bytes), s2-64a11cf.md (1715 bytes)
 second run exit=1
-mcbench: refusing to run: result file /tmp/mcbench-audit-a6.HmM3ud/s2-20261206-64a11cf.json already exists (move it or use another -out)
+mcbench: refusing to run: result file /tmp/mcbench-audit-a6.HmM3ud/s2-64a11cf.json already exists (move it or use another -out)
 hash_match=yes
 === Attack 6b: Only .md exists ===
 only-md exit=1
-mcbench: refusing to run: result file /tmp/mcbench-audit-a6.HmM3ud/s2-20261206-64a11cf.md already exists (move it or use another -out)
+mcbench: refusing to run: result file /tmp/mcbench-audit-a6.HmM3ud/s2-64a11cf.md already exists (move it or use another -out)
 === Attack 6c: Dangling symlink at result name ===
 dangling-symlink exit=1
-mcbench: refusing to run: result file /tmp/mcbench-audit-a6.HmM3ud/s2-20261206-64a11cf.json already exists (move it or use another -out)
+mcbench: refusing to run: result file /tmp/mcbench-audit-a6.HmM3ud/s2-64a11cf.json already exists (move it or use another -out)
 === Attack 6d: Create .md while run is in progress ===
 raced-md exit=1
-mcbench: open /tmp/mcbench-audit-a6.HmM3ud/s2-20261206-64a11cf.md: file exists
-... s2-20261206-64a11cf.json (18335 bytes), s2-20261206-64a11cf.md (9 bytes)
+mcbench: open /tmp/mcbench-audit-a6.HmM3ud/s2-64a11cf.md: file exists
+... s2-64a11cf.json (18335 bytes), s2-64a11cf.md (9 bytes)
 ```
 - **Result:** 6a–6c refused before starting; first file bytes unchanged. 6d left an orphan `.json` (documented known gap; F-BENCH-FIX-2-audit-1 Info). [Decided]
 
@@ -130,7 +129,7 @@ path=/tmp/mcbench-audit-a8.eteDFg/repo/docs/benchmarks rc=1 msg=mcbench: refusin
 path=docs/benchmarks rc=1 msg=mcbench: refusing to write a dry run under docs/benchmarks/ (/home/neelesh/MiniCloud-gemini/docs/benchmarks): only real runs the owner keeps go there
 path=./docs/benchmarks rc=1 msg=mcbench: refusing to write a dry run under docs/benchmarks/ (/home/neelesh/MiniCloud-gemini/docs/benchmarks): only real runs the owner keeps go there
 path=cmd/../docs/benchmarks rc=1 msg=mcbench: refusing to write a dry run under docs/benchmarks/ (/home/neelesh/MiniCloud-gemini/docs/benchmarks): only real runs the owner keeps go there
-oklink rc=0 files=s2-20261206-64a11cf.json s2-20261206-64a11cf.md
+oklink rc=0 files=s2-64a11cf.json s2-64a11cf.md
 ```
 - **Result:** Nothing found. [Decided]
 

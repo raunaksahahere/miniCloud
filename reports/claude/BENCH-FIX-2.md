@@ -2,7 +2,6 @@ Task: BENCH-FIX-2 (make `mcbench` safe to run and re-run)
 Branch: agent/claude/BENCH-FIX-2
 Base: `origin/main` at `b88da34` (fetched at start)
 Work tip (last commit before this report): de22ab3
-Date: 2026-12-06
 
 # Handoff BENCH-FIX-2
 
@@ -53,7 +52,7 @@ Labels: **[Decided]** = shipped code, the task files (90a/90b), or something I r
 - `TestWriteNew_NeverOverwrites`: a second `writeNew` to the same path fails, and the content stays "first".
 - `TestResultBase_KeptNamesAndRealMarker`:
   - Every kept `s1`–`s4` JSON in `docs/benchmarks/` (at least 4) is rebuilt exactly by `resultBase`, with `real` both false and true.
-  - s5 gives `s5-20261130-a5192b1`. The kept s5 files carry a hand-added `-2s-jobs` style part, which the program has never written.
+  - s5 gives `s5-a5192b1`. The kept s5 files carry a hand-added `-2s-jobs` style part, which the program has never written.
   - s6 gives `s6-...` when simulated and `s6-real-...` with `-real`.
 - `TestRun_SignalStopsClusterRemovesTempAndWritesNothing`: a full `run` of `s6 -real -nodes 1` with a fake cluster. The fake writes `node_id` as a real worker would. The coordinator is an httptest server that sends SIGINT to the test process on the first request and then hangs. The test asserts:
   - the error says interrupted and no result was written;
@@ -68,9 +67,9 @@ The audit probe `TestAudit_V23e_Attack3_CheckOutDir` still passes. Its symlink c
 
 | # | Mutant | Killed by | Failure seen |
 |---|---|---|---|
-| M1 | overwrite pre-check removed | `TestRun_RefusesExistingResultBeforeStart` | `.json: err = invalid argument, want a refusal naming .../s1-20261206-...json` (the fake cluster was reached) |
+| M1 | overwrite pre-check removed | `TestRun_RefusesExistingResultBeforeStart` | `.json: err = invalid argument, want a refusal naming .../s1-RUN-...json` (the fake cluster was reached) |
 | M2 | `writeNew` uses O_TRUNC instead of O_EXCL | `TestWriteNew_NeverOverwrites` | `writeNew overwrote an existing file` |
-| M3 | `-real` marker removed | `TestResultBase_KeptNamesAndRealMarker` | `s6 names: simulated "s6-20261206-cb13a81", real "s6-20261206-cb13a81"` |
+| M3 | `-real` marker removed | `TestResultBase_KeptNamesAndRealMarker` | `s6 names: simulated "s6-cb13a81", real "s6-cb13a81"` |
 | M4 | `defer stop()` removed (cluster not stopped) | `TestRun_SignalStopsClusterRemovesTempAndWritesNothing` | `the cluster was not stopped` |
 | M5 | `defer os.RemoveAll(stateRoot)` removed | `TestRun_SignalStopsClusterRemovesTempAndWritesNothing` | `temporary directories: ... is not empty: [d mcbench-nodes-...` |
 | M6 | `EvalSymlinks` replaced by `Abs` | `TestCheckOutDir_Symlinks` | `dry run accepted at .../bm (resolves under docs/benchmarks)` |
