@@ -49,7 +49,7 @@ Verdict: APPROVE (with runbook/index fixes applied on `agent/gemini/V3-5b-audit`
    === Part C break-glass G1 ===
                 id              |   name    |          created_at          
    -----------------------------+-----------+------------------------------
-    cl_d58fd951023a3004e0bd3972 | old-owner | 2026-12-22 21:26:30.72361+00
+    cl_d58fd951023a3004e0bd3972 | old-owner | 21:26:30.72361+00
    (1 row)
 
    UPDATE 1
