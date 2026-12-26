@@ -10,7 +10,7 @@ go test -count=1 -p 1 -v -run '<18 P4-08f tests>/postgres' ./tests/faultinject/ 
     assignment_test.go:335: 20 concurrent rounds on postgres: claim won 12, cancel won 8
 --- PASS: TestFault_CancelRacesAccept (1.11s)
     --- PASS: TestFault_CancelRacesAccept/postgres (1.11s)
-    assignment_test.go:387: claim after the limit = &{JobID:job_28_151ccb3f99fe AttemptID:att_job_28_151ccb3f99fe_1 AttemptNo:1 LeaseToken:hOW4BRlWa_li-1qKyZ7bu8I7PM-oxyeJoXKRBjqurVA TaskType:echo Payload:[123 34 109 101 115 115 97 103 101 34 58 34 120 34 125] TimeoutSeconds:60 LeaseExpiresAt:2026-11-14 04:21:14.031007 +0530 IST LeaseDurationSeconds:30 Policy:round_robin_fallback FallbackReason:age}, want round_robin_fallback with reason lapses
+    assignment_test.go:387: claim after the limit = &{JobID:job_28_151ccb3f99fe AttemptID:att_job_28_151ccb3f99fe_1 AttemptNo:1 LeaseToken:hOW4BRlWa_li-1qKyZ7bu8I7PM-oxyeJoXKRBjqurVA TaskType:echo Payload:[123 34 109 101 115 115 97 103 101 34 58 34 120 34 125] TimeoutSeconds:60 LeaseExpiresAt:04:21:14.031007 +0530 IST LeaseDurationSeconds:30 Policy:round_robin_fallback FallbackReason:age}, want round_robin_fallback with reason lapses
 --- FAIL: TestFault_AssignmentLapseLoop_BoundedByLimit (0.50s)
     --- FAIL: TestFault_AssignmentLapseLoop_BoundedByLimit/postgres (0.50s)
 --- PASS: TestFault_DatabaseOutage_DuringPass (0.40s)

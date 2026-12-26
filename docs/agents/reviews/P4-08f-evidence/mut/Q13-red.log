@@ -25,7 +25,7 @@ go test -count=1 -p 1 -v -run '<18 P4-08f tests>/postgres' ./tests/faultinject/ 
     assignment_test.go:647: interval 0: 3 claims and 0 204s among 3 polls, want 1 and 2
 --- FAIL: TestFault_PersistentPassFailure_AgeClaimRate (0.39s)
     --- FAIL: TestFault_PersistentPassFailure_AgeClaimRate/postgres (0.39s)
-    assignment_test.go:699: poll inside the rate window = 200 {"assignment":{"job_id":"job_49_4130daedab22","attempt_id":"att_job_49_4130daedab22_1","attempt_no":1,"lease_token":"ClLekI_DwENb03Mk_A-LxWZprxFjEa5mVv5q8Jh1TGw","task_type":"echo","payload":{"message":"x"},"timeout_seconds":60,"lease_expires_at":"2026-11-14T04:20:37.614332+05:30","lease_duration_seconds":30,"policy":"round_robin_fallback","fallback_reason":"age"}}, want 204
+    assignment_test.go:699: poll inside the rate window = 200 {"assignment":{"job_id":"job_49_4130daedab22","attempt_id":"att_job_49_4130daedab22_1","attempt_no":1,"lease_token":"ClLekI_DwENb03Mk_A-LxWZprxFjEa5mVv5q8Jh1TGw","task_type":"echo","payload":{"message":"x"},"timeout_seconds":60,"lease_expires_at":"04:20:37.614332+05:30","lease_duration_seconds":30,"policy":"round_robin_fallback","fallback_reason":"age"}}, want 204
 --- FAIL: TestFault_OutageRecovery_RateWindow (0.37s)
     --- FAIL: TestFault_OutageRecovery_RateWindow/postgres (0.36s)
 FAIL

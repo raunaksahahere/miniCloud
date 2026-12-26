@@ -1,7 +1,6 @@
 Task: P4-08f-review
 Branch: agent/claude/P4-08f-review
 Work tip (last commit before this report): adba37c
-Date: 2026-11-14
 
 P4-08f audit: CHANGES REQUIRED (test-only). Review: docs/agents/reviews/P4-08f.md; evidence: docs/agents/reviews/P4-08f-evidence/.
 (g) No production code changed (only tests, docs, Makefile -p 1). Security list 72 names, matches go test -list.
