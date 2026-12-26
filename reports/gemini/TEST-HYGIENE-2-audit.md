@@ -1,7 +1,6 @@
 Task: TEST-HYGIENE-2-audit
 Branch: agent/gemini/TEST-HYGIENE-2-audit
 Work tip (last commit before this report): f994c39
-Date: 2026-12-08
 
 # Review TEST-HYGIENE-2
 
