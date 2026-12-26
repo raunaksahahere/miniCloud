@@ -1,7 +1,6 @@
 Task: FLAKY-4
 Branch: agent/claude/FLAKY-4
 Work tip (last commit before this report): 3a2ddf1
-Date: 2026-12-03
 
 # Report FLAKY-4: burst restart test, cause and fix
 
@@ -39,8 +38,8 @@ DIAG kill=09:45:14.357 ready=09:45:14.418
 DIAG attempt job=job_6_e25f9928ed10 no=1 worker=burst-worker-2 state=LOST class=LEASE_EXPIRED err="" started=09:45:14.356 finished=09:45:44.379 lease=09:45:44.356
 DIAG attempt job=job_6_e25f9928ed10 no=2 worker=burst-worker-1 state=COMPLETED class= err="" started=09:45:45.508 finished=09:45:45.513 lease=09:46:15.508
 DIAG event job=job_6_e25f9928ed10 JOB_DISPATCHED QUEUED->RUNNING at=09:45:14.357 {"policy": "round_robin", "worker_id": "burst-worker-2", "attempt_no": 1}
-DIAG event job=job_6_e25f9928ed10 LEASE_EXPIRED -> at=09:45:44.379 {"worker_id": "burst-worker-2", "attempt_id": "att_job_6_e25f9928ed10_1", "expired_at": "2026-12-03T09:45:44.35636Z"}
-DIAG event job=job_6_e25f9928ed10 JOB_RETRYING RUNNING->RETRYING at=09:45:44.379 {"attempt_no": 1, "not_before": "2026-12-03T09:45:45.232543897Z", "backoff_seconds": 0.853040897}
+DIAG event job=job_6_e25f9928ed10 LEASE_EXPIRED -> at=09:45:44.379 {"worker_id": "burst-worker-2", "attempt_id": "att_job_6_e25f9928ed10_1", "expired_at": "09:45:44.35636Z"}
+DIAG event job=job_6_e25f9928ed10 JOB_RETRYING RUNNING->RETRYING at=09:45:44.379 {"attempt_no": 1, "not_before": "09:45:45.232543897Z", "backoff_seconds": 0.853040897}
 DIAG event job=job_6_e25f9928ed10 JOB_DISPATCHED RETRYING->RUNNING at=09:45:45.509 {"policy": "round_robin", "worker_id": "burst-worker-1", "attempt_no": 2}
 DIAG event job=job_6_e25f9928ed10 JOB_COMPLETED RUNNING->SUCCEEDED at=09:45:45.513 {"exit_code": 0, "worker_id": "burst-worker-1"}
 ```
