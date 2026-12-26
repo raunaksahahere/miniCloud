@@ -1,7 +1,6 @@
 Task: WORKER-REPOLL-audit
 Branch: agent/gemini/WORKER-REPOLL-audit
 Work tip (last commit before this report): 72547cd5109212300893269317586374f00ae5e8
-Date: 2026-12-08
 
 # Review WORKER-REPOLL
 
