@@ -1,7 +1,6 @@
 Task: V4-S1-commands
 Branch: agent/claude/V4-S1-commands
 Work tip (last commit before this report): cb5c5c3
-Date: 2026-12-24
 
 # Handoff V4-S1-commands
 
@@ -10,7 +9,7 @@ Branch / last commit: `agent/claude/V4-S1-commands`, from `origin/main` (`86356d
 The short `mc` commands of the table "Old to new", the settings file and `GET /v1/jobs` are built. Nothing from "New in V4". `make gate`, `make test-db` and `make test-security` pass. The manual row (a person who never used MiniCloud does five tasks with only `mc help`) is **not run**: it needs a human.
 
 ## What changed (by package)
-- `internal/storage` (memory and PostgreSQL), `internal/coordinator`: `ListJobs`. Migration `000018` adds two indexes on `jobs`. The owner approved both on 2026-12-24, after the measurement below; the task file said no migration.
+- `internal/storage` (memory and PostgreSQL), `internal/coordinator`: `ListJobs`. Migration `000018` adds two indexes on `jobs`. The owner approved both, after the measurement below; the task file said no migration.
 - `internal/api`: `GET /v1/jobs` (`joblist.go`).
 - `cmd/mc`: `short.go` (commands), `settings.go` (settings file, `mc setup`). In `main.go` and `admin.go` the printers and the error text are split out so both command sets share them.
 - `internal/pki`: `APITokenOr` takes the token file of the settings.
@@ -101,7 +100,7 @@ See it: mc show c507bc9f487e
 
 $ mc list
 JOB                  TASK   STATE       CREATED
-job_1_c507bc9f487e   echo   SUCCEEDED   2026-12-24 14:36:45
+job_1_c507bc9f487e   echo   SUCCEEDED   14:36:45
 [exit 0]
 
 $ mc show last
@@ -110,8 +109,8 @@ Job Details:
   Task:         echo
   State:        SUCCEEDED
   Attempt ID:   att_1_33a65789a93b
-  Created At:   2026-12-24T09:06:45Z
-  Updated At:   2026-12-24T09:06:46Z
+  Created At:   09:06:45Z
+  Updated At:   09:06:46Z
   Result:
     Exit Code:  0
     Output:     "hello"
@@ -135,8 +134,8 @@ Job Details:
   Task:         sha256_loop
   State:        SUCCEEDED
   Attempt ID:   att_2_1ab0b95cefa6
-  Created At:   2026-12-24T09:06:48Z
-  Updated At:   2026-12-24T09:06:48Z
+  Created At:   09:06:48Z
+  Updated At:   09:06:48Z
   Result:
     Exit Code:  0
     Output:     {"hash":"fffb999b0e713e3a51e22dabfc8917142a5e23dc0db320e881e81911189d56de","iterations":1000}
@@ -147,7 +146,7 @@ NO   ATTEMPT ID           WORKER     STATE       CLASS   EXIT   STARTED
 
 $ mc machines
 MACHINE   NAME   ACCESS   WORKER     STATUS    FREE   LAST SEEN
--         -      -        worker-1   HEALTHY   4/4    2026-12-24 14:36:48
+-         -      -        worker-1   HEALTHY   4/4    14:36:48
 [exit 0]
 
 $ mc list --state cancelled --json
@@ -210,7 +209,7 @@ It is running: the worker stops it at its next check-in, unless it ends first. N
 - **Finding S1-2 (minor, `[Executed]`):** a client with `jobs:read` can repeat a list that takes 50 to 150 ms per million jobs in the cases above. The request limits of `on` apply.
 
 
-# Fix round 1 (2026-12-24)
+# Fix round 1
 
 Task: V4-S1-fix1. Work tip before this section: `3bcf5a4`. The audit branch (`bf1a374`) is merged; it already contained `origin/main` (`3cf2539`), so the second merge had nothing to do and `docs/agents/TASKS.md` keeps all entries.
 
