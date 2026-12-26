@@ -1,7 +1,6 @@
 Task: REL-5-PREP
 Branch: agent/gemini/REL-5-PREP
 Work tip (last commit before this report): cb52224
-Date: 2026-12-03
 
 # Handoff REL-5-PREP
 
@@ -15,7 +14,7 @@ Branch / last commit: `agent/gemini/REL-5-PREP` / `cb52224` (base: `origin/main`
 - **Recommended version:** **`v1.3.0`** (minor release), with `v1.2.1` as the patch alternative if the owner treats the three `/v1` changes strictly as security bug fixes.
 - **Exact rules relied on:**
   - `docs/adr/0004-version-boundaries-and-compatibility.md` Section 1 and Section 2, item 1: V2 is reserved for scheduling research and transport evaluation (and per ADR-0018, node capability inventory and capability-aware scheduling), while a `/v2` major API prefix is required only for general breaking API changes. `ADR-0023` (V2-3 placement) is not merged and not in this release, and no database migration has occurred since `000008`.
-  - `docs/adr/0004-version-boundaries-and-compatibility.md` Amendments (2026-12-01 OD-28/C1, 2026-12-02 OD-27/C3, 2026-12-03 C3b) and `AGENTS.md` Section 1 compatibility exceptions: all three `/v1` changes (`lease_token_hash` removal on attempt listings; strict single-value unique-key JSON decoding; `POST /v1/jobs` invalid UTF-8 rejection) were made under narrow owner-approved exceptions *within `/v1`*, so no `/v2` major bump is triggered.
+  - `docs/adr/0004-version-boundaries-and-compatibility.md` Amendments (OD-28/C1, OD-27/C3, C3b) and `AGENTS.md` Section 1 compatibility exceptions: all three `/v1` changes (`lease_token_hash` removal on attempt listings; strict single-value unique-key JSON decoding; `POST /v1/jobs` invalid UTF-8 rejection) were made under narrow owner-approved exceptions *within `/v1`*, so no `/v2` major bump is triggered.
   - `CHANGELOG.md` line 6 (`Semantic Versioning 2.0.0`): a minor bump (`v1.3.0`) fits notable, visible `/v1` behaviour changes (requests that previously succeeded now return `400 MALFORMED_JSON`, and `lease_token_hash` is removed from attempt responses) alongside quality-gate tooling additions (`GATE-1`, `GATE-2`), consistent with `v1.1.0` and `v1.2.0`.
 
 ## 2. CHANGELOG.md audit (`v1.2.0` `ab7c921` .. `origin/main` `b08b238`)
@@ -38,7 +37,7 @@ Checked all 18 merged items in `git log --merges --oneline v1.2.0..origin/main`:
 4. **Step 3, item 1 (line 52):** hardcodes `RELEASE_TAG="v1.2.0"`.
    - *Smallest fix:* change to `RELEASE_TAG="<tag>"` (or the chosen next tag during the release task).
 5. **Step 4, item 3 (line 85):** says `(for example v1.1.1-0.<date>-<commit>)` for the `go version -m` pseudo-version.
-   - *Smallest fix:* update the example prefix to `v1.2.1-0.<date>-<commit>` (or `v<next>-0.<date>-<commit>`), as observed in the dry run (`v1.2.1-0.20261203044513-b08b238144f4`).
+   - *Smallest fix:* update the example prefix to `v1.2.1-0.<date>-<commit>` (or `v<next>-0.<date>-<commit>`), as observed in the dry run (`v1.2.1-0.RUN-b08b238144f4`).
 
 ## 4. Verify & Checklist Dry-Run (executed; outputs pasted verbatim)
 
@@ -113,16 +112,16 @@ minicloud-v0.0.0-dryrun-linux-amd64.tar.gz: OK
 === go version -m (all) ===
 /tmp/minicloud-v0.0.0-dryrun-linux-amd64/coordinator: go1.27.4
 	path	github.com/BlaZe08-Dev/MiniCloud/cmd/coordinator
-	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.20261203044513-b08b238144f4	
+	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.RUN-b08b238144f4
 /tmp/minicloud-v0.0.0-dryrun-linux-amd64/worker: go1.27.4
 	path	github.com/BlaZe08-Dev/MiniCloud/cmd/worker
-	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.20261203044513-b08b238144f4	
+	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.RUN-b08b238144f4
 /tmp/minicloud-v0.0.0-dryrun-linux-amd64/mc: go1.27.4
 	path	github.com/BlaZe08-Dev/MiniCloud/cmd/mc
-	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.20261203044513-b08b238144f4	
+	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.RUN-b08b238144f4
 /tmp/minicloud-v0.0.0-dryrun-linux-amd64/migrate: go1.27.4
 	path	github.com/BlaZe08-Dev/MiniCloud/cmd/migrate
-	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.20261203044513-b08b238144f4	
+	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.RUN-b08b238144f4
 === strings worker | grep -cx "v0.0.0-dryrun" ===
 1
 === tarball contents ===
