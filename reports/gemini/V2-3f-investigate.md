@@ -1,7 +1,6 @@
 Task: V2-3f-investigate
 Branch: agent/gemini/V2-3f-investigate
 Work tip (last commit before this report): 1779404
-Date: 2026-12-06
 
 # V2-3f-investigate: s6 Head-of-Line Stall, FAILED Jobs, ADR-0023 Limits, and 503 Poll Errors
 
@@ -37,7 +36,7 @@ All five questions from `89a` / `89b` are answered below with executed database 
      - **Order:** `ORDER BY j.created_at ASC, j.id ASC`
      - **Limit:** `LIMIT $10` (`storage.ClaimScanLimit(a.limit)`, default `50`).
    - In `cmd/mcbench/s6run.go:433,460-461`, both demand jobs (`512 MiB`) and control jobs (`0 MiB`) are submitted with `task_type = "sleep"`.
-   - In `~/Downloads/s6-sim-20261206-cb13a81.json`, slots were not the limit [Decided]: max concurrent non-declined holds in any 2 s window was `18` total (`{0: 7, 1: 5, 2: 6}`) in script 3 and `10` total (`{1: 4, 2: 4, 0: 4}`) in script 5, well below `12` slots per node (`36` total).
+   - In `~/Downloads/s6-sim-cb13a81.json`, slots were not the limit [Decided]: max concurrent non-declined holds in any 2 s window was `18` total (`{0: 7, 1: 5, 2: 6}`) in script 3 and `10` total (`{1: 4, 2: 4, 0: 4}`) in script 5, well below `12` slots per node (`36` total).
 3. **Real-database reproduction (`TestInvestigate_V23f_HeadOfLineBatchLimit` in `internal/storage/postgres/zz_investigate_v23f_test.go`) [Decided, executed]:**
    - Setup: 1 node (`4096 MiB` total, reserve `410 MiB`, usable `3686 MiB`), 1 `HEALTHY` worker (`12` slots, `sleep`), fresh telemetry with `910 MiB` available (`500 MiB` above reserve < `512 MiB` demand, so holdable but blocked now), `K` `512 MiB` jobs submitted before `1` zero-demand job `j_zero`.
    - Command:
@@ -78,7 +77,7 @@ All five questions from `89a` / `89b` are answered below with executed database 
      make bench SCENARIO=s6 BENCH_OUT="$HOME/mcbench-inv" BENCH_ALLOWED_DB=minicloud_gemini_test BENCH_ARGS="-node-interval 2s -script 3 -dry-run -max-load 5"
      ```
      (`-max-load 5` was used only because machine 1-minute load was `1.62` during `-dry-run`; no kept result was written.)
-   - Postgres query immediately after (`created_at >= '2026-12-06T10:10:00Z'`, which includes script 3 + its trailing unplaceable sub-run):
+   - Postgres query immediately after (`created_at >= '10:10:00Z'`, which includes script 3 + its trailing unplaceable sub-run):
      ```
         state   | demand_mb | unplaceable_reason |                           unplaceable_detail                            | count | min_sec | max_sec
      -----------+-----------+--------------------+-------------------------------------------------------------------------+-------+---------+---------
@@ -95,7 +94,7 @@ All five questions from `89a` / `89b` are answered below with executed database 
      ```
      make bench SCENARIO=s6 BENCH_OUT="$HOME/mcbench-inv" BENCH_ALLOWED_DB=minicloud_gemini_test BENCH_ARGS="-node-interval 2s -script 5 -dry-run -max-load 5"
      ```
-   - Postgres query immediately after (`created_at >= '2026-12-06T10:15:35Z'`):
+   - Postgres query immediately after (`created_at >= '10:15:35Z'`):
      ```
         state   | demand_mb | unplaceable_reason |                           unplaceable_detail                            | count | min_sec | max_sec
      -----------+-----------+--------------------+-------------------------------------------------------------------------+-------+---------+---------
