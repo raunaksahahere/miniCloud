@@ -25,14 +25,14 @@ FAIL	github.com/BlaZe08-Dev/Minicloud/internal/config	0.026s
 === RUN   TestMain_DispatchPolicyFromEnv_EndToEnd/empty
     main_test.go:546: LoadCoordinatorConfig: MINICLOUD_DISPATCH_POLICY must be 'fifo_pull' or 'round_robin' (got "")
 === RUN   TestMain_DispatchPolicyFromEnv_EndToEnd/explicit_round_robin
-2026/11/15 10:48:16 INFO dispatch policy configured policy=round_robin assignment_accept_window=5s assignment_interval=100ms assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
-2026/11/15 10:48:16 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/11/15 10:48:16 INFO job submitted and queued job_id=job_1_0947b03c1214 task_type=echo state=QUEUED max_attempts=3
+10:48:16 INFO dispatch policy configured policy=round_robin assignment_accept_window=5s assignment_interval=100ms assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
+10:48:16 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+10:48:16 INFO job submitted and queued job_id=job_1_0947b03c1214 task_type=echo state=QUEUED max_attempts=3
 === RUN   TestMain_DispatchPolicyFromEnv_EndToEnd/explicit_fifo_pull
-2026/11/15 10:48:17 INFO dispatch policy configured policy=fifo_pull assignment_accept_window=5s assignment_interval=100ms assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
-2026/11/15 10:48:17 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/11/15 10:48:17 INFO job submitted and queued job_id=job_2_91374f340c13 task_type=echo state=QUEUED max_attempts=3
-2026/11/15 10:48:17 INFO job dispatched to worker job_id=job_2_91374f340c13 attempt_id=att_1_ab94168422ab attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+10:48:17 INFO dispatch policy configured policy=fifo_pull assignment_accept_window=5s assignment_interval=100ms assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
+10:48:17 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+10:48:17 INFO job submitted and queued job_id=job_2_91374f340c13 task_type=echo state=QUEUED max_attempts=3
+10:48:17 INFO job dispatched to worker job_id=job_2_91374f340c13 attempt_id=att_1_ab94168422ab attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
 === RUN   TestMain_DispatchPolicyFromEnv_EndToEnd/invalid
 --- FAIL: TestMain_DispatchPolicyFromEnv_EndToEnd (0.51s)
     --- FAIL: TestMain_DispatchPolicyFromEnv_EndToEnd/unset (0.00s)
