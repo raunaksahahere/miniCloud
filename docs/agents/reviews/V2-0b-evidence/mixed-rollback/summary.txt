@@ -10,7 +10,7 @@ w_x re-registers WITHOUT the field (v1.0.0 binary under the same ID): {"heartbea
 w_new registers WITH the field (unknown to the old decoder): {"heartbeat_interval_seconds":2,"status":"REGISTERED"}
  200
 GET /v1/workers on the old coordinator:
-{"workers":[{"id":"w_new","version":"v0.1.0","status":"HEALTHY","total_slots":4,"available_slots":4,"supported_tasks":["echo","sleep","sha256_loop"],"last_heartbeat_at":"2026-11-19T21:54:02.95039+05:30","registered_at":"2026-11-19T21:54:02.95039+05:30"},{"id":"w_x","version":"v0.1.0","status":"HEALTHY","total_slots":4,"available_slots":4,"supported_tasks":["echo","sleep","sha256_loop"],"last_heartbeat_at":"2026-11-19T21:54:02.933791+05:30","registered_at":"2026-11-19T21:54:02.474449+05:30"}]}
+{"workers":[{"id":"w_new","version":"v0.1.0","status":"HEALTHY","total_slots":4,"available_slots":4,"supported_tasks":["echo","sleep","sha256_loop"],"last_heartbeat_at":"21:54:02.95039+05:30","registered_at":"21:54:02.95039+05:30"},{"id":"w_x","version":"v0.1.0","status":"HEALTHY","total_slots":4,"available_slots":4,"supported_tasks":["echo","sleep","sha256_loop"],"last_heartbeat_at":"21:54:02.933791+05:30","registered_at":"21:54:02.474449+05:30"}]}
 
 w_new 4 f
 w_x 4 t

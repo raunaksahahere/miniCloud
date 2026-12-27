@@ -1,7 +1,6 @@
 Task: V2-3d2a-audit
 Branch: agent/gemini/V2-3d2a-audit
 Work tip (last commit before this report): a743e59
-Date: 2026-12-06
 
 **Summary.** Verdict: **PASS with findings** (2 Minor, 1 Info; no Blocker or Major findings, no fix round required unless the orchestrator chooses to tighten V1 Unicode key folding on `requirements`). Audited `a9802eb` (V2-3d2a merge on `origin/main`) across all 14 attacks, D1–D6, and 20 mutants in `~/mc-mut-gemini`. Added 3 probe files (`internal/api/zz_audit_v23d2a_test.go`, `internal/coordinator/zz_audit_v23d2a_test.go`, `internal/storage/postgres/zz_audit_v23d2a_test.go`). **Counts before probes (`a9802eb`):** `make gate` PASS 757 / SKIP 216 / FAIL 0 (`DB COVERAGE OK: 554`); `make test-db` 332/0/0; `make test-security` 84/0/0 (after 1 flake rerun of `TestFault_OutageRecovery_RateWindow/postgres`); `make test-compat` PASS (`v1.3.0`, `v1.2.0`). **Counts after probes (`a743e59`):** `make gate` PASS 765 / SKIP 220 / FAIL 0 (`DB COVERAGE OK: 558`); `make test-db` 337/0/0; `make test-security` 84/0/0; `make test-compat` PASS (`v1.3.0`, `v1.2.0`); `-race -count=20` PASS on all new probes; 60 s concurrent lock-order `-race` test PASS (`60.01s`, 6834+ ops). **Not tested:** `make test-outage` (owner-only). Labels: **[Decided]** = measured, seen in code, or fixed by ADR/spec; **[Proposed]** = recommendation.
 
@@ -10,7 +9,7 @@ Date: 2026-12-06
 - **F-V2-3d2a-audit-1** (Severity: Minor, Needs fix round: No — orchestrator decision): `decodeRequirements` (`internal/api/handlers.go:222`) uses `json.DefaultOptionsV1()`, which matches struct field names using Go's `strings.EqualFold`. As a result, `{"o\u017f":"linux"}` (Unicode long-s `ſ`, U+017F) is accepted with HTTP 201 and stored as `requirements.os = "linux"` instead of being rejected as an unknown member. **[Decided]** Evidence (failing probe kept out of commit per audit spec):
   ```
   === RUN   TestAuditV23d2a_Attack1_TwoPassDecodeDifferential/unicode_fold_long-s_oſ
-  2026/12/06 06:19:22 INFO job submitted and queued job_id=job_3_a46a79460598 task_type=echo state=QUEUED max_attempts=3
+  06:19:22 INFO job submitted and queued job_id=job_3_a46a79460598 task_type=echo state=QUEUED max_attempts=3
       zz_audit_v23d2a_test.go:123: status=201 (body={"id":"job_3_a46a79460598",...,"requirements":{"os":"linux"},...}), want 400 (code=INVALID_REQUEST)
   ```
 - **F-V2-3d2a-audit-2** (Severity: Minor, Needs fix round: No): Mutant `G5-handle-decline-skips-worker-id` survived `TestAPI_Decline_Rejections` because `TestAPI_Decline_Rejections` tests worker mismatch (403 `WORKER_MISMATCH`) rather than an invalid `worker_id` identifier (400 `INVALID_REQUEST`), so skipping `isValidIdentifier(req.WorkerID)` in `HandleDecline` reaches the repository and returns 403 instead of 400. Production code in `internal/api/handlers.go:672` is correct. **[Decided]**

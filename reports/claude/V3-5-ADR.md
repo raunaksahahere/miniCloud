@@ -1,7 +1,6 @@
 Task: V3-5-ADR
 Branch: agent/claude/V3-5-ADR
 Work tip (last commit before this report): aa3f3bf
-Date: 2026-12-18
 
 # Handoff V3-5-ADR
 
@@ -50,7 +49,7 @@ Security review:
 - Not tested: everything (design only; labels in the ADR).
 - Findings: G1 (lost admin token blocks bootstrap after a restore), severity minor (recovery inconvenience, no exposure), confirmed by code reading.
 
-## Revision 2 (2026-12-18)
+## Revision 2
 
 Work tip (last commit before this section): `ed7536c`.
 
@@ -91,7 +90,7 @@ go test ./tests/docs
 ok  	github.com/BlaZe08-Dev/MiniCloud/tests/docs	0.870s
 ```
 
-## Revision 3 (2026-12-18)
+## Revision 3
 
 Work tip (last commit before this section): `c4279b0`.
 
@@ -128,7 +127,7 @@ Owner questions still open:
 - OD-65, longer backups: A, 7 days plus one per week for 8 weeks (recommended); B, 7 days only; C, A plus a monthly USB copy.
 - OD-66, recovery time after a compromise: A, "same day", for example 8 hours, with 1 hour kept for database loss (recommended); B, 4 hours plus a rehearsal; C, 1 hour with a standby machine.
 
-## Revision 4 (2026-12-18)
+## Revision 4
 
 Work tip (last commit before this section): `1d1a65c`.
 
@@ -158,7 +157,7 @@ Unknown, needs Mint: whether Mint has an SSH server today.
 
 Owner questions still open: OD-64, OD-65, OD-66 (unchanged; listed in Revision 3).
 
-## Revision 4, part 2: owner answers OD-64 to OD-66 (2026-12-18)
+## Revision 4, part 2: owner answers OD-64 to OD-66
 
 Work tip (last commit before this section): `f678127`.
 
@@ -181,7 +180,7 @@ Disclosed limit: per-address limits do not stop many attacking addresses (a botn
 
 Owner questions still open: none.
 
-## Fix round 1 (2026-12-18)
+## Fix round 1
 
 Work tip (last commit before this section): `1a3f228` (merge of `origin/agent/gemini/V3-5-ADR-audit` `1a3f228`; `origin/main` already merged).
 

@@ -1561,19 +1561,19 @@ ion.go:21`); failure moves `CANCEL_REQUESTED -> CANCELLED` (behavior change from
 $ git grep -n -i -E '202|Accepted`|HTTP 202|duplicate' -- docs CHANGELOG.md ':!docs/agents/reviews' | grep -i cancel | grep -i -E '202|accepted`' | cut -c1-220
 ```
 grep: (standard input): binary file matches
-docs/adr/0016-cancellation-semantics.md:4:Accepted by Owner (2026-10-26)
+docs/adr/0016-cancellation-semantics.md:4:Accepted by Owner
 docs/adr/0016-cancellation-semantics.md:75:*Note on Cancel Status Codes (Unchanged from Today):* The cancellation handler (`internal/api/handlers.go:267`) returns HTTP 200 `OK` for all valid cancellation requests (whethe
-docs/adr/0016-cancellation-semantics.md:85:       "lease_expires_at": "2026-10-26T20:20:00Z",
+docs/adr/0016-cancellation-semantics.md:85:       "lease_expires_at": "20:20:00Z",
 docs/agents/handoffs/P4-00.md:75:| R2-06 | D-R2-06 | RESOLVED | No | `docs/security/test-plan.md:56` | Removed all 202 leftovers. Line 56 updated to HTTP 200 with state `CANCEL_REQUESTED` (same body as first cancel). Han
 docs/agents/handoffs/P4-00.md:94:| R3-09 | R3-09 | RESOLVED | Yes | `docs/adr/0015-retry-policy-and-failure-classification.md:124-142`, `docs/phase4-plan.md:53-73` (`b3d3d45`, `94ba435`, `6ee7336`) | Verified that exactl
 docs/agents/handoffs/P4-00.md:107:1. **Cancel Contract (D-R2-06)**: Cancellation unconditionally returns HTTP 200 `OK`, completely unchanged from today (`internal/api/handlers.go:267`). There is no HTTP 202 `Accepted` an
 docs/phase4-plan.md:51:     - All cancellation requests for valid jobs (`QUEUED`, `RETRYING`, `RUNNING`, or duplicate cancels on `CANCEL_REQUESTED`) return HTTP 200 `OK`. Status codes are completely unchanged from today.
 docs/protocol.md:151:*Note on Cancel Status Codes (Unchanged from Today):* In Milestone 1–3 and continuing through Phase 4, the cancellation handler (`internal/api/handlers.go:267`) unconditionally returns HTTP 200 `OK
-docs/security/findings.md:321:2026/10/27 14:40:41 INFO job cancellation requested job_id=job_1_1db394b06001 state=CANCEL_REQUESTED
-docs/security/findings.md:323:2026/10/27 14:40:41 INFO job cancellation requested job_id=job_1_1db394b06001 state=CANCELLED
+docs/security/findings.md:321:14:40:41 INFO job cancellation requested job_id=job_1_1db394b06001 state=CANCEL_REQUESTED
+docs/security/findings.md:323:14:40:41 INFO job cancellation requested job_id=job_1_1db394b06001 state=CANCELLED
 docs/security/findings.md:327:    sec022_probe_test.go:83: job A after commit: HTTP 200 {"id":"job_1_1db394b06001","task_type":"echo","payload":{"message":"probe"},"state":"CANCELLED","priority":0,"max_attempts":3,"timeo
-docs/security/findings.md:340:2026/10/27 14:40:41 INFO job cancellation requested job_id=job_3_527689fa5dc1 state=CANCEL_REQUESTED
-docs/security/findings.md:342:2026/10/27 14:40:41 INFO job cancellation requested job_id=job_3_527689fa5dc1 state=CANCELLED
+docs/security/findings.md:340:14:40:41 INFO job cancellation requested job_id=job_3_527689fa5dc1 state=CANCEL_REQUESTED
+docs/security/findings.md:342:14:40:41 INFO job cancellation requested job_id=job_3_527689fa5dc1 state=CANCELLED
 docs/security/findings.md:346:    sec022_probe_test.go:83: job A after commit: HTTP 200 {"id":"job_3_527689fa5dc1","task_type":"echo","payload":{"message":"probe"},"state":"CANCELLED","priority":0,"max_attempts":3,"timeo
 (exit 0)
 ```

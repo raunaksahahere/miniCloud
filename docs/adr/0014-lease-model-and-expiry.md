@@ -1,7 +1,7 @@
 # ADR 0014: Attempt Lease Model, Renewal Protocol, and Expiry Sweeper
 
 ## Status
-Accepted by Owner (2026-10-26)
+Accepted by Owner
 - **Accepted Owner Decisions**:
   - Lease duration 30 s, renewal interval 10 s, sweeper interval 5 s with batch size 50.
   - Dedicated renewal endpoint `POST /v1/jobs/{job_id}/attempts/{attempt_id}/renew`.
@@ -87,7 +87,7 @@ MiniCloud adopts a dedicated renewal endpoint as the sole authoritative protocol
   ```json
   {
     "status": "RENEWED",
-    "lease_expires_at": "2026-10-26T20:15:30Z",
+    "lease_expires_at": "20:15:30Z",
     "cancel_requested": false
   }
   ```
@@ -261,21 +261,21 @@ jobs -> workers -> attempts -> results -> job_events
 - Invariant 3: Stale Attempt Rejection (no resurrection of expired attempts)
 - Invariant 6: Lease Expiry Meaning (coordinator loss of trust, not worker death)
 
-## Amendment 2026-12-01: `lease_token_hash` is storage-only (OD-28, C1)
+## Amendment: `lease_token_hash` is storage-only (OD-28, C1)
 
 Status: Accepted (C1 merged in `6dd1cc8`, audit `f2a3251`). The sections above are left as written.
 
-- **Owner decision (OD-28, 2026-12-01):** `attempts.lease_token_hash` is storage-only and never appears in an API response. The raw `lease_token` is returned only to the claiming worker in the poll reply (and is sent back by that worker on renew and commit); no attempt read endpoint returns it either.
+- **Owner decision (OD-28):** `attempts.lease_token_hash` is storage-only and never appears in an API response. The raw `lease_token` is returned only to the claiming worker in the poll reply (and is sent back by that worker on renew and commit); no attempt read endpoint returns it either.
 - **How:** `internal/api` maps `domain.Attempt` to its own response type that has no lease fields. `domain.Attempt` and storage are unchanged.
 - **Compatibility:** the removal is allowed by the narrow exception in the ADR-0004 amendment of the same date.
 - **Security:** closes the `lease_token_hash` part of SEC-069. Exposing the hash never allowed forging a lease (256-bit token, SHA-256 digest); the change removes internal material from public output. Attempt `output` stays open with V3-2 (C2).
 
-## Amendment 2026-12-06 (V2-3d1)
+## Amendment (V2-3d1)
 
 Applied by task V2-3d1 ([ADR-0023](0023-resource-aware-placement.md), merge `8472e1e`, audit `522d8f2`). The text above is unchanged and is read with this point.
 
 - **AM-8 (Section 5) [Decided: shipped in V2-3d1, merge `8472e1e`, audited]:** The decline endpoint follows accept-until-swept: a decline of a `RUNNING` attempt is accepted past `lease_expires_at` until the sweeper marks it `LOST`. After the sweep it is `LEASE_EXPIRED`. A decline records no event for a rejection, except that on an already terminal job a still-`RUNNING` current attempt is closed as on `/result` with `DIAGNOSTIC_LATE_RESULT`.
 
-## Amendment 2026-12-14 (V3-2d, ADR-0025 Section 6.6, AM-1)
+## Amendment (V3-2d, ADR-0025 Section 6.6, AM-1)
 
 - **AM-1 (Sections 3 and 5) [Decided: shipped in V3-2d, PR #153 `73c8d70`, audited]:** Before the evaluation order in Section 5 ("Code-Level Error Definition & 409 Evaluation Order") and the renewal contract in Section 3, `CommitAttempt`, `RenewLease` and `DeclineAttempt` read, without a lock, the job and the named attempt of that job (`attempts.id = $1 AND attempts.job_id = $2`). No job: `JOB_NOT_FOUND`. No such attempt of this job: 409 `STALE_ATTEMPT_REJECTED`. Token digest mismatch (constant time): 409 `STALE_ATTEMPT_REJECTED`. Worker mismatch: 403 `WORKER_MISMATCH`. Only then is the job row locked and steps 1 to 3 evaluated. Priority 1 (`JOB_ALREADY_TERMINAL`) and 2 (`LEASE_EXPIRED`) therefore apply only to a request with the attempt's token and worker, and only such a request can close a `RUNNING` attempt of a terminal job or write `DIAGNOSTIC_LATE_RESULT`. SEC-024 is closed by this order.

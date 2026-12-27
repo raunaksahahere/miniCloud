@@ -1,7 +1,6 @@
 Task: RR-WAKE-audit
 Branch: agent/gemini/RR-WAKE-audit
 Work tip (last commit before this report): e8118c6
-Date: 2026-12-08
 
 # Review RR-WAKE-audit
 

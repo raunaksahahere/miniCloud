@@ -1,8 +1,8 @@
 go test -count=1 -p 1 -v -run '<18 P4-08f tests>/postgres' ./tests/faultinject/ ./tests/abuse/  (PostgreSQL URL set)
-    assignment_test.go:92: poll of the silent worker w1 after the lapse = 200 {"assignment":{"job_id":"job_1_640828c80700","attempt_id":"att_job_1_640828c80700_1","attempt_no":1,"lease_token":"voAxQeY66DnVK9vJTyCFsAM-VyNhjY2xR_IxCHlj7mo","task_type":"echo","payload":{"message":"x"},"timeout_seconds":60,"lease_expires_at":"2026-11-14T04:16:42.237362+05:30","lease_duration_seconds":30,"policy":"round_robin"}}, want 204
+    assignment_test.go:92: poll of the silent worker w1 after the lapse = 200 {"assignment":{"job_id":"job_1_640828c80700","attempt_id":"att_job_1_640828c80700_1","attempt_no":1,"lease_token":"voAxQeY66DnVK9vJTyCFsAM-VyNhjY2xR_IxCHlj7mo","task_type":"echo","payload":{"message":"x"},"timeout_seconds":60,"lease_expires_at":"04:16:42.237362+05:30","lease_duration_seconds":30,"policy":"round_robin"}}, want 204
 --- FAIL: TestFault_AssignedWorkerNeverPolls (0.43s)
     --- FAIL: TestFault_AssignedWorkerNeverPolls/postgres (0.43s)
-    assignment_test.go:122: poll of w2 = 200 {"assignment":{"job_id":"job_2_e4be06085270","attempt_id":"att_job_2_e4be06085270_1","attempt_no":1,"lease_token":"ZTO-iJx-_OEO6S6hpKuB3F5E7_KQSMev-qPmZLbkw5M","task_type":"echo","payload":{"message":"x"},"timeout_seconds":60,"lease_expires_at":"2026-11-14T04:16:42.621132+05:30","lease_duration_seconds":30,"policy":"round_robin"}}, want 204 (the job is reserved to w1)
+    assignment_test.go:122: poll of w2 = 200 {"assignment":{"job_id":"job_2_e4be06085270","attempt_id":"att_job_2_e4be06085270_1","attempt_no":1,"lease_token":"ZTO-iJx-_OEO6S6hpKuB3F5E7_KQSMev-qPmZLbkw5M","task_type":"echo","payload":{"message":"x"},"timeout_seconds":60,"lease_expires_at":"04:16:42.621132+05:30","lease_duration_seconds":30,"policy":"round_robin"}}, want 204 (the job is reserved to w1)
 --- FAIL: TestFault_AssignedWorkerDiesBeforePoll (0.38s)
     --- FAIL: TestFault_AssignedWorkerDiesBeforePoll/postgres (0.38s)
 --- PASS: TestFault_PollResponseLostAfterClaim (0.44s)
@@ -30,7 +30,7 @@ go test -count=1 -p 1 -v -run '<18 P4-08f tests>/postgres' ./tests/faultinject/ 
     --- PASS: TestFault_OutageRecovery_RateWindow/postgres (1.60s)
 FAIL
 FAIL	github.com/BlaZe08-Dev/Minicloud/tests/faultinject	14.226s
-    assignment_test.go:54: poll 0 by foreign worker w2 = 200 {"assignment":{"job_id":"job_1_a5a2d4bd8460","attempt_id":"att_job_1_a5a2d4bd8460_1","attempt_no":1,"lease_token":"z7BpYatH6E4wl4o0tobGyzli8sy1CSC12fHdkEaCdF8","task_type":"echo","payload":{"message":"x"},"timeout_seconds":60,"lease_expires_at":"2026-11-14T04:16:56.932092+05:30","lease_duration_seconds":30,"policy":"round_robin"}}, want 204
+    assignment_test.go:54: poll 0 by foreign worker w2 = 200 {"assignment":{"job_id":"job_1_a5a2d4bd8460","attempt_id":"att_job_1_a5a2d4bd8460_1","attempt_no":1,"lease_token":"z7BpYatH6E4wl4o0tobGyzli8sy1CSC12fHdkEaCdF8","task_type":"echo","payload":{"message":"x"},"timeout_seconds":60,"lease_expires_at":"04:16:56.932092+05:30","lease_duration_seconds":30,"policy":"round_robin"}}, want 204
 --- FAIL: TestAbuse_Poll_ForeignAssignment_Returns204 (0.34s)
     --- FAIL: TestAbuse_Poll_ForeignAssignment_Returns204/postgres (0.34s)
 --- PASS: TestAbuse_Poll_UnhealthyWorker_Still503 (0.68s)

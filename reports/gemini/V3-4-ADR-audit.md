@@ -1,7 +1,6 @@
 Task: V3-4-ADR-audit
 Branch: agent/gemini/V3-4-ADR-audit
 Work tip (last commit before this report): e0b97ac
-Date: 2026-12-17
 
 # Review V3-4-ADR
 Commit reviewed: 15d5fd5 (`origin/agent/claude/V3-4-ADR`, work tip `3b15084`; merged `origin/main` `690879b`, already up to date)

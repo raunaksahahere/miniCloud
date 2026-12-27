@@ -1,5 +1,5 @@
 === COMMAND: make test-security (rename plus add) ===
-=== TIMESTAMP: 2026-10-29T14:37:41Z ===
+=== TIMESTAMP: 14:37:41Z ===
 FALSE-GREEN GUARD: pattern '^(TestFault_|TestAbuse_)' does not match tests/security-tests.list
 missing (in the list, not found by go test -list):
   TestAbuse_OversizeOutput_PlainASCII

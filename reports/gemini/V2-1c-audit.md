@@ -1,7 +1,6 @@
 Task: V2-1c-AUDIT, independent read-only audit of slice V2-1c (ADR-0022 node API, coordinator, config and docs)
 Branch: agent/gemini/V2-1c-audit (from origin/agent/claude/V2-1c 20ce610)
 Work tip (last commit before this report): 20ce610
-Date: 2026-11-21
 
 # V2-1c audit report
 

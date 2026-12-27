@@ -1,7 +1,7 @@
 # ADR 0008: Dispatch Transport Queue Interface and Delivery Semantics
 
 ## Status
-Accepted (2026-10-20)
+Accepted
 
 ## Context
 In MiniCloud V1, job submissions are stored in durable repository state and dispatched to workers via HTTP polling. Originally, the coordinator claimed work directly through repository queries (`ListQueuedJobs`), tightly coupling job persistence with dispatch signaling.
@@ -70,5 +70,5 @@ As planned in ADR 0004 (Version Boundaries) and ADR 0006 (Redis Streams Dispatch
 - *Ack Immediately on Claim:* Rejected because if a worker crashes before completing the attempt, the queue signal is lost permanently without manual reconciler recovery. Deferring Ack to result commit aligns with at-least-once execution.
 - *Mutator Method (`SetQueue`):* Rejected in favor of constructor injection (`NewServiceWithQueue`) to maintain immutable service dependencies and avoid concurrency hazards. (constructor since removed in slice 4a)
 
-## Implementation note (2026-11-15, PV-01)
+## Implementation note (PV-01)
 This ADR is kept as the historical record of the queue-driven design. The production dispatch path no longer uses it: PostgreSQL mode bypassed the queue from Phase 3 ([ADR 0011](0011-postgres-dispatch-and-recovery.md), `fifo_pull` through the repository), memory mode was rewired to `repo.DispatchNextJob` in slice 4a, and the default `round_robin` policy runs through the repository assignment code of [ADR 0017](0017-assignment-round-robin.md). In V1.0.0 no production package imports `internal/queue` (confirmed by code reading). The queue interface remains the candidate seam for the V2-4 Redis Streams evaluation ([ADR 0006](0006-redis-streams-dispatch-evaluation-in-v2.md)); that evaluation decides whether it is kept, changed or removed.

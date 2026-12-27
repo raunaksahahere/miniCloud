@@ -1,7 +1,6 @@
 Task: FLAKY-1
 Branch: agent/claude/FLAKY-1
 Work tip (last commit before this report): 2e2a345
-Date: 2026-12-01
 
 # Report FLAKY-1: INV-6 test failure, cause and fix
 
@@ -73,9 +72,9 @@ sys	0m4.915s
 4. Mutation (throwaway worktree `~/mc-mut-claude`, removed afterwards): the revoke branch in `internal/storage/inmemory_assignment.go` made unreachable with `if false && ...`.
 Broken:
 ```
-2026/12/01 18:49:16 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/12/01 18:49:16 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/12/01 18:49:16 INFO job submitted and queued job_id=job_1_f3cef32afb79 task_type=echo state=QUEUED max_attempts=3
+18:49:16 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+18:49:16 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
+18:49:16 INFO job submitted and queued job_id=job_1_f3cef32afb79 task_type=echo state=QUEUED max_attempts=3
 --- FAIL: TestCoordinator_AssignmentLoop_RevokesWithinOneInterval_EndToEnd (0.10s)
     assignment_loop_test.go:200: first pass after the expiry: lapsed=0, want 1 (INV-6: revoke within one pass)
 FAIL

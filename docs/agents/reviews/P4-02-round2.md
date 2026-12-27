@@ -79,15 +79,15 @@ Matches the expected figure. `make test-db` not run (instruction); the 70/0/0 fi
 
 | ID | Severity | Location | Label | Summary |
 |---|---|---|---|---|
-| R8-01 | minor | `docs/PROJECT_STATE.md` section 8 | executed | "Last Verified Commands" block dated 2026-10-28 shows `make test-db` PASS 70 as if run; the handoff says it was skipped; the per-package race list is the unchanged 2026-10-26 P4-01 output |
+| R8-01 | minor | `docs/PROJECT_STATE.md` section 8 | executed | "Last Verified Commands" block shows `make test-db` PASS 70 as if run; the handoff says it was skipped; the per-package race list is the unchanged P4-01 output |
 | R8-02 | minor | `PROJECT_STATE.md:193`, `:204` (4c exit), `:208`, `:211`; `roadmap.md:60`, `:65` | executed | Split residue in lines I did not list in R7-03: 4b still owes the startup grace mutation proof and the roadmap's 4b bullet owns the 30 s grace periods; 4d still "implements" backoff and jitter distribution |
 | R8-03 | minor | `docs/agents/handoffs/P4-02.md` ("Known gaps", "Open questions"); `TASKS.md:57-60` | executed, inferred | Open items not recorded; `roadmap.md` edit rests on "owner decision 2" that I cannot verify and is not in the owned files |
 | R8-04 | minor | `docs/agents/handoffs/P4-00.md:219`, `:220`, `:221`, `:241` | executed | "(planned test)" on tests that exist (my round-1 R7-11 list missed them) |
 | R8-05 | nit | `P4-02.md` ("Branch / last commit", scan line, "Attacks tried") | executed | Hash is not the tip; exclusion removes live `TASKS.md`; "legacy taxonomy names" check has no command |
 
 ### R8-01 (minor) Section 8 of PROJECT_STATE mixes runs and shows an unrun command
-- Evidence: [diff-state]: only the date, the `make test-docs` time (0.354s -> 0.596s), the race command line, the count line and the new `make test-db` lines changed; the package timings (integration 8.611s etc.) are the 2026-10-26 output. `P4-02.md` "Commands run" says `make test-db: skipped`. AGENTS.md section 3 rule 5. I asked for the 70/0/0 line in round 1 without saying it must be labelled as carried over; the wording below fixes both.
-- Exact replacement, the date line: `- **Date:** 2026-10-28 (go version, gofmt, go vet, make test-docs and the final count line from the P4-02 tree; per-package race timings are the 2026-10-26 P4-01 output; make test-db was not run in P4-02)`.
+- Evidence: [diff-state]: only the date, the `make test-docs` time (0.354s -> 0.596s), the race command line, the count line and the new `make test-db` lines changed; the package timings (integration 8.611s etc.) are the output. `P4-02.md` "Commands run" says `make test-db: skipped`. AGENTS.md section 3 rule 5. I asked for the 70/0/0 line in round 1 without saying it must be labelled as carried over; the wording below fixes both.
+- Exact replacement, the date line: `- **Date:** (go version, gofmt, go vet, make test-docs and the final count line from the P4-02 tree; per-package race timings are the P4-01 output; make test-db was not run in P4-02)`.
 - Exact replacement, the last two lines of the block (`$ make test-db` and its result): `$ make test-db` then `(not run in P4-02; PASS: 70, SKIP: 0, FAIL: 0 is the slice 4a audit figure at 8183a59, code unchanged)`.
 - If the `0.596s` figure is not from a saved output, replace the line `ok  	github.com/BlaZe08-Dev/Minicloud/tests/docs	0.596s` by `ok  	github.com/BlaZe08-Dev/Minicloud/tests/docs` (the handoff already does this).
 

@@ -1,7 +1,6 @@
 Task: P4-08d fix round 1 (orchestrator prompt /tmp/p4-08d-fix1-prompt.txt, after the independent audit)
 Branch: agent/claude/P4-08d
 Work tip (last commit before this report): bbe8c50
-Date: 2026-11-01
 
 ## Status per finding
 - F-R1 (major): FIXED. The pending grace now ends after a cap on the repository clock. Executed: `TestCoordinator_AssignmentLoop_PendingGraceEndsAtCap` (control, never-ticked, failed-sweep modes; three counted lapses, then the fallback claim by a second worker).

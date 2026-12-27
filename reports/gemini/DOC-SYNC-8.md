@@ -1,7 +1,6 @@
 Task: DOC-SYNC-8
 Branch: agent/gemini/DOC-SYNC-8
 Work tip (last commit before this report): 813d6ab2cea2c1e686af90692b9571028cc3ea42
-Date: 2026-12-03
 
 # Handoff DOC-SYNC-8
 
@@ -16,10 +15,10 @@ Branch / last commit: `agent/gemini/DOC-SYNC-8` / `813d6ab2cea2c1e686af90692b957
   - DA2-14: cross-referenced section 1's C3/OD-27 request body rules in section 7 (`Node Routes`).
 - `docs/adr/0004-version-boundaries-and-compatibility.md` (status lines only, DA2-37): marked C1 (`6dd1cc8`), C3 (`9d62e3e`), and C3b (`3434d1d`) amendments as `Accepted` and removed `[Proposed until merged]`.
 - `docs/security/findings.md` (DA2-35, DA2-36): dropped `[Proposed until merged]` on `SEC-038` and `SEC-039` (citing `9d62e3e`) and `SEC-071` (citing `3434d1d`); replaced stale `internal/api/handlers.go:251` in `SEC-069` with `internal/api/handlers.go` func `HandleListAttempts`.
-- `docs/post-v1/OPEN_DECISIONS.md` (DA2-29 + V2-3 owner answers): recorded 2026-12-03 owner answers for `OD-21`, `OD-22`, and `OD-24`; added `Implemented by C3 (9d62e3e); invalid UTF-8 on submit by C3b (3434d1d)` to `OD-27` (leaving "By slice" unchanged).
+- `docs/post-v1/OPEN_DECISIONS.md` (DA2-29 + V2-3 owner answers): recorded owner answers for `OD-21`, `OD-22`, and `OD-24`; added `Implemented by C3 (9d62e3e); invalid UTF-8 on submit by C3b (3434d1d)` to `OD-27` (leaving "By slice" unchanged).
 - `docs/agents/TASKS.md`: moved `DOC-SYNC-7` (`f8d96c2`), `C3` (`9d62e3e`, audit `c844a4b`), and `C3b` (`3434d1d`, audit `0d78974`, noting the owner-approved abuse-test scope extension for `TestAbuse_WorkerResult_InvalidUTF8ViaBuiltinEcho`) to Done; removed the old `C3` entry under "Not started, not approved"; set Active to `DOC-SYNC-8` and `GATE-2`; added `V2-3 ADR` under "Not started, not approved".
 - `docs/PROJECT_STATE.md` (sections 0 and 1): updated current tasks (`DOC-SYNC-8` and `GATE-2`), merged-since-`v1.2.0` list (`DOC-SYNC-7`, `C3`, `C3b`), new first baseline (`0d78974`, `make gate` `601/144/0`, `make test-db` `227/0/0`, `make test-security` `84/0/0`), and next milestone (`V2-3`).
-- `docs/roadmap.md` and `docs/post-v1/ROADMAP.md` (DA2-21, DA2-24 + V2-3): updated V2 gate row to show `C1` (`6dd1cc8`), `C3` (`9d62e3e`), and `C3b` (`3434d1d`) done; updated `V2-3` row to note owner inputs (`OD-21`, `OD-22`, `OD-24`) answered 2026-12-03 and ADR next.
+- `docs/roadmap.md` and `docs/post-v1/ROADMAP.md` (DA2-21, DA2-24 + V2-3): updated V2 gate row to show `C1` (`6dd1cc8`), `C3` (`9d62e3e`), and `C3b` (`3434d1d`) done; updated `V2-3` row to note owner inputs (`OD-21`, `OD-22`, `OD-24`) answered and ADR next.
 
 ## Design decisions and deviations from the design doc (with reasons)
 
@@ -54,7 +53,7 @@ None (docs-only task).
 {"heartbeat_interval_seconds":2,"status":"REGISTERED"}
 
 === GET /v1/workers ===
-{"workers":[{"id":"worker-1","version":"v0.1.0","status":"HEALTHY","total_slots":4,"available_slots":4,"supported_tasks":["echo","sleep","sha256_loop"],"last_heartbeat_at":"2026-12-02T19:52:01.063474476Z","registered_at":"2026-12-02T19:52:01.063474476Z","executes_concurrently":true,"node_id":null}]}
+{"workers":[{"id":"worker-1","version":"v0.1.0","status":"HEALTHY","total_slots":4,"available_slots":4,"supported_tasks":["echo","sleep","sha256_loop"],"last_heartbeat_at":"19:52:01.063474476Z","registered_at":"19:52:01.063474476Z","executes_concurrently":true,"node_id":null}]}
 ```
 
 ## Commands run + real output

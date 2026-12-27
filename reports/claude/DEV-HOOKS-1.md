@@ -1,7 +1,6 @@
 Task: DEV-HOOKS-1 (Claude Code hooks and make gate)
 Branch: agent/claude/setup-hooks
 Work tip (last commit before this report): 5b9d462
-Date: 2026-11-24
 
 Results (all executed in this session):
 - Stop hook hash: `.gate.hash` (gitignored) holds sha256 of `git diff HEAD -- '*.go'` plus untracked .go names and contents. Run 1 (new state) ran the gate, passed in 49s and wrote the hash; run 2 (unchanged) skipped in 0s; run 3 (content changed) re-ran, 49s. The hash is stored only after a PASS, so an unchanged but failing tree is re-gated rather than let through.

@@ -276,7 +276,7 @@ func TestAbuse_WorkerResult_RejectedResultBecomesFailedJob(t *testing.T) {
 
 // TestAbuse_WorkerResult_InvalidUTF8ViaBuiltinEcho was case 2 with the built-in echo: a payload
 // holding raw invalid UTF-8 was accepted and echo returned it as is. Since C3b (owner decision
-// 2026-12-03, SEC-071) POST /v1/jobs rejects invalid UTF-8 anywhere in the body, so that route into a
+// SEC-071) POST /v1/jobs rejects invalid UTF-8 anywhere in the body, so that route into a
 // worker is closed: the submit is 400 MALFORMED_JSON and no job is queued. Output replacement itself
 // stays covered by TestAbuse_WorkerResult_InvalidUTF8InOutput, which uses a test task.
 func TestAbuse_WorkerResult_InvalidUTF8ViaBuiltinEcho(t *testing.T) {

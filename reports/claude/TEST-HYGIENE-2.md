@@ -1,7 +1,6 @@
 Task: TEST-HYGIENE-2
 Branch: agent/claude/TEST-HYGIENE-2
 Work tip (last commit before this report): f00c98f
-Date: 2026-12-08
 
 # Handoff TEST-HYGIENE-2
 

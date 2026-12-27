@@ -574,7 +574,7 @@ Forward-only (`ADR-0010`). Adds `audit_events` (`id BIGSERIAL PRIMARY KEY`, `at 
 
 ## 17. Migration `000018_jobs_owner_list_index.sql` (V4-S1)
 
-Forward-only (`ADR-0010`). Adds two partial indexes on `jobs`, both `WHERE owner_client_id IS NOT NULL`, for `GET /v1/jobs` ([protocol.md](protocol.md) Section 3.8). Decision: owner, 2026-12-24.
+Forward-only (`ADR-0010`). Adds two partial indexes on `jobs`, both `WHERE owner_client_id IS NOT NULL`, for `GET /v1/jobs` ([protocol.md](protocol.md) Section 3.8). Decision: owner.
 
 - **`idx_jobs_owner_created`** `(owner_client_id, created_at DESC, id DESC)`: the plain list.
 - **`idx_jobs_owner_state_created`** `(owner_client_id, state, created_at DESC, id DESC)`: the list with `state`.

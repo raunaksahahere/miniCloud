@@ -3,7 +3,7 @@ package api_test
 // C3-PROBE: characterization of request JSON decoding on the seven decode paths, the "before"
 // baseline for OD-27 (SEC-038, SEC-039). Every row pins today's behaviour and does not judge it.
 // Rows whose name starts with OD27_ are the ones OD-27 decides to change (reject trailing JSON
-// values and duplicate keys). C3 flipped exactly those plus, per the owner's 2026-12-02 answers,
+// values and duplicate keys). C3 flipped exactly those plus, per the owner's answers,
 // duplicate_key_case_variant and oversized_trailing_whitespace on every path (36 rows, all now
 // 400 MALFORMED_JSON); every other row still pins the pre-C3 behaviour.
 
@@ -382,7 +382,7 @@ var characterizationWant = map[string]string{
 	"HandleSubmitJob_POST_v1_jobs/duplicate_key_case_variant": "400 MALFORMED_JSON | no job",
 	"HandleSubmitJob_POST_v1_jobs/unknown_field":              "201  | task_type=\"echo\" payload={\"message\":\"hi\"} timeout_seconds=30 max_attempts=3",
 	"HandleSubmitJob_POST_v1_jobs/case_different_key":         "201  | task_type=\"echo\" payload={\"message\":\"hi\"} timeout_seconds=30 max_attempts=3",
-	// C3b (owner decision 2026-12-03): was 201 with the byte stored and echoed raw; submit now rejects it.
+	// C3b (owner decision): was 201 with the byte stored and echoed raw; submit now rejects it.
 	"HandleSubmitJob_POST_v1_jobs/invalid_utf8_in_string":                                         "400 MALFORMED_JSON | no job",
 	"HandleSubmitJob_POST_v1_jobs/C3b_invalid_utf8_in_task_type":                                  "400 MALFORMED_JSON | no job",
 	"HandleSubmitJob_POST_v1_jobs/C3b_invalid_utf8_in_unknown_field":                              "400 MALFORMED_JSON | no job",

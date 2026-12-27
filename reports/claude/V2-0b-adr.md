@@ -1,7 +1,6 @@
 Task: V2-0b Stage A (ADR-0020, docs only)
 Branch: agent/claude/V2-0b
 Work tip (last commit before this report): 647568d
-Date: 2026-11-19
 
 ## Final message
 

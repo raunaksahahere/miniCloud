@@ -1,7 +1,6 @@
 Task: REL-7-audit (audit the v1.4.0 release preparation before the owner tags)
 Branch: agent/gemini/REL-7-audit
 Work tip (last commit before this report): e0a2fe9
-Date: 2026-12-08
 
 # Review REL-7: Independent Audit of v1.4.0 Release Preparation
 
@@ -69,7 +68,7 @@ Date: 2026-12-08
      - v1.4.0: `HTTP 409`, `{"error":{"code":"DECLINE_NOT_ALLOWED","message":"decline not allowed: the job has no memory demand or the attempt has no node"}}`
      - v1.3.0: `HTTP 404`, `404 page not found`
   7. `v1.4.0` coordinator on schema 8 (after `v1.3.0` `migrate` printed `Successfully applied 8 migration(s).`):
-     - `v1.4.0 coordinator exit code: 1`, `{"time":"2026-12-08T14:44:03.596804176+05:30","level":"ERROR","msg":"database schema is behind required version","current":8,"required":11}`
+     - `v1.4.0 coordinator exit code: 1`, `{"time":"14:44:03.596804176+05:30","level":"ERROR","msg":"database schema is behind required version","current":8,"required":11}`
   8. `v1.3.0` `migrate`, `coordinator`, and `worker` on schema 11 (after `v1.4.0` `migrate` printed `Successfully applied 3 migration(s).`):
      - `v1.3.0` `migrate`: `Database is already up to date. 0 migrations applied.`
      - `v1.3.0` echo job on schema 11: `"state":"SUCCEEDED"`, `"output":"{\"echo\":{\"msg\":\"rollback-ok\"}}"`

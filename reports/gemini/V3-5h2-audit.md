@@ -1,7 +1,6 @@
 Task: V3-5h2-audit
 Branch: agent/gemini/V3-5h2-audit
 Work tip (last commit before this report): ab2a18b
-Date: 2026-12-23
 
 V3-5h2-audit is complete on `agent/gemini/V3-5h2-audit` (review in `docs/agents/reviews/V3-5h2-audit.md`).
 

@@ -1,9 +1,9 @@
 # ADR 0021: Benchmark Harness (`cmd/mcbench`)
 
 ## Status
-Accepted (2026-11-20, Stage B of task V2-2, branch `agent/claude/V2-2`). Proposed in Stage A; approved by the orchestrator ("ADR APPROVED") with the decisions below; the record is [`V2-2-orchestrator-decisions.md`](../agents/handoffs/V2-2-orchestrator-decisions.md). Statements labelled **[Proposed]** below became **[Decided, orchestrator 2026-11-20; the owner can overrule]** with this approval, except where a decision below changes them. Builds on [ADR 0017](0017-assignment-round-robin.md), [ADR 0019](0019-worker-concurrency-semantics.md) and [ADR 0020](0020-round-robin-real-slots.md). Version gate: V2, slice V2-2, before V2-3.
+Accepted (Stage B of task V2-2, branch `agent/claude/V2-2`). Proposed in Stage A; approved by the orchestrator ("ADR APPROVED") with the decisions below; the record is [`V2-2-orchestrator-decisions.md`](../agents/handoffs/V2-2-orchestrator-decisions.md). Statements labelled **[Proposed]** below became **[Decided, orchestrator; the owner can overrule]** with this approval, except where a decision below changes them. Builds on [ADR 0017](0017-assignment-round-robin.md), [ADR 0019](0019-worker-concurrency-semantics.md) and [ADR 0020](0020-round-robin-real-slots.md). Version gate: V2, slice V2-2, before V2-3.
 
-**Decided (orchestrator, 2026-11-20; the owner can overrule):**
+**Decided (orchestrator; the owner can overrule):**
 - Q1: both modes; `-start` is on by default; `mcbench` never runs migrations and stops with a clear message on an unmigrated database.
 - Q2: the pgx driver already in go.mod for one read-only `SHOW server_version` over the same database URL; no docker exec, no psql. "Stdlib only" in section 1 reads "stdlib plus the pgx dependency already in go.mod".
 - Q3: S3 uses the attempt fields `started_at` and `finished_at` (checked in a real run, see the V2-2 handoff); duration = `finished_at` minus `started_at`, labelled "claim to commit, includes result delivery".

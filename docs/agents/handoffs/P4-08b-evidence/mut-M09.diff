@@ -1,5 +1,5 @@
---- /home/blazeee/MiniCloud-claude/internal/storage/inmemory_assignment.go	2026-10-31 14:19:52.167933830 +0530
-+++ -	2026-10-31 14:19:52.557358694 +0530
+--- /home/blazeee/MiniCloud-claude/internal/storage/inmemory_assignment.go
++++ -
 @@ -146,6 +146,7 @@
  		if j.AssignmentExpiresAt != nil && !j.AssignmentExpiresAt.After(now) {
  			j.ClearAssignment()

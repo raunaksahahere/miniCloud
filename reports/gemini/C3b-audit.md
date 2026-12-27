@@ -1,7 +1,6 @@
 Task: C3b-audit
 Branch: agent/gemini/C3b-audit
 Work tip (last commit before this report): 739d9d0
-Date: 2026-12-03
 
 # Review C3b
 Commit reviewed: `739d9d0` (`origin/agent/claude/C3b`, base `c844a4b`)
@@ -11,8 +10,8 @@ Verdict: APPROVE
 
 1. **Rule width (read only):**
    - `AGENTS.md` (line 64):
-     > Exception (owner decision 2026-12-03, ADR-0004 amendment): `POST /v1/jobs` may reject a body containing invalid UTF-8 (which RFC 8259 does not allow), only with an ADR record and a CHANGELOG "Behaviour change" entry; other endpoints keep replacing invalid UTF-8 with U+FFFD.
-   - `docs/adr/0004-version-boundaries-and-compatibility.md` (Amendment 2026-12-03):
+     > Exception (owner decision, ADR-0004 amendment): `POST /v1/jobs` may reject a body containing invalid UTF-8 (which RFC 8259 does not allow), only with an ADR record and a CHANGELOG "Behaviour change" entry; other endpoints keep replacing invalid UTF-8 with U+FFFD.
+   - `docs/adr/0004-version-boundaries-and-compatibility.md` (Amendment):
      > **Exception to section 2, item 1:** `POST /v1/jobs` may reject a body containing invalid UTF-8, only with an ADR record and a CHANGELOG "Behaviour change" entry. No other request that is valid today may start failing; `TestAPI_JSONDecodeCharacterization` keeps the other six paths' invalid-UTF-8 rows unchanged.
    - Both cover only `POST /v1/jobs`, only invalid UTF-8, require an ADR record and a CHANGELOG "Behaviour change" entry, and keep U+FFFD replacement on the other six decode paths and worker result output.
 

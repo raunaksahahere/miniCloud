@@ -12,12 +12,12 @@ go test -count=1 -p 1 -v -run '<18 P4-08f tests>/postgres' ./tests/faultinject/ 
     assignment_test.go:335: 20 concurrent rounds on postgres: claim won 12, cancel won 8
 --- PASS: TestFault_CancelRacesAccept (1.22s)
     --- PASS: TestFault_CancelRacesAccept/postgres (1.22s)
-    assignment_test.go:363: keepalive poll of w1 = 200 {"assignment":{"job_id":"job_28_8498d1327719","attempt_id":"att_job_28_8498d1327719_1","attempt_no":1,"lease_token":"HnpdCpVQzGsRFCXP1zqUKxrVxXv_8g-cg8dGgu_a9WM","task_type":"echo","payload":{"message":"x"},"timeout_seconds":60,"lease_expires_at":"2026-11-14T04:23:30.130906+05:30","lease_duration_seconds":30,"policy":"round_robin"}}, want 204
+    assignment_test.go:363: keepalive poll of w1 = 200 {"assignment":{"job_id":"job_28_8498d1327719","attempt_id":"att_job_28_8498d1327719_1","attempt_no":1,"lease_token":"HnpdCpVQzGsRFCXP1zqUKxrVxXv_8g-cg8dGgu_a9WM","task_type":"echo","payload":{"message":"x"},"timeout_seconds":60,"lease_expires_at":"04:23:30.130906+05:30","lease_duration_seconds":30,"policy":"round_robin"}}, want 204
 --- FAIL: TestFault_AssignmentLapseLoop_BoundedByLimit (0.39s)
     --- FAIL: TestFault_AssignmentLapseLoop_BoundedByLimit/postgres (0.39s)
 --- PASS: TestFault_DatabaseOutage_DuringPass (0.41s)
     --- PASS: TestFault_DatabaseOutage_DuringPass/postgres (0.41s)
-    assignment_test.go:462: late poll = 200 {"assignment":{"job_id":"job_30_19ae1a0e0ea0","attempt_id":"att_job_30_19ae1a0e0ea0_1","attempt_no":1,"lease_token":"kEvH4lXz2Mr3qE1iRYsYSmGj6Lp010Orq3k2eAxA2JQ","task_type":"echo","payload":{"message":"x"},"timeout_seconds":60,"lease_expires_at":"2026-11-14T04:23:30.910385+05:30","lease_duration_seconds":30,"policy":"round_robin"}}, want 204
+    assignment_test.go:462: late poll = 200 {"assignment":{"job_id":"job_30_19ae1a0e0ea0","attempt_id":"att_job_30_19ae1a0e0ea0_1","attempt_no":1,"lease_token":"kEvH4lXz2Mr3qE1iRYsYSmGj6Lp010Orq3k2eAxA2JQ","task_type":"echo","payload":{"message":"x"},"timeout_seconds":60,"lease_expires_at":"04:23:30.910385+05:30","lease_duration_seconds":30,"policy":"round_robin"}}, want 204
 --- FAIL: TestFault_PollRoundTripBeyondWindow (0.36s)
     --- FAIL: TestFault_PollRoundTripBeyondWindow/postgres (0.36s)
 --- PASS: TestFault_RestartThenPoll_NoAgeClaim (0.40s)

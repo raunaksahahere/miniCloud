@@ -1,7 +1,6 @@
 Task: V2-3h-measure
 Branch: agent/gemini/V2-3h-measure
 Work tip (last commit before this report): bc151ca
-Date: 2026-12-07
 
 # Measurement V2-3h-measure — Does the V2-3g second read need `idx_jobs_dispatch_no_req`?
 

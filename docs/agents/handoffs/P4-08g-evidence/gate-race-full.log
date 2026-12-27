@@ -1,26 +1,26 @@
 === RUN   TestCoordinator_AssignmentLoop_PendingGraceEndsAtCap
-2026/11/14 05:20:25 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:25 INFO job submitted and queued job_id=job_1_51602fa7a66b task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:20:25 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:25 INFO job dispatched to worker job_id=job_1_51602fa7a66b attempt_id=att_1_4b014c0d5580 attempt_no=1 worker_id=w_2 policy=round_robin_fallback fallback_reason=lapses
-2026/11/14 05:20:25 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:25 INFO job submitted and queued job_id=job_2_5c648cd51a8a task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:20:25 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:25 INFO job dispatched to worker job_id=job_2_5c648cd51a8a attempt_id=att_1_6a29711fe4e7 attempt_no=1 worker_id=w_2 policy=round_robin_fallback fallback_reason=lapses
-2026/11/14 05:20:25 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:25 INFO job submitted and queued job_id=job_3_66ff2a9392cd task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:20:25 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:25 INFO job dispatched to worker job_id=job_3_66ff2a9392cd attempt_id=att_1_42f4da638f79 attempt_no=1 worker_id=w_2 policy=round_robin_fallback fallback_reason=lapses
+05:20:25 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:25 INFO job submitted and queued job_id=job_1_51602fa7a66b task_type=echo state=QUEUED max_attempts=3
+05:20:25 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:25 INFO job dispatched to worker job_id=job_1_51602fa7a66b attempt_id=att_1_4b014c0d5580 attempt_no=1 worker_id=w_2 policy=round_robin_fallback fallback_reason=lapses
+05:20:25 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:25 INFO job submitted and queued job_id=job_2_5c648cd51a8a task_type=echo state=QUEUED max_attempts=3
+05:20:25 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:25 INFO job dispatched to worker job_id=job_2_5c648cd51a8a attempt_id=att_1_6a29711fe4e7 attempt_no=1 worker_id=w_2 policy=round_robin_fallback fallback_reason=lapses
+05:20:25 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:25 INFO job submitted and queued job_id=job_3_66ff2a9392cd task_type=echo state=QUEUED max_attempts=3
+05:20:25 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:25 INFO job dispatched to worker job_id=job_3_66ff2a9392cd attempt_id=att_1_42f4da638f79 attempt_no=1 worker_id=w_2 policy=round_robin_fallback fallback_reason=lapses
 --- PASS: TestCoordinator_AssignmentLoop_PendingGraceEndsAtCap (0.00s)
 === RUN   TestCoordinator_AssignmentLoop_FailedSweepMarksGracePending
 --- PASS: TestCoordinator_AssignmentLoop_FailedSweepMarksGracePending (0.00s)
 === RUN   TestCoordinator_AssignmentLoop_SubmitBurstAddsOneRound
-2026/11/14 05:20:25 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:25 INFO job submitted and queued job_id=job_4_bc50767141b2 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:20:25 INFO job submitted and queued job_id=job_5_cfbd561845d7 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:20:25 INFO job submitted and queued job_id=job_6_44c7448cf3b7 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:20:25 INFO job submitted and queued job_id=job_7_ef9e644e2589 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:20:25 INFO job submitted and queued job_id=job_8_b7f1f15d8459 task_type=echo state=QUEUED max_attempts=3
+05:20:25 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:25 INFO job submitted and queued job_id=job_4_bc50767141b2 task_type=echo state=QUEUED max_attempts=3
+05:20:25 INFO job submitted and queued job_id=job_5_cfbd561845d7 task_type=echo state=QUEUED max_attempts=3
+05:20:25 INFO job submitted and queued job_id=job_6_44c7448cf3b7 task_type=echo state=QUEUED max_attempts=3
+05:20:25 INFO job submitted and queued job_id=job_7_ef9e644e2589 task_type=echo state=QUEUED max_attempts=3
+05:20:25 INFO job submitted and queued job_id=job_8_b7f1f15d8459 task_type=echo state=QUEUED max_attempts=3
 --- PASS: TestCoordinator_AssignmentLoop_SubmitBurstAddsOneRound (0.20s)
 === RUN   TestCoordinator_AssignmentLoop_StaleHeartbeatWindowIsOneMinute
 --- PASS: TestCoordinator_AssignmentLoop_StaleHeartbeatWindowIsOneMinute (0.00s)
@@ -586,101 +586,101 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/coordinator	6.809s
 PASS
 ok  	github.com/BlaZe08-Dev/Minicloud/internal/storage	3.735s
 === RUN   TestPoll_AgeArm_AfterRestart_RefreshesFirst
-2026/11/14 05:20:38 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:38 INFO job submitted and queued job_id=job_1_55675bbfcd63 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:20:38 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:38 INFO job dispatched to worker job_id=job_1_55675bbfcd63 attempt_id=att_job_1_55675bbfcd63_1 attempt_no=1 worker_id=w_1 policy=round_robin fallback_reason=""
+05:20:38 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:38 INFO job submitted and queued job_id=job_1_55675bbfcd63 task_type=echo state=QUEUED max_attempts=3
+05:20:38 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:38 INFO job dispatched to worker job_id=job_1_55675bbfcd63 attempt_id=att_job_1_55675bbfcd63_1 attempt_no=1 worker_id=w_1 policy=round_robin fallback_reason=""
 --- PASS: TestPoll_AgeArm_AfterRestart_RefreshesFirst (0.55s)
 === RUN   TestPoll_AgeArm_AfterOutage_RefreshesFirst
-2026/11/14 05:20:38 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:38 INFO job submitted and queued job_id=job_2_723f2c8dff44 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:20:38 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:38 INFO job dispatched to worker job_id=job_2_723f2c8dff44 attempt_id=att_job_2_723f2c8dff44_1 attempt_no=1 worker_id=w_1 policy=round_robin fallback_reason=""
+05:20:38 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:38 INFO job submitted and queued job_id=job_2_723f2c8dff44 task_type=echo state=QUEUED max_attempts=3
+05:20:38 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:38 INFO job dispatched to worker job_id=job_2_723f2c8dff44 attempt_id=att_job_2_723f2c8dff44_1 attempt_no=1 worker_id=w_1 policy=round_robin fallback_reason=""
 --- PASS: TestPoll_AgeArm_AfterOutage_RefreshesFirst (0.47s)
 === RUN   TestPoll_RateLimitedPoll_NoAgeClaim
-2026/11/14 05:20:39 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:39 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:39 INFO job submitted and queued job_id=job_3_ff10ea04323b task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:20:39 INFO job submitted and queued job_id=job_4_e4c4fe836e10 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:20:39 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:39 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:39 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:39 INFO job dispatched to worker job_id=job_3_ff10ea04323b attempt_id=att_job_3_ff10ea04323b_1 attempt_no=1 worker_id=w_1 policy=round_robin_fallback fallback_reason=age
-2026/11/14 05:20:39 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:39 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:39 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:39 INFO job submitted and queued job_id=job_3_ff10ea04323b task_type=echo state=QUEUED max_attempts=3
+05:20:39 INFO job submitted and queued job_id=job_4_e4c4fe836e10 task_type=echo state=QUEUED max_attempts=3
+05:20:39 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:39 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:39 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:39 INFO job dispatched to worker job_id=job_3_ff10ea04323b attempt_id=att_job_3_ff10ea04323b_1 attempt_no=1 worker_id=w_1 policy=round_robin_fallback fallback_reason=age
+05:20:39 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
 --- PASS: TestPoll_RateLimitedPoll_NoAgeClaim (0.48s)
 === RUN   TestPoll_FirstPollAfterOutage_AttemptsAndCloses
-2026/11/14 05:20:39 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:39 INFO job submitted and queued job_id=job_5_a6dcfd7876a6 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:20:39 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:39 INFO job dispatched to worker job_id=job_5_a6dcfd7876a6 attempt_id=att_job_5_a6dcfd7876a6_1 attempt_no=1 worker_id=w_1 policy=round_robin fallback_reason=""
+05:20:39 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:39 INFO job submitted and queued job_id=job_5_a6dcfd7876a6 task_type=echo state=QUEUED max_attempts=3
+05:20:39 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:39 INFO job dispatched to worker job_id=job_5_a6dcfd7876a6 attempt_id=att_job_5_a6dcfd7876a6_1 attempt_no=1 worker_id=w_1 policy=round_robin fallback_reason=""
 --- PASS: TestPoll_FirstPollAfterOutage_AttemptsAndCloses (0.47s)
 === RUN   TestFault_AssignmentPassStalled_JobRunsWithinBound
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 INFO job submitted and queued job_id=job_6_a3e9217f10ae task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/14 05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:20:40 INFO job dispatched to worker job_id=job_6_a3e9217f10ae attempt_id=att_job_6_a3e9217f10ae_1 attempt_no=1 worker_id=w_1 policy=round_robin_fallback fallback_reason=age
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 INFO job submitted and queued job_id=job_6_a3e9217f10ae task_type=echo state=QUEUED max_attempts=3
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:20:40 INFO job dispatched to worker job_id=job_6_a3e9217f10ae attempt_id=att_job_6_a3e9217f10ae_1 attempt_no=1 worker_id=w_1 policy=round_robin_fallback fallback_reason=age
 --- PASS: TestFault_AssignmentPassStalled_JobRunsWithinBound (0.84s)
 === RUN   TestPoll_RefreshThreshold_TwiceInterval
-2026/11/14 05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+05:20:40 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
 --- PASS: TestPoll_RefreshThreshold_TwiceInterval (0.44s)
 === RUN   TestConformance_Assign_CreatesNoAttempt
 --- PASS: TestConformance_Assign_CreatesNoAttempt (0.42s)
@@ -1173,84 +1173,84 @@ PASS
 ok  	github.com/BlaZe08-Dev/Minicloud/internal/storage/postgres	115.678s
 ?   	github.com/BlaZe08-Dev/Minicloud/internal/storage/storagetest	[no test files]
 === RUN   TestMain_BackgroundLoops_ReapAbandonedAttempt
-2026/11/14 05:22:34 INFO dispatch policy configured policy=fifo_pull assignment_accept_window=5s assignment_interval=1s assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
-2026/11/14 05:22:34 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/11/14 05:22:34 INFO job submitted and queued job_id=job_1_eb774bec38d3 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:34 INFO job dispatched to worker job_id=job_1_eb774bec38d3 attempt_id=att_1_ce5f4dd885a9 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:34 INFO lease sweeper closed an expired attempt job_id=job_1_eb774bec38d3 attempt_id=att_1_ce5f4dd885a9 attempt_state=LOST job_state=RETRYING
+05:22:34 INFO dispatch policy configured policy=fifo_pull assignment_accept_window=5s assignment_interval=1s assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
+05:22:34 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+05:22:34 INFO job submitted and queued job_id=job_1_eb774bec38d3 task_type=echo state=QUEUED max_attempts=3
+05:22:34 INFO job dispatched to worker job_id=job_1_eb774bec38d3 attempt_id=att_1_ce5f4dd885a9 attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:34 INFO lease sweeper closed an expired attempt job_id=job_1_eb774bec38d3 attempt_id=att_1_ce5f4dd885a9 attempt_state=LOST job_state=RETRYING
 --- PASS: TestMain_BackgroundLoops_ReapAbandonedAttempt (0.04s)
 === RUN   TestMain_BackgroundLoops_StartupGraceFromConfig
-2026/11/14 05:22:34 INFO dispatch policy configured policy=fifo_pull assignment_accept_window=5s assignment_interval=1s assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
-2026/11/14 05:22:34 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/11/14 05:22:34 INFO job submitted and queued job_id=job_2_4fa45be1579f task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:34 INFO job dispatched to worker job_id=job_2_4fa45be1579f attempt_id=att_1_08c3118d76ca attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/14 05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO dispatch policy configured policy=fifo_pull assignment_accept_window=5s assignment_interval=1s assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
+05:22:34 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+05:22:34 INFO job submitted and queued job_id=job_2_4fa45be1579f task_type=echo state=QUEUED max_attempts=3
+05:22:34 INFO job dispatched to worker job_id=job_2_4fa45be1579f attempt_id=att_1_08c3118d76ca attempt_no=1 worker_id=w1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
+05:22:34 INFO lease sweeper: expired attempts held back by grace suppressed=1
 --- PASS: TestMain_BackgroundLoops_StartupGraceFromConfig (0.30s)
 === RUN   TestMain_BackgroundLoops_StopWaitsForLoops
-2026/11/14 05:22:34 INFO dispatch policy configured policy=fifo_pull assignment_accept_window=5s assignment_interval=1s assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
-2026/11/14 05:22:34 WARN lease sweeper opened an outage grace window: reaping suppressed until=2026-11-13T23:52:34.775Z window=0s
+05:22:34 INFO dispatch policy configured policy=fifo_pull assignment_accept_window=5s assignment_interval=1s assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
+05:22:34 WARN lease sweeper opened an outage grace window: reaping suppressed until=23:52:34.775Z window=0s
 --- PASS: TestMain_BackgroundLoops_StopWaitsForLoops (0.16s)
 === RUN   TestMain_BackgroundLoops_ReaperRuns
-2026/11/14 05:22:34 INFO dispatch policy configured policy=fifo_pull assignment_accept_window=5s assignment_interval=1s assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
-2026/11/14 05:22:34 INFO worker registered worker_id=quiet version="" slots=1 supported_tasks=[echo]
-2026/11/14 05:22:34 WARN reaped inactive workers due to heartbeat timeout count=1 worker_ids=[quiet] timeout=30ms
+05:22:34 INFO dispatch policy configured policy=fifo_pull assignment_accept_window=5s assignment_interval=1s assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
+05:22:34 INFO worker registered worker_id=quiet version="" slots=1 supported_tasks=[echo]
+05:22:34 WARN reaped inactive workers due to heartbeat timeout count=1 worker_ids=[quiet] timeout=30ms
 --- PASS: TestMain_BackgroundLoops_ReaperRuns (0.03s)
 === RUN   TestMain_NewMemoryRepository_UsesConfiguredLease
 --- PASS: TestMain_NewMemoryRepository_UsesConfiguredLease (0.00s)
 === RUN   TestMain_ConfigureService_AppliesDefaultMaxAttempts
-2026/11/14 05:22:34 INFO dispatch policy configured policy=fifo_pull assignment_accept_window=5s assignment_interval=1s assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
+05:22:34 INFO dispatch policy configured policy=fifo_pull assignment_accept_window=5s assignment_interval=1s assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
 --- PASS: TestMain_ConfigureService_AppliesDefaultMaxAttempts (0.00s)
 === RUN   TestMain_ConfigureService_AppliesDispatchPolicyAndSettings
 --- PASS: TestMain_ConfigureService_AppliesDispatchPolicyAndSettings (0.00s)
@@ -1469,22 +1469,22 @@ ok  	github.com/BlaZe08-Dev/Minicloud/cmd/migrate	1.022s
 --- PASS: TestPollWork_NullAssignmentRejected (0.00s)
 === RUN   TestWorker_ExecuteAndReport_ReportsFailureClassification
 === RUN   TestWorker_ExecuteAndReport_ReportsFailureClassification/validation_failure_is_PERMANENT
-2026/11/14 05:22:41 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=echo timeout_seconds=3600
-2026/11/14 05:22:41 INFO result successfully committed job_id=job-1 attempt_id=att-1 exit_code=1
+05:22:41 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=echo timeout_seconds=3600
+05:22:41 INFO result successfully committed job_id=job-1 attempt_id=att-1 exit_code=1
 === RUN   TestWorker_ExecuteAndReport_ReportsFailureClassification/task_deadline_is_TRANSIENT
-2026/11/14 05:22:41 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=1
-2026/11/14 05:22:42 INFO result successfully committed job_id=job-1 attempt_id=att-1 exit_code=1
+05:22:41 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=1
+05:22:42 INFO result successfully committed job_id=job-1 attempt_id=att-1 exit_code=1
 === RUN   TestWorker_ExecuteAndReport_ReportsFailureClassification/success_carries_no_classification
-2026/11/14 05:22:42 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
-2026/11/14 05:22:42 INFO result successfully committed job_id=job-1 attempt_id=att-1 exit_code=0
+05:22:42 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
+05:22:42 INFO result successfully committed job_id=job-1 attempt_id=att-1 exit_code=0
 --- PASS: TestWorker_ExecuteAndReport_ReportsFailureClassification (1.02s)
     --- PASS: TestWorker_ExecuteAndReport_ReportsFailureClassification/validation_failure_is_PERMANENT (0.00s)
     --- PASS: TestWorker_ExecuteAndReport_ReportsFailureClassification/task_deadline_is_TRANSIENT (1.01s)
     --- PASS: TestWorker_ExecuteAndReport_ReportsFailureClassification/success_carries_no_classification (0.01s)
 === RUN   TestWorker_CooperativeCancellation_ContextPreemption
-2026/11/14 05:22:42 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
-2026/11/14 05:22:42 INFO cancellation requested by coordinator; cancelling task job_id=job-1 attempt_id=att-1
-2026/11/14 05:22:42 INFO result successfully committed job_id=job-1 attempt_id=att-1 exit_code=1
+05:22:42 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
+05:22:42 INFO cancellation requested by coordinator; cancelling task job_id=job-1 attempt_id=att-1
+05:22:42 INFO result successfully committed job_id=job-1 attempt_id=att-1 exit_code=1
 --- PASS: TestWorker_CooperativeCancellation_ContextPreemption (0.01s)
 === RUN   TestIsNonRetryableReportError
 --- PASS: TestIsNonRetryableReportError (0.00s)
@@ -1501,28 +1501,28 @@ ok  	github.com/BlaZe08-Dev/Minicloud/cmd/migrate	1.022s
     --- PASS: TestAgent_ReportResult_RejectionHandling/409_Conflict_stale_attempt (0.00s)
     --- PASS: TestAgent_ReportResult_RejectionHandling/500_Internal_Server_Error_retryable (0.00s)
 === RUN   TestAgent_Run_WorkerUnhealthy_KeepsPollingAndHeartbeating
-2026/11/14 05:22:42 INFO starting worker agent worker_id=test-worker coordinator_url=http://127.0.0.1:43113 slots=1
-2026/11/14 05:22:42 INFO worker successfully registered with coordinator worker_id=test-worker
-2026/11/14 05:22:42 INFO worker is marked unhealthy by coordinator; waiting for heartbeat to restore health worker_id=test-worker
-2026/11/14 05:22:42 INFO worker is marked unhealthy by coordinator; waiting for heartbeat to restore health worker_id=test-worker
-2026/11/14 05:22:42 INFO worker is marked unhealthy by coordinator; waiting for heartbeat to restore health worker_id=test-worker
-2026/11/14 05:22:42 INFO worker agent shutting down worker_id=test-worker
+05:22:42 INFO starting worker agent worker_id=test-worker coordinator_url=http://127.0.0.1:43113 slots=1
+05:22:42 INFO worker successfully registered with coordinator worker_id=test-worker
+05:22:42 INFO worker is marked unhealthy by coordinator; waiting for heartbeat to restore health worker_id=test-worker
+05:22:42 INFO worker is marked unhealthy by coordinator; waiting for heartbeat to restore health worker_id=test-worker
+05:22:42 INFO worker is marked unhealthy by coordinator; waiting for heartbeat to restore health worker_id=test-worker
+05:22:42 INFO worker agent shutting down worker_id=test-worker
 --- PASS: TestAgent_Run_WorkerUnhealthy_KeepsPollingAndHeartbeating (0.61s)
 === RUN   TestAgent_AutoReRegistration_On404HeartbeatAndPoll
-2026/11/14 05:22:42 INFO starting worker agent worker_id=rereg-worker coordinator_url=http://127.0.0.1:34251 slots=1
-2026/11/14 05:22:42 INFO worker successfully registered with coordinator worker_id=rereg-worker
-2026/11/14 05:22:42 WARN worker not found on coordinator during poll (404); re-registering worker_id=rereg-worker
-2026/11/14 05:22:42 INFO worker successfully registered with coordinator worker_id=rereg-worker
-2026/11/14 05:22:42 WARN worker not found on coordinator during heartbeat (404); re-registering worker_id=rereg-worker
-2026/11/14 05:22:42 INFO worker successfully registered with coordinator worker_id=rereg-worker
-2026/11/14 05:22:43 INFO worker agent shutting down worker_id=rereg-worker
+05:22:42 INFO starting worker agent worker_id=rereg-worker coordinator_url=http://127.0.0.1:34251 slots=1
+05:22:42 INFO worker successfully registered with coordinator worker_id=rereg-worker
+05:22:42 WARN worker not found on coordinator during poll (404); re-registering worker_id=rereg-worker
+05:22:42 INFO worker successfully registered with coordinator worker_id=rereg-worker
+05:22:42 WARN worker not found on coordinator during heartbeat (404); re-registering worker_id=rereg-worker
+05:22:42 INFO worker successfully registered with coordinator worker_id=rereg-worker
+05:22:43 INFO worker agent shutting down worker_id=rereg-worker
 --- PASS: TestAgent_AutoReRegistration_On404HeartbeatAndPoll (0.41s)
 === RUN   TestAgent_Run_DatabaseOutage_DistinguishedFromWorkerUnhealthy
-2026/11/14 05:22:43 INFO starting worker agent worker_id=outage-worker coordinator_url=http://127.0.0.1:44989 slots=1
-2026/11/14 05:22:43 INFO worker successfully registered with coordinator worker_id=outage-worker
-2026/11/14 05:22:43 WARN coordinator or database unavailable; backing off before next poll worker_id=outage-worker failures=1 backoff=190.426637ms
-2026/11/14 05:22:43 WARN coordinator or database unavailable; backing off before next poll worker_id=outage-worker failures=2 backoff=314.604122ms
-2026/11/14 05:22:43 INFO worker agent shutting down worker_id=outage-worker
+05:22:43 INFO starting worker agent worker_id=outage-worker coordinator_url=http://127.0.0.1:44989 slots=1
+05:22:43 INFO worker successfully registered with coordinator worker_id=outage-worker
+05:22:43 WARN coordinator or database unavailable; backing off before next poll worker_id=outage-worker failures=1 backoff=190.426637ms
+05:22:43 WARN coordinator or database unavailable; backing off before next poll worker_id=outage-worker failures=2 backoff=314.604122ms
+05:22:43 INFO worker agent shutting down worker_id=outage-worker
 --- PASS: TestAgent_Run_DatabaseOutage_DistinguishedFromWorkerUnhealthy (0.51s)
 === RUN   TestComputeBackoffWithJitter
 --- PASS: TestComputeBackoffWithJitter (0.00s)
@@ -1548,43 +1548,43 @@ ok  	github.com/BlaZe08-Dev/Minicloud/cmd/migrate	1.022s
     --- PASS: TestComputeBackoffWithJitter_CallerSettings/lease_renewal_loop (0.00s)
 === RUN   TestWorker_ResultRejected400_SendsOneFallbackFailureReport
 === RUN   TestWorker_ResultRejected400_SendsOneFallbackFailureReport/INVALID_REQUEST
-2026/11/14 05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
-2026/11/14 05:22:43 WARN coordinator rejected the result as invalid; sending one fallback failure report job_id=job-1 attempt_id=att-1 status=400 code=INVALID_REQUEST
-2026/11/14 05:22:43 INFO result successfully committed job_id=job-1 attempt_id=att-1 exit_code=1
+05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
+05:22:43 WARN coordinator rejected the result as invalid; sending one fallback failure report job_id=job-1 attempt_id=att-1 status=400 code=INVALID_REQUEST
+05:22:43 INFO result successfully committed job_id=job-1 attempt_id=att-1 exit_code=1
 === RUN   TestWorker_ResultRejected400_SendsOneFallbackFailureReport/OUTPUT_TOO_LARGE
-2026/11/14 05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
-2026/11/14 05:22:43 WARN coordinator rejected the result as invalid; sending one fallback failure report job_id=job-1 attempt_id=att-1 status=400 code=OUTPUT_TOO_LARGE
-2026/11/14 05:22:43 INFO result successfully committed job_id=job-1 attempt_id=att-1 exit_code=1
+05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
+05:22:43 WARN coordinator rejected the result as invalid; sending one fallback failure report job_id=job-1 attempt_id=att-1 status=400 code=OUTPUT_TOO_LARGE
+05:22:43 INFO result successfully committed job_id=job-1 attempt_id=att-1 exit_code=1
 --- PASS: TestWorker_ResultRejected400_SendsOneFallbackFailureReport (0.01s)
     --- PASS: TestWorker_ResultRejected400_SendsOneFallbackFailureReport/INVALID_REQUEST (0.01s)
     --- PASS: TestWorker_ResultRejected400_SendsOneFallbackFailureReport/OUTPUT_TOO_LARGE (0.01s)
 === RUN   TestWorker_ResultRejected400_FallbackAlsoRejected_NoLoop
-2026/11/14 05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
-2026/11/14 05:22:43 WARN coordinator rejected the result as invalid; sending one fallback failure report job_id=job-1 attempt_id=att-1 status=400 code=INVALID_REQUEST
-2026/11/14 05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=400 err="report failed with status 400"
+05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
+05:22:43 WARN coordinator rejected the result as invalid; sending one fallback failure report job_id=job-1 attempt_id=att-1 status=400 code=INVALID_REQUEST
+05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=400 err="report failed with status 400"
 --- PASS: TestWorker_ResultRejected400_FallbackAlsoRejected_NoLoop (0.03s)
 === RUN   TestWorker_ResultRejected_NoFallbackWhenResultNoLongerWanted
 === RUN   TestWorker_ResultRejected_NoFallbackWhenResultNoLongerWanted/INVALID_STATE_TRANSITION_Bad_Request
-2026/11/14 05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
-2026/11/14 05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=400 err="report failed with status 400"
+05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
+05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=400 err="report failed with status 400"
 === RUN   TestWorker_ResultRejected_NoFallbackWhenResultNoLongerWanted/_Bad_Request
-2026/11/14 05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
-2026/11/14 05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=400 err="report failed with status 400"
+05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
+05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=400 err="report failed with status 400"
 === RUN   TestWorker_ResultRejected_NoFallbackWhenResultNoLongerWanted/STALE_ATTEMPT_REJECTED_Conflict
-2026/11/14 05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
-2026/11/14 05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=409 err="non-retryable report rejection (HTTP 409)"
+05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
+05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=409 err="non-retryable report rejection (HTTP 409)"
 === RUN   TestWorker_ResultRejected_NoFallbackWhenResultNoLongerWanted/JOB_ALREADY_TERMINAL_Conflict
-2026/11/14 05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
-2026/11/14 05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=409 err="non-retryable report rejection (HTTP 409)"
+05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
+05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=409 err="non-retryable report rejection (HTTP 409)"
 === RUN   TestWorker_ResultRejected_NoFallbackWhenResultNoLongerWanted/LEASE_EXPIRED_Conflict
-2026/11/14 05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
-2026/11/14 05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=409 err="non-retryable report rejection (HTTP 409)"
+05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
+05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=409 err="non-retryable report rejection (HTTP 409)"
 === RUN   TestWorker_ResultRejected_NoFallbackWhenResultNoLongerWanted/WORKER_MISMATCH_Forbidden
-2026/11/14 05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
-2026/11/14 05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=403 err="non-retryable report rejection (HTTP 403)"
+05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
+05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=403 err="non-retryable report rejection (HTTP 403)"
 === RUN   TestWorker_ResultRejected_NoFallbackWhenResultNoLongerWanted/JOB_NOT_FOUND_Not_Found
-2026/11/14 05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
-2026/11/14 05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=404 err="non-retryable report rejection (HTTP 404)"
+05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
+05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=404 err="non-retryable report rejection (HTTP 404)"
 --- PASS: TestWorker_ResultRejected_NoFallbackWhenResultNoLongerWanted (0.04s)
     --- PASS: TestWorker_ResultRejected_NoFallbackWhenResultNoLongerWanted/INVALID_STATE_TRANSITION_Bad_Request (0.00s)
     --- PASS: TestWorker_ResultRejected_NoFallbackWhenResultNoLongerWanted/_Bad_Request (0.01s)
@@ -1594,8 +1594,8 @@ ok  	github.com/BlaZe08-Dev/Minicloud/cmd/migrate	1.022s
     --- PASS: TestWorker_ResultRejected_NoFallbackWhenResultNoLongerWanted/WORKER_MISMATCH_Forbidden (0.01s)
     --- PASS: TestWorker_ResultRejected_NoFallbackWhenResultNoLongerWanted/JOB_NOT_FOUND_Not_Found (0.01s)
 === RUN   TestWorker_ResultRejected400_MalformedJSON_NoFallback
-2026/11/14 05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
-2026/11/14 05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=400 err="report failed with status 400"
+05:22:43 INFO executing job assignment job_id=job-1 attempt_id=att-1 task_type=block timeout_seconds=3600
+05:22:43 WARN coordinator permanently rejected result (non-retryable) job_id=job-1 attempt_id=att-1 status=400 err="report failed with status 400"
 --- PASS: TestWorker_ResultRejected400_MalformedJSON_NoFallback (0.02s)
 === RUN   TestPollTiming_AcceptWindowExceedsBackoff
 === RUN   TestPollTiming_AcceptWindowExceedsBackoff/relation
@@ -1730,34 +1730,34 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	11.485s
 === RUN   TestAPI_HealthProbes
 --- PASS: TestAPI_HealthProbes (0.00s)
 === RUN   TestAPI_SubmitJob_Validation
-2026/11/14 05:22:53 INFO job submitted and queued job_id=job_1_7eeaafa0c8e4 task_type=echo state=QUEUED max_attempts=3
+05:22:53 INFO job submitted and queued job_id=job_1_7eeaafa0c8e4 task_type=echo state=QUEUED max_attempts=3
 --- PASS: TestAPI_SubmitJob_Validation (0.00s)
 === RUN   TestAPI_StaleAttemptRejection
-2026/11/14 05:22:53 INFO worker registered worker_id=worker-1 version=v0.1.0 slots=2 supported_tasks=[echo]
-2026/11/14 05:22:53 INFO job submitted and queued job_id=job_2_c65eacb512b2 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:53 INFO job dispatched to worker job_id=job_2_c65eacb512b2 attempt_id=att_1_959b15a1960c attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:53 WARN stale attempt rejected job_id=job_2_c65eacb512b2 attempt_id=fake_attempt_id
-2026/11/14 05:22:53 WARN stale attempt rejected job_id=job_2_c65eacb512b2 attempt_id=att_1_959b15a1960c
-2026/11/14 05:22:53 WARN worker mismatch rejected: reporting worker not assigned to attempt job_id=job_2_c65eacb512b2 attempt_id=att_1_959b15a1960c assigned_worker=worker-1 reporting_worker=rogue-worker
-2026/11/14 05:22:53 INFO job result committed job_id=job_2_c65eacb512b2 attempt_id=att_1_959b15a1960c final_state=SUCCEEDED exit_code=0 error_class=""
-2026/11/14 05:22:53 WARN rejecting result for already-terminal job job_id=job_2_c65eacb512b2 attempt_id=att_1_959b15a1960c
+05:22:53 INFO worker registered worker_id=worker-1 version=v0.1.0 slots=2 supported_tasks=[echo]
+05:22:53 INFO job submitted and queued job_id=job_2_c65eacb512b2 task_type=echo state=QUEUED max_attempts=3
+05:22:53 INFO job dispatched to worker job_id=job_2_c65eacb512b2 attempt_id=att_1_959b15a1960c attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:53 WARN stale attempt rejected job_id=job_2_c65eacb512b2 attempt_id=fake_attempt_id
+05:22:53 WARN stale attempt rejected job_id=job_2_c65eacb512b2 attempt_id=att_1_959b15a1960c
+05:22:53 WARN worker mismatch rejected: reporting worker not assigned to attempt job_id=job_2_c65eacb512b2 attempt_id=att_1_959b15a1960c assigned_worker=worker-1 reporting_worker=rogue-worker
+05:22:53 INFO job result committed job_id=job_2_c65eacb512b2 attempt_id=att_1_959b15a1960c final_state=SUCCEEDED exit_code=0 error_class=""
+05:22:53 WARN rejecting result for already-terminal job job_id=job_2_c65eacb512b2 attempt_id=att_1_959b15a1960c
 --- PASS: TestAPI_StaleAttemptRejection (0.01s)
 === RUN   TestAPI_UnmappedError_SimulatedDriverError_SanitizedInternalError500
-2026/11/14 05:22:53 ERROR internal server error err="pq: driver connection lost unexpectedly: [REDACTED_HOST_PORT] user=secret_user password=***"
+05:22:53 ERROR internal server error err="pq: driver connection lost unexpectedly: [REDACTED_HOST_PORT] user=secret_user password=***"
 --- PASS: TestAPI_UnmappedError_SimulatedDriverError_SanitizedInternalError500 (0.00s)
 === RUN   TestAPI_OutageMapping_503RetryAfterOpaqueBody
 === RUN   TestAPI_OutageMapping_503RetryAfterOpaqueBody/connection_refused_with_internal_host_and_credentials
-2026/11/14 05:22:53 ERROR readiness probe failed err="dial tcp db-internal.cluster.local:5432: connect: connection refused; user=minicloud_app password=***"
-2026/11/14 05:22:53 ERROR database outage or connection failure err="dial tcp db-internal.cluster.local:5432: connect: connection refused; user=minicloud_app password=***"
+05:22:53 ERROR readiness probe failed err="dial tcp db-internal.cluster.local:5432: connect: connection refused; user=minicloud_app password=***"
+05:22:53 ERROR database outage or connection failure err="dial tcp db-internal.cluster.local:5432: connect: connection refused; user=minicloud_app password=***"
 === RUN   TestAPI_OutageMapping_503RetryAfterOpaqueBody/context_deadline_exceeded_with_query_context
-2026/11/14 05:22:53 ERROR readiness probe failed err="query timeout while accessing host [REDACTED_CONN_STRING] context deadline exceeded"
-2026/11/14 05:22:53 ERROR database outage or connection failure err="query timeout while accessing host [REDACTED_CONN_STRING] context deadline exceeded"
+05:22:53 ERROR readiness probe failed err="query timeout while accessing host [REDACTED_CONN_STRING] context deadline exceeded"
+05:22:53 ERROR database outage or connection failure err="query timeout while accessing host [REDACTED_CONN_STRING] context deadline exceeded"
 === RUN   TestAPI_OutageMapping_503RetryAfterOpaqueBody/broken_pipe_socket_error_with_hostname_and_password_pattern
-2026/11/14 05:22:53 ERROR readiness probe failed err="write tcp [REDACTED_HOST_PORT]->db-node-01.internal:5432: write: broken pipe (password: secret_token_xyz)"
-2026/11/14 05:22:53 ERROR database outage or connection failure err="write tcp [REDACTED_HOST_PORT]->db-node-01.internal:5432: write: broken pipe (password: secret_token_xyz)"
+05:22:53 ERROR readiness probe failed err="write tcp [REDACTED_HOST_PORT]->db-node-01.internal:5432: write: broken pipe (password: secret_token_xyz)"
+05:22:53 ERROR database outage or connection failure err="write tcp [REDACTED_HOST_PORT]->db-node-01.internal:5432: write: broken pipe (password: secret_token_xyz)"
 === RUN   TestAPI_OutageMapping_503RetryAfterOpaqueBody/connection_reset_by_peer_with_auth_token
-2026/11/14 05:22:53 ERROR readiness probe failed err="read tcp [REDACTED_HOST_PORT]: read: connection reset by peer (auth token: tok_987654321)"
-2026/11/14 05:22:53 ERROR database outage or connection failure err="read tcp [REDACTED_HOST_PORT]: read: connection reset by peer (auth token: tok_987654321)"
+05:22:53 ERROR readiness probe failed err="read tcp [REDACTED_HOST_PORT]: read: connection reset by peer (auth token: tok_987654321)"
+05:22:53 ERROR database outage or connection failure err="read tcp [REDACTED_HOST_PORT]: read: connection reset by peer (auth token: tok_987654321)"
 --- PASS: TestAPI_OutageMapping_503RetryAfterOpaqueBody (0.02s)
     --- PASS: TestAPI_OutageMapping_503RetryAfterOpaqueBody/connection_refused_with_internal_host_and_credentials (0.00s)
     --- PASS: TestAPI_OutageMapping_503RetryAfterOpaqueBody/context_deadline_exceeded_with_query_context (0.00s)
@@ -1793,27 +1793,27 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	11.485s
 === RUN   TestAPI_SubmitJob_BoundaryValues/max_attempts_zero
 === RUN   TestAPI_SubmitJob_BoundaryValues/max_attempts_negative_one
 === RUN   TestAPI_SubmitJob_BoundaryValues/max_attempts_one_valid_lower_bound
-2026/11/14 05:22:55 INFO job submitted and queued job_id=job_4_d0b43b262bf7 task_type=echo state=QUEUED max_attempts=1
+05:22:55 INFO job submitted and queued job_id=job_4_d0b43b262bf7 task_type=echo state=QUEUED max_attempts=1
 === RUN   TestAPI_SubmitJob_BoundaryValues/max_attempts_twenty_valid_upper_bound
-2026/11/14 05:22:55 INFO job submitted and queued job_id=job_5_f6922201679d task_type=echo state=QUEUED max_attempts=20
+05:22:55 INFO job submitted and queued job_id=job_5_f6922201679d task_type=echo state=QUEUED max_attempts=20
 === RUN   TestAPI_SubmitJob_BoundaryValues/max_attempts_twenty_one_exceeds_upper_bound
 === RUN   TestAPI_SubmitJob_BoundaryValues/max_attempts_max_int
 === RUN   TestAPI_SubmitJob_BoundaryValues/max_attempts_absent_defaults_to_3
-2026/11/14 05:22:55 INFO job submitted and queued job_id=job_6_ccd54a23a351 task_type=echo state=QUEUED max_attempts=3
+05:22:55 INFO job submitted and queued job_id=job_6_ccd54a23a351 task_type=echo state=QUEUED max_attempts=3
 === RUN   TestAPI_SubmitJob_BoundaryValues/max_attempts_null_defaults_to_3
-2026/11/14 05:22:55 INFO job submitted and queued job_id=job_7_6b4973091014 task_type=echo state=QUEUED max_attempts=3
+05:22:55 INFO job submitted and queued job_id=job_7_6b4973091014 task_type=echo state=QUEUED max_attempts=3
 === RUN   TestAPI_SubmitJob_BoundaryValues/max_attempts_wrong_json_type_string
 === RUN   TestAPI_SubmitJob_BoundaryValues/max_attempts_float
 === RUN   TestAPI_SubmitJob_BoundaryValues/timeout_seconds_zero
 === RUN   TestAPI_SubmitJob_BoundaryValues/timeout_seconds_negative_one
 === RUN   TestAPI_SubmitJob_BoundaryValues/timeout_seconds_one_valid_lower_bound
-2026/11/14 05:22:55 INFO job submitted and queued job_id=job_8_8557b57a734b task_type=echo state=QUEUED max_attempts=3
+05:22:55 INFO job submitted and queued job_id=job_8_8557b57a734b task_type=echo state=QUEUED max_attempts=3
 === RUN   TestAPI_SubmitJob_BoundaryValues/timeout_seconds_eighty_six_four_hundred_valid_upper_bound
-2026/11/14 05:22:55 INFO job submitted and queued job_id=job_9_953b6ef038d8 task_type=echo state=QUEUED max_attempts=3
+05:22:55 INFO job submitted and queued job_id=job_9_953b6ef038d8 task_type=echo state=QUEUED max_attempts=3
 === RUN   TestAPI_SubmitJob_BoundaryValues/timeout_seconds_eighty_six_four_hundred_one_exceeds_upper_bound
 === RUN   TestAPI_SubmitJob_BoundaryValues/timeout_seconds_max_int
 === RUN   TestAPI_SubmitJob_BoundaryValues/timeout_seconds_null_defaults_to_60
-2026/11/14 05:22:55 INFO job submitted and queued job_id=job_10_5323d8084297 task_type=echo state=QUEUED max_attempts=3
+05:22:55 INFO job submitted and queued job_id=job_10_5323d8084297 task_type=echo state=QUEUED max_attempts=3
 === RUN   TestAPI_SubmitJob_BoundaryValues/timeout_seconds_wrong_json_type_string
 === RUN   TestAPI_SubmitJob_BoundaryValues/timeout_seconds_float
 --- PASS: TestAPI_SubmitJob_BoundaryValues (0.03s)
@@ -1846,11 +1846,11 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	11.485s
 === RUN   TestAPI_RegisterWorker_SlotsUpperLimit/slots_zero
 === RUN   TestAPI_RegisterWorker_SlotsUpperLimit/slots_negative
 === RUN   TestAPI_RegisterWorker_SlotsUpperLimit/slots_one_valid_lower
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-slots-slots_one_valid_lower version=v0.1.0 slots=1 supported_tasks=[echo]
+05:22:55 INFO worker registered worker_id=worker-slots-slots_one_valid_lower version=v0.1.0 slots=1 supported_tasks=[echo]
 === RUN   TestAPI_RegisterWorker_SlotsUpperLimit/slots_ten_valid
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-slots-slots_ten_valid version=v0.1.0 slots=10 supported_tasks=[echo]
+05:22:55 INFO worker registered worker_id=worker-slots-slots_ten_valid version=v0.1.0 slots=10 supported_tasks=[echo]
 === RUN   TestAPI_RegisterWorker_SlotsUpperLimit/slots_1024_valid_upper
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-slots-slots_1024_valid_upper version=v0.1.0 slots=1024 supported_tasks=[echo]
+05:22:55 INFO worker registered worker_id=worker-slots-slots_1024_valid_upper version=v0.1.0 slots=1024 supported_tasks=[echo]
 === RUN   TestAPI_RegisterWorker_SlotsUpperLimit/slots_1025_exceeds_upper
 === RUN   TestAPI_RegisterWorker_SlotsUpperLimit/slots_ten_thousand_excessive
 --- PASS: TestAPI_RegisterWorker_SlotsUpperLimit (0.01s)
@@ -1863,11 +1863,11 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	11.485s
     --- PASS: TestAPI_RegisterWorker_SlotsUpperLimit/slots_ten_thousand_excessive (0.00s)
 === RUN   TestAPI_RegisterWorker_VersionLengthLimit
 === RUN   TestAPI_RegisterWorker_VersionLengthLimit/version_empty_allowed
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-ver-version_empty_allowed version="" slots=2 supported_tasks=[echo]
+05:22:55 INFO worker registered worker_id=worker-ver-version_empty_allowed version="" slots=2 supported_tasks=[echo]
 === RUN   TestAPI_RegisterWorker_VersionLengthLimit/version_standard
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-ver-version_standard version=v0.1.0 slots=2 supported_tasks=[echo]
+05:22:55 INFO worker registered worker_id=worker-ver-version_standard version=v0.1.0 slots=2 supported_tasks=[echo]
 === RUN   TestAPI_RegisterWorker_VersionLengthLimit/version_64_chars_valid_upper
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-ver-version_64_chars_valid_upper version=vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv slots=2 supported_tasks=[echo]
+05:22:55 INFO worker registered worker_id=worker-ver-version_64_chars_valid_upper version=vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv slots=2 supported_tasks=[echo]
 === RUN   TestAPI_RegisterWorker_VersionLengthLimit/version_65_chars_exceeds
 === RUN   TestAPI_RegisterWorker_VersionLengthLimit/version_100kib_oversized
 --- PASS: TestAPI_RegisterWorker_VersionLengthLimit (0.02s)
@@ -1878,20 +1878,20 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	11.485s
     --- PASS: TestAPI_RegisterWorker_VersionLengthLimit/version_100kib_oversized (0.02s)
 === RUN   TestAPI_RegisterWorker_SupportedTasksAllowlist
 === RUN   TestAPI_RegisterWorker_SupportedTasksAllowlist/empty_tasks_allowed
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-tasks-empty_tasks_allowed version=v0.1.0 slots=2 supported_tasks=[]
+05:22:55 INFO worker registered worker_id=worker-tasks-empty_tasks_allowed version=v0.1.0 slots=2 supported_tasks=[]
 === RUN   TestAPI_RegisterWorker_SupportedTasksAllowlist/valid_tasks_standard
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-tasks-valid_tasks_standard version=v0.1.0 slots=2 supported_tasks="[echo sleep]"
+05:22:55 INFO worker registered worker_id=worker-tasks-valid_tasks_standard version=v0.1.0 slots=2 supported_tasks="[echo sleep]"
 === RUN   TestAPI_RegisterWorker_SupportedTasksAllowlist/valid_16_tasks_upper_bound
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-tasks-valid_16_tasks_upper_bound version=v0.1.0 slots=2 supported_tasks="[t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16]"
+05:22:55 INFO worker registered worker_id=worker-tasks-valid_16_tasks_upper_bound version=v0.1.0 slots=2 supported_tasks="[t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16]"
 === RUN   TestAPI_RegisterWorker_SupportedTasksAllowlist/excess_17_unique_tasks_rejected
 === RUN   TestAPI_RegisterWorker_SupportedTasksAllowlist/17_tasks_with_duplicates_succeeds_after_dedup
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-tasks-17_tasks_with_duplicates_succeeds_after_dedup version=v0.1.0 slots=2 supported_tasks="[t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16]"
+05:22:55 INFO worker registered worker_id=worker-tasks-17_tasks_with_duplicates_succeeds_after_dedup version=v0.1.0 slots=2 supported_tasks="[t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16]"
 === RUN   TestAPI_RegisterWorker_SupportedTasksAllowlist/duplicates_removed_standard
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-tasks-duplicates_removed_standard version=v0.1.0 slots=2 supported_tasks="[echo sleep]"
+05:22:55 INFO worker registered worker_id=worker-tasks-duplicates_removed_standard version=v0.1.0 slots=2 supported_tasks="[echo sleep]"
 === RUN   TestAPI_RegisterWorker_SupportedTasksAllowlist/unknown_well_formed_task_accepted_for_rolling_upgrade
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-tasks-unknown_well_formed_task_accepted_for_rolling_upgrade version=v0.1.0 slots=2 supported_tasks="[gpu_matrix_mult_v2 custom_filter]"
+05:22:55 INFO worker registered worker_id=worker-tasks-unknown_well_formed_task_accepted_for_rolling_upgrade version=v0.1.0 slots=2 supported_tasks="[gpu_matrix_mult_v2 custom_filter]"
 === RUN   TestAPI_RegisterWorker_SupportedTasksAllowlist/task_name_64_chars_accepted
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-tasks-task_name_64_chars_accepted version=v0.1.0 slots=2 supported_tasks=[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+05:22:55 INFO worker registered worker_id=worker-tasks-task_name_64_chars_accepted version=v0.1.0 slots=2 supported_tasks=[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
 === RUN   TestAPI_RegisterWorker_SupportedTasksAllowlist/task_name_65_chars_rejected
 === RUN   TestAPI_RegisterWorker_SupportedTasksAllowlist/task_name_uppercase_rejected
 === RUN   TestAPI_RegisterWorker_SupportedTasksAllowlist/task_name_hyphen_rejected
@@ -1914,40 +1914,40 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	11.485s
     --- PASS: TestAPI_RegisterWorker_SupportedTasksAllowlist/task_name_invalid_charset_injection (0.00s)
     --- PASS: TestAPI_RegisterWorker_SupportedTasksAllowlist/task_name_with_spaces_rejected (0.00s)
 === RUN   TestAPI_CancelJob_SuccessReturns200
-2026/11/14 05:22:55 INFO job submitted and queued job_id=job_13_254abefde671 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:55 INFO job cancellation requested job_id=job_13_254abefde671 state=CANCELLED
-2026/11/14 05:22:55 INFO worker registered worker_id=w_cancel_api version="" slots=1 supported_tasks=[echo]
-2026/11/14 05:22:55 INFO job submitted and queued job_id=job_14_3672557439b3 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:55 INFO job dispatched to worker job_id=job_14_3672557439b3 attempt_id=att_1_c2c98e077077 attempt_no=1 worker_id=w_cancel_api policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:55 INFO job cancellation requested job_id=job_14_3672557439b3 state=CANCEL_REQUESTED
-2026/11/14 05:22:55 INFO job cancellation requested job_id=job_14_3672557439b3 state=CANCEL_REQUESTED
-2026/11/14 05:22:55 INFO job cancellation requested job_id=job_14_3672557439b3 state=CANCEL_REQUESTED
-2026/11/14 05:22:55 INFO job result committed job_id=job_14_3672557439b3 attempt_id=att_1_c2c98e077077 final_state=SUCCEEDED exit_code=0 error_class=""
+05:22:55 INFO job submitted and queued job_id=job_13_254abefde671 task_type=echo state=QUEUED max_attempts=3
+05:22:55 INFO job cancellation requested job_id=job_13_254abefde671 state=CANCELLED
+05:22:55 INFO worker registered worker_id=w_cancel_api version="" slots=1 supported_tasks=[echo]
+05:22:55 INFO job submitted and queued job_id=job_14_3672557439b3 task_type=echo state=QUEUED max_attempts=3
+05:22:55 INFO job dispatched to worker job_id=job_14_3672557439b3 attempt_id=att_1_c2c98e077077 attempt_no=1 worker_id=w_cancel_api policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:55 INFO job cancellation requested job_id=job_14_3672557439b3 state=CANCEL_REQUESTED
+05:22:55 INFO job cancellation requested job_id=job_14_3672557439b3 state=CANCEL_REQUESTED
+05:22:55 INFO job cancellation requested job_id=job_14_3672557439b3 state=CANCEL_REQUESTED
+05:22:55 INFO job result committed job_id=job_14_3672557439b3 attempt_id=att_1_c2c98e077077 final_state=SUCCEEDED exit_code=0 error_class=""
 --- PASS: TestAPI_CancelJob_SuccessReturns200 (0.01s)
 === RUN   TestAPI_CommitResult_AfterLeaseSweep_Returns409LeaseExpired
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-1 version=v slots=1 supported_tasks=[echo]
-2026/11/14 05:22:55 INFO job submitted and queued job_id=job_15_e4aff6d62f93 task_type=echo state=QUEUED max_attempts=1
-2026/11/14 05:22:55 INFO job dispatched to worker job_id=job_15_e4aff6d62f93 attempt_id=att_1_c2fd725070c6 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:55 WARN rejecting result for already-terminal job job_id=job_15_e4aff6d62f93 attempt_id=att_1_c2fd725070c6
+05:22:55 INFO worker registered worker_id=worker-1 version=v slots=1 supported_tasks=[echo]
+05:22:55 INFO job submitted and queued job_id=job_15_e4aff6d62f93 task_type=echo state=QUEUED max_attempts=1
+05:22:55 INFO job dispatched to worker job_id=job_15_e4aff6d62f93 attempt_id=att_1_c2fd725070c6 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:55 WARN rejecting result for already-terminal job job_id=job_15_e4aff6d62f93 attempt_id=att_1_c2fd725070c6
 --- PASS: TestAPI_CommitResult_AfterLeaseSweep_Returns409LeaseExpired (0.01s)
 === RUN   TestAPI_RenewLease_SuccessAndStaleRejection
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
-2026/11/14 05:22:55 INFO job submitted and queued job_id=job_16_675b17fb4291 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:55 INFO job dispatched to worker job_id=job_16_675b17fb4291 attempt_id=att_1_0f31e70d5932 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:55 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
+05:22:55 INFO job submitted and queued job_id=job_16_675b17fb4291 task_type=echo state=QUEUED max_attempts=3
+05:22:55 INFO job dispatched to worker job_id=job_16_675b17fb4291 attempt_id=att_1_0f31e70d5932 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
 === RUN   TestAPI_RenewLease_SuccessAndStaleRejection/wrong_worker
-2026/11/14 05:22:55 WARN lease renewal rejected job_id=job_16_675b17fb4291 attempt_id=att_1_0f31e70d5932 reporting_worker=worker-2 reason="worker mismatch: reporting worker is not assigned to attempt"
+05:22:55 WARN lease renewal rejected job_id=job_16_675b17fb4291 attempt_id=att_1_0f31e70d5932 reporting_worker=worker-2 reason="worker mismatch: reporting worker is not assigned to attempt"
 === RUN   TestAPI_RenewLease_SuccessAndStaleRejection/wrong_token
-2026/11/14 05:22:55 WARN lease renewal rejected job_id=job_16_675b17fb4291 attempt_id=att_1_0f31e70d5932 reporting_worker=worker-1 reason="stale attempt: attempt ID or lease token does not match active attempt"
+05:22:55 WARN lease renewal rejected job_id=job_16_675b17fb4291 attempt_id=att_1_0f31e70d5932 reporting_worker=worker-1 reason="stale attempt: attempt ID or lease token does not match active attempt"
 === RUN   TestAPI_RenewLease_SuccessAndStaleRejection/unknown_attempt_id_is_stale,_as_for_commit
-2026/11/14 05:22:55 WARN lease renewal rejected job_id=job_16_675b17fb4291 attempt_id=att_missing reporting_worker=worker-1 reason="stale attempt: attempt ID or lease token does not match active attempt"
+05:22:55 WARN lease renewal rejected job_id=job_16_675b17fb4291 attempt_id=att_missing reporting_worker=worker-1 reason="stale attempt: attempt ID or lease token does not match active attempt"
 === RUN   TestAPI_RenewLease_SuccessAndStaleRejection/unknown_job
 === RUN   TestAPI_RenewLease_SuccessAndStaleRejection/terminal_job
-2026/11/14 05:22:55 INFO job result committed job_id=job_16_675b17fb4291 attempt_id=att_1_0f31e70d5932 final_state=SUCCEEDED exit_code=0 error_class=""
-2026/11/14 05:22:55 WARN lease renewal rejected job_id=job_16_675b17fb4291 attempt_id=att_1_0f31e70d5932 reporting_worker=worker-1 reason="job is already in a terminal state"
+05:22:55 INFO job result committed job_id=job_16_675b17fb4291 attempt_id=att_1_0f31e70d5932 final_state=SUCCEEDED exit_code=0 error_class=""
+05:22:55 WARN lease renewal rejected job_id=job_16_675b17fb4291 attempt_id=att_1_0f31e70d5932 reporting_worker=worker-1 reason="job is already in a terminal state"
 === RUN   TestAPI_RenewLease_SuccessAndStaleRejection/swept_attempt
-2026/11/14 05:22:55 INFO job submitted and queued job_id=job_17_f13de7e18307 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:55 INFO job dispatched to worker job_id=job_17_f13de7e18307 attempt_id=att_2_ad1d1fb59254 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:55 WARN lease renewal rejected job_id=job_17_f13de7e18307 attempt_id=att_2_ad1d1fb59254 reporting_worker=worker-1 reason="attempt lease expired and was marked lost"
+05:22:55 INFO job submitted and queued job_id=job_17_f13de7e18307 task_type=echo state=QUEUED max_attempts=3
+05:22:55 INFO job dispatched to worker job_id=job_17_f13de7e18307 attempt_id=att_2_ad1d1fb59254 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:55 WARN lease renewal rejected job_id=job_17_f13de7e18307 attempt_id=att_2_ad1d1fb59254 reporting_worker=worker-1 reason="attempt lease expired and was marked lost"
 --- PASS: TestAPI_RenewLease_SuccessAndStaleRejection (0.01s)
     --- PASS: TestAPI_RenewLease_SuccessAndStaleRejection/wrong_worker (0.00s)
     --- PASS: TestAPI_RenewLease_SuccessAndStaleRejection/wrong_token (0.00s)
@@ -1956,15 +1956,15 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	11.485s
     --- PASS: TestAPI_RenewLease_SuccessAndStaleRejection/terminal_job (0.00s)
     --- PASS: TestAPI_RenewLease_SuccessAndStaleRejection/swept_attempt (0.00s)
 === RUN   TestAPI_RenewLease_AcceptUntilSweptAndCancelDelivery
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
-2026/11/14 05:22:55 INFO job submitted and queued job_id=job_18_065fa98a48e9 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:55 INFO job dispatched to worker job_id=job_18_065fa98a48e9 attempt_id=att_1_ff79617873ec attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:55 INFO job cancellation requested job_id=job_18_065fa98a48e9 state=CANCEL_REQUESTED
+05:22:55 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
+05:22:55 INFO job submitted and queued job_id=job_18_065fa98a48e9 task_type=echo state=QUEUED max_attempts=3
+05:22:55 INFO job dispatched to worker job_id=job_18_065fa98a48e9 attempt_id=att_1_ff79617873ec attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:55 INFO job cancellation requested job_id=job_18_065fa98a48e9 state=CANCEL_REQUESTED
 --- PASS: TestAPI_RenewLease_AcceptUntilSweptAndCancelDelivery (0.01s)
 === RUN   TestAPI_RenewLease_RequestValidation
-2026/11/14 05:22:55 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
-2026/11/14 05:22:55 INFO job submitted and queued job_id=job_19_10a441d8d881 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:55 INFO job dispatched to worker job_id=job_19_10a441d8d881 attempt_id=att_1_f2c6f879ba56 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:55 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
+05:22:55 INFO job submitted and queued job_id=job_19_10a441d8d881 task_type=echo state=QUEUED max_attempts=3
+05:22:55 INFO job dispatched to worker job_id=job_19_10a441d8d881 attempt_id=att_1_f2c6f879ba56 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
 === RUN   TestAPI_RenewLease_RequestValidation/malformed_json
 === RUN   TestAPI_RenewLease_RequestValidation/empty_body
 === RUN   TestAPI_RenewLease_RequestValidation/missing_worker_id
@@ -1987,102 +1987,102 @@ ok  	github.com/BlaZe08-Dev/Minicloud/internal/worker	11.485s
     --- PASS: TestAPI_RenewLease_RequestValidation/body_over_the_1_MiB_server_limit (0.12s)
     --- PASS: TestAPI_RenewLease_RequestValidation/only_POST_is_routed (0.00s)
 === RUN   TestAPI_RenewLease_OutageMapsTo503
-2026/11/14 05:22:56 ERROR database outage or connection failure err="dial tcp [REDACTED_HOST_PORT]: connect: connection refused"
+05:22:56 ERROR database outage or connection failure err="dial tcp [REDACTED_HOST_PORT]: connect: connection refused"
 --- PASS: TestAPI_RenewLease_OutageMapsTo503 (0.01s)
 === RUN   TestAPI_PollAssignment_CarriesLeaseMetadata
-2026/11/14 05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_20_f28622829781 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_20_f28622829781 attempt_id=att_1_0c4a3d735691 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
+05:22:56 INFO job submitted and queued job_id=job_20_f28622829781 task_type=echo state=QUEUED max_attempts=3
+05:22:56 INFO job dispatched to worker job_id=job_20_f28622829781 attempt_id=att_1_0c4a3d735691 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
 --- PASS: TestAPI_PollAssignment_CarriesLeaseMetadata (0.01s)
 === RUN   TestAPI_Heartbeat_ResponseIsAckOnly
-2026/11/14 05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_21_e7926213ce9c task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_21_e7926213ce9c attempt_id=att_1_809ca8215baf attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:56 INFO job cancellation requested job_id=job_21_e7926213ce9c state=CANCEL_REQUESTED
+05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
+05:22:56 INFO job submitted and queued job_id=job_21_e7926213ce9c task_type=echo state=QUEUED max_attempts=3
+05:22:56 INFO job dispatched to worker job_id=job_21_e7926213ce9c attempt_id=att_1_809ca8215baf attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:56 INFO job cancellation requested job_id=job_21_e7926213ce9c state=CANCEL_REQUESTED
 --- PASS: TestAPI_Heartbeat_ResponseIsAckOnly (0.01s)
 === RUN   TestAPI_Poll_PolicyFieldOnWire
 === RUN   TestAPI_Poll_PolicyFieldOnWire/fifo_pull
-2026/11/14 05:22:56 INFO worker registered worker_id=w_1 version=v slots=1 supported_tasks=[echo]
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_22_465055aa2a3b task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_22_465055aa2a3b attempt_id=att_1_ba5c9d8c7eb7 attempt_no=1 worker_id=w_1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:56 INFO worker registered worker_id=w_1 version=v slots=1 supported_tasks=[echo]
+05:22:56 INFO job submitted and queued job_id=job_22_465055aa2a3b task_type=echo state=QUEUED max_attempts=3
+05:22:56 INFO job dispatched to worker job_id=job_22_465055aa2a3b attempt_id=att_1_ba5c9d8c7eb7 attempt_no=1 worker_id=w_1 policy=fifo_pull reason="claimed by polling worker with capacity"
 === RUN   TestAPI_Poll_PolicyFieldOnWire/round_robin_own_reservation
-2026/11/14 05:22:56 INFO worker registered worker_id=w_1 version=v slots=1 supported_tasks=[echo]
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_23_a75d858b5d45 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_23_a75d858b5d45 attempt_id=att_1_71be7a9ed58b attempt_no=1 worker_id=w_1 policy=round_robin fallback_reason=""
+05:22:56 INFO worker registered worker_id=w_1 version=v slots=1 supported_tasks=[echo]
+05:22:56 INFO job submitted and queued job_id=job_23_a75d858b5d45 task_type=echo state=QUEUED max_attempts=3
+05:22:56 INFO job dispatched to worker job_id=job_23_a75d858b5d45 attempt_id=att_1_71be7a9ed58b attempt_no=1 worker_id=w_1 policy=round_robin fallback_reason=""
 === RUN   TestAPI_Poll_PolicyFieldOnWire/round_robin_fallback_lapses
-2026/11/14 05:22:56 INFO worker registered worker_id=w_1 version=v slots=1 supported_tasks=[echo]
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_24_175fd4662c75 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_24_175fd4662c75 attempt_id=att_1_ea46929942ca attempt_no=1 worker_id=w_1 policy=round_robin_fallback fallback_reason=lapses
+05:22:56 INFO worker registered worker_id=w_1 version=v slots=1 supported_tasks=[echo]
+05:22:56 INFO job submitted and queued job_id=job_24_175fd4662c75 task_type=echo state=QUEUED max_attempts=3
+05:22:56 INFO job dispatched to worker job_id=job_24_175fd4662c75 attempt_id=att_1_ea46929942ca attempt_no=1 worker_id=w_1 policy=round_robin_fallback fallback_reason=lapses
 === RUN   TestAPI_Poll_PolicyFieldOnWire/round_robin_fallback_age
-2026/11/14 05:22:56 INFO worker registered worker_id=w_1 version=v slots=1 supported_tasks=[echo]
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_25_d95418a00ae6 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:56 WARN assignment pass refresh failed error="injected assignment pass failure"
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_25_d95418a00ae6 attempt_id=att_1_bff9975fd30d attempt_no=1 worker_id=w_1 policy=round_robin_fallback fallback_reason=age
+05:22:56 INFO worker registered worker_id=w_1 version=v slots=1 supported_tasks=[echo]
+05:22:56 INFO job submitted and queued job_id=job_25_d95418a00ae6 task_type=echo state=QUEUED max_attempts=3
+05:22:56 WARN assignment pass refresh failed error="injected assignment pass failure"
+05:22:56 INFO job dispatched to worker job_id=job_25_d95418a00ae6 attempt_id=att_1_bff9975fd30d attempt_no=1 worker_id=w_1 policy=round_robin_fallback fallback_reason=age
 --- PASS: TestAPI_Poll_PolicyFieldOnWire (0.03s)
     --- PASS: TestAPI_Poll_PolicyFieldOnWire/fifo_pull (0.01s)
     --- PASS: TestAPI_Poll_PolicyFieldOnWire/round_robin_own_reservation (0.01s)
     --- PASS: TestAPI_Poll_PolicyFieldOnWire/round_robin_fallback_lapses (0.01s)
     --- PASS: TestAPI_Poll_PolicyFieldOnWire/round_robin_fallback_age (0.01s)
 === RUN   TestAPI_Job_AssignmentFieldsAreAdditive
-2026/11/14 05:22:56 INFO worker registered worker_id=w_1 version=v slots=1 supported_tasks=[echo]
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_26_9ff3994c016e task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_26_9ff3994c016e attempt_id=att_1_d7137da27850 attempt_no=1 worker_id=w_1 policy=round_robin_fallback fallback_reason=lapses
+05:22:56 INFO worker registered worker_id=w_1 version=v slots=1 supported_tasks=[echo]
+05:22:56 INFO job submitted and queued job_id=job_26_9ff3994c016e task_type=echo state=QUEUED max_attempts=3
+05:22:56 INFO job dispatched to worker job_id=job_26_9ff3994c016e attempt_id=att_1_d7137da27850 attempt_no=1 worker_id=w_1 policy=round_robin_fallback fallback_reason=lapses
 --- PASS: TestAPI_Job_AssignmentFieldsAreAdditive (0.01s)
 === RUN   TestAPI_SubmitJob_ResponseCarriesAssignmentFields
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_27_663d6b2d0fec task_type=echo state=QUEUED max_attempts=3
+05:22:56 INFO job submitted and queued job_id=job_27_663d6b2d0fec task_type=echo state=QUEUED max_attempts=3
 --- PASS: TestAPI_SubmitJob_ResponseCarriesAssignmentFields (0.01s)
 === RUN   TestAPI_ReportResult_ErrorClassification
-2026/11/14 05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_28_77eb3e43edb8 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_28_77eb3e43edb8 attempt_id=att_1_4ba852dc46a1 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:56 WARN result rejected: invalid error classification job_id=job_28_77eb3e43edb8 attempt_id=att_1_4ba852dc46a1
-2026/11/14 05:22:56 WARN result rejected: invalid error classification job_id=job_28_77eb3e43edb8 attempt_id=att_1_4ba852dc46a1
-2026/11/14 05:22:56 WARN result rejected: invalid error classification job_id=job_28_77eb3e43edb8 attempt_id=att_1_4ba852dc46a1
-2026/11/14 05:22:56 WARN result rejected: invalid error classification job_id=job_28_77eb3e43edb8 attempt_id=att_1_4ba852dc46a1
-2026/11/14 05:22:56 INFO job result committed job_id=job_28_77eb3e43edb8 attempt_id=att_1_4ba852dc46a1 final_state=RETRYING exit_code=1 error_class=TRANSIENT
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_28_77eb3e43edb8 attempt_id=att_2_c9203b104a98 attempt_no=2 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:56 INFO job result committed job_id=job_28_77eb3e43edb8 attempt_id=att_2_c9203b104a98 final_state=FAILED exit_code=1 error_class=PERMANENT
+05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
+05:22:56 INFO job submitted and queued job_id=job_28_77eb3e43edb8 task_type=echo state=QUEUED max_attempts=3
+05:22:56 INFO job dispatched to worker job_id=job_28_77eb3e43edb8 attempt_id=att_1_4ba852dc46a1 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:56 WARN result rejected: invalid error classification job_id=job_28_77eb3e43edb8 attempt_id=att_1_4ba852dc46a1
+05:22:56 WARN result rejected: invalid error classification job_id=job_28_77eb3e43edb8 attempt_id=att_1_4ba852dc46a1
+05:22:56 WARN result rejected: invalid error classification job_id=job_28_77eb3e43edb8 attempt_id=att_1_4ba852dc46a1
+05:22:56 WARN result rejected: invalid error classification job_id=job_28_77eb3e43edb8 attempt_id=att_1_4ba852dc46a1
+05:22:56 INFO job result committed job_id=job_28_77eb3e43edb8 attempt_id=att_1_4ba852dc46a1 final_state=RETRYING exit_code=1 error_class=TRANSIENT
+05:22:56 INFO job dispatched to worker job_id=job_28_77eb3e43edb8 attempt_id=att_2_c9203b104a98 attempt_no=2 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:56 INFO job result committed job_id=job_28_77eb3e43edb8 attempt_id=att_2_c9203b104a98 final_state=FAILED exit_code=1 error_class=PERMANENT
 --- PASS: TestAPI_ReportResult_ErrorClassification (0.02s)
 === RUN   TestAPI_SubmitJob_DefaultMaxAttempts
-2026/11/14 05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_29_d460c0bd0a61 task_type=echo state=QUEUED max_attempts=5
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_30_2a6324ebdae3 task_type=echo state=QUEUED max_attempts=5
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_31_29c8c47afb62 task_type=echo state=QUEUED max_attempts=2
+05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
+05:22:56 INFO job submitted and queued job_id=job_29_d460c0bd0a61 task_type=echo state=QUEUED max_attempts=5
+05:22:56 INFO job submitted and queued job_id=job_30_2a6324ebdae3 task_type=echo state=QUEUED max_attempts=5
+05:22:56 INFO job submitted and queued job_id=job_31_29c8c47afb62 task_type=echo state=QUEUED max_attempts=2
 --- PASS: TestAPI_SubmitJob_DefaultMaxAttempts (0.01s)
 === RUN   TestAPI_CancelJob_RunningRaces
 === RUN   TestAPI_CancelJob_RunningRaces/failure_after_cancel_request_yields_CANCELLED
-2026/11/14 05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_32_f6b8541104a6 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_32_f6b8541104a6 attempt_id=att_1_26d959662952 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:56 INFO job cancellation requested job_id=job_32_f6b8541104a6 state=CANCEL_REQUESTED
-2026/11/14 05:22:56 INFO job cancellation requested job_id=job_32_f6b8541104a6 state=CANCEL_REQUESTED
-2026/11/14 05:22:56 INFO job result committed job_id=job_32_f6b8541104a6 attempt_id=att_1_26d959662952 final_state=CANCELLED exit_code=1 error_class=TRANSIENT
+05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
+05:22:56 INFO job submitted and queued job_id=job_32_f6b8541104a6 task_type=echo state=QUEUED max_attempts=3
+05:22:56 INFO job dispatched to worker job_id=job_32_f6b8541104a6 attempt_id=att_1_26d959662952 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:56 INFO job cancellation requested job_id=job_32_f6b8541104a6 state=CANCEL_REQUESTED
+05:22:56 INFO job cancellation requested job_id=job_32_f6b8541104a6 state=CANCEL_REQUESTED
+05:22:56 INFO job result committed job_id=job_32_f6b8541104a6 attempt_id=att_1_26d959662952 final_state=CANCELLED exit_code=1 error_class=TRANSIENT
 === RUN   TestAPI_CancelJob_RunningRaces/success_after_cancel_request_still_succeeds
-2026/11/14 05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_33_cc45bbfa3bf1 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_33_cc45bbfa3bf1 attempt_id=att_1_f20e2dce1b50 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:56 INFO job cancellation requested job_id=job_33_cc45bbfa3bf1 state=CANCEL_REQUESTED
-2026/11/14 05:22:56 INFO job result committed job_id=job_33_cc45bbfa3bf1 attempt_id=att_1_f20e2dce1b50 final_state=SUCCEEDED exit_code=0 error_class=""
+05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
+05:22:56 INFO job submitted and queued job_id=job_33_cc45bbfa3bf1 task_type=echo state=QUEUED max_attempts=3
+05:22:56 INFO job dispatched to worker job_id=job_33_cc45bbfa3bf1 attempt_id=att_1_f20e2dce1b50 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:56 INFO job cancellation requested job_id=job_33_cc45bbfa3bf1 state=CANCEL_REQUESTED
+05:22:56 INFO job result committed job_id=job_33_cc45bbfa3bf1 attempt_id=att_1_f20e2dce1b50 final_state=SUCCEEDED exit_code=0 error_class=""
 === RUN   TestAPI_CancelJob_RunningRaces/cancel_after_a_failed_job_is_409
-2026/11/14 05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_34_be072f2e9630 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_34_be072f2e9630 attempt_id=att_1_74bdbfd180aa attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:56 INFO job result committed job_id=job_34_be072f2e9630 attempt_id=att_1_74bdbfd180aa final_state=FAILED exit_code=1 error_class=PERMANENT
+05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
+05:22:56 INFO job submitted and queued job_id=job_34_be072f2e9630 task_type=echo state=QUEUED max_attempts=3
+05:22:56 INFO job dispatched to worker job_id=job_34_be072f2e9630 attempt_id=att_1_74bdbfd180aa attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:56 INFO job result committed job_id=job_34_be072f2e9630 attempt_id=att_1_74bdbfd180aa final_state=FAILED exit_code=1 error_class=PERMANENT
 --- PASS: TestAPI_CancelJob_RunningRaces (0.02s)
     --- PASS: TestAPI_CancelJob_RunningRaces/failure_after_cancel_request_yields_CANCELLED (0.01s)
     --- PASS: TestAPI_CancelJob_RunningRaces/success_after_cancel_request_still_succeeds (0.01s)
     --- PASS: TestAPI_CancelJob_RunningRaces/cancel_after_a_failed_job_is_409 (0.01s)
 === RUN   TestAPI_SweeperResolvedJob_PresentsFailure
 === RUN   TestAPI_SweeperResolvedJob_PresentsFailure/lost_attempts_exhaust_max_attempts
-2026/11/14 05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_35_161ed885a793 task_type=echo state=QUEUED max_attempts=2
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_35_161ed885a793 attempt_id=att_1_befe5c9760ea attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_35_161ed885a793 attempt_id=att_2_42e7223d4f37 attempt_no=2 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
+05:22:56 INFO job submitted and queued job_id=job_35_161ed885a793 task_type=echo state=QUEUED max_attempts=2
+05:22:56 INFO job dispatched to worker job_id=job_35_161ed885a793 attempt_id=att_1_befe5c9760ea attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:56 INFO job dispatched to worker job_id=job_35_161ed885a793 attempt_id=att_2_42e7223d4f37 attempt_no=2 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
 === RUN   TestAPI_SweeperResolvedJob_PresentsFailure/cancel_requested_job_resolved_by_the_sweeper
-2026/11/14 05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
-2026/11/14 05:22:56 INFO job submitted and queued job_id=job_36_ecb25429fb88 task_type=echo state=QUEUED max_attempts=3
-2026/11/14 05:22:56 INFO job dispatched to worker job_id=job_36_ecb25429fb88 attempt_id=att_1_bacaa5894b65 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/14 05:22:56 INFO job cancellation requested job_id=job_36_ecb25429fb88 state=CANCEL_REQUESTED
+05:22:56 INFO worker registered worker_id=worker-1 version=v slots=4 supported_tasks=[echo]
+05:22:56 INFO job submitted and queued job_id=job_36_ecb25429fb88 task_type=echo state=QUEUED max_attempts=3
+05:22:56 INFO job dispatched to worker job_id=job_36_ecb25429fb88 attempt_id=att_1_bacaa5894b65 attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+05:22:56 INFO job cancellation requested job_id=job_36_ecb25429fb88 state=CANCEL_REQUESTED
 --- PASS: TestAPI_SweeperResolvedJob_PresentsFailure (0.01s)
     --- PASS: TestAPI_SweeperResolvedJob_PresentsFailure/lost_attempts_exhaust_max_attempts (0.01s)
     --- PASS: TestAPI_SweeperResolvedJob_PresentsFailure/cancel_requested_job_resolved_by_the_sweeper (0.01s)

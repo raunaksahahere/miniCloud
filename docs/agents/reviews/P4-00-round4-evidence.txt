@@ -1135,9 +1135,9 @@ docs/protocol.md:380:  "status": "RENEWED",
 docs/protocol.md:425:The heartbeat response remains dedicated strictly to node liveness (`{"status": "ACK"}`). Cancellation requests are not delivered via heartbeats (ADR-0016).
 docs/protocol.md:495:| **New Worker (Phase 4) vs Old Coordinator (Phase 1–3)** | **Graceful Degradation**: New worker attempts `POST /renew`. On an old coordinator lacking the endpoint, a 404 response without a recognized error envelope is returned. The new worker logs a single compatibility warning, disables periodic renewal for that attempt, and falls back to Phase 3 run-to-completion behavior, reporting the outcome via `POST /result`. New worker handles static `{"status": "ACK"}` heartbeat response without errors. |
 docs/security/findings.md:317:    sec022_probe_test.go:60: register worker (1 slot): HTTP 200 {"heartbeat_interval_seconds":2,"status":"REGISTERED"}
-docs/security/findings.md:329:    sec022_probe_test.go:97: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":0,"supported_tasks":["echo"],"last_heartbeat_at":"2026-10-27T09:10:41.109979741Z","registered_at":"2026-10-27T09:10:41.109979741Z"}]}
+docs/security/findings.md:329:    sec022_probe_test.go:97: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":0,"supported_tasks":["echo"],"last_heartbeat_at":"09:10:41.109979741Z","registered_at":"09:10:41.109979741Z"}]}
 docs/security/findings.md:336:    sec022_probe_test.go:60: register worker (1 slot): HTTP 200 {"heartbeat_interval_seconds":2,"status":"REGISTERED"}
-docs/security/findings.md:348:    sec022_probe_test.go:97: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":0,"supported_tasks":["echo"],"last_heartbeat_at":"2026-10-27T14:40:41.547834+05:30","registered_at":"2026-10-27T14:40:41.547834+05:30"}]}
+docs/security/findings.md:348:    sec022_probe_test.go:97: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":0,"supported_tasks":["echo"],"last_heartbeat_at":"14:40:41.547834+05:30","registered_at":"14:40:41.547834+05:30"}]}
 docs/state-machine.md:49:  5. Workers learn nothing today (heartbeats carry static `{"status":"ACK"}`).
 (exit 0)
 ```
@@ -1145,7 +1145,7 @@ docs/state-machine.md:49:  5. Workers learn nothing today (heartbeats carry stat
 ### [G2c-protocol-renew]
 $ awk 'NR>=355 && NR<=425 {printf "%d\t%s\n", NR, $0}' docs/protocol.md
 ```
-355	*Status: Accepted by Owner (2026-10-26, ADR-0014, ADR-0015, ADR-0016)*
+355	*Status: Accepted by Owner (ADR-0014, ADR-0015, ADR-0016)*
 356	
 357	### 6.1 `POST /v1/jobs/{job_id}/attempts/{attempt_id}/renew` — Attempt Lease Renewal
 358	Invoked periodically by the executing worker (default: every 10 seconds) to extend its lease. This is the **sole downstream delivery channel** for cooperative cancellation requests.
@@ -1162,7 +1162,7 @@ $ awk 'NR>=355 && NR<=425 {printf "%d\t%s\n", NR, $0}' docs/protocol.md
 369	```json
 370	{
 371	  "status": "RENEWED",
-372	  "lease_expires_at": "2026-10-26T20:30:00Z",
+372	  "lease_expires_at": "20:30:00Z",
 373	  "cancel_requested": false
 374	}
 375	```
@@ -1171,7 +1171,7 @@ $ awk 'NR>=355 && NR<=425 {printf "%d\t%s\n", NR, $0}' docs/protocol.md
 378	```json
 379	{
 380	  "status": "RENEWED",
-381	  "lease_expires_at": "2026-10-26T20:30:00Z",
+381	  "lease_expires_at": "20:30:00Z",
 382	  "cancel_requested": true
 383	}
 384	```
@@ -1285,7 +1285,7 @@ $ awk 'NR>=78 && NR<=102 {printf "%d\t%s\n", NR, $0}' docs/adr/0014-lease-model-
 87	  ```json
 88	  {
 89	    "status": "RENEWED",
-90	    "lease_expires_at": "2026-10-26T20:15:30Z",
+90	    "lease_expires_at": "20:15:30Z",
 91	    "cancel_requested": false
 92	  }
 93	  ```
@@ -2355,13 +2355,13 @@ docs/PROJECT_STATE.md:203:  - Exhaustive race resolution (cancel vs completion, 
 docs/adr/0008-dispatch-transport-queue-interface.md:40:   - Because delivery is at-least-once, a duplicate delivery signal may be received for an already-dispatched or cancelled job.
 docs/adr/0008-dispatch-transport-queue-interface.md:42:   - If the job is no longer `QUEUED` (e.g., already `RUNNING`, `CANCELLED`, or `FAILED`), the coordinator drops the duplicate item, acknowledges it (`Ack`), and claims the next item.
 docs/adr/0011-postgres-dispatch-and-recovery.md:284:   If a duplicate delivery signal arrives for a job that is already running, cancelled, or terminal, the update matches 0 rows and fails fast.
-docs/adr/0016-cancellation-semantics.md:4:Accepted by Owner (2026-10-26)
+docs/adr/0016-cancellation-semantics.md:4:Accepted by Owner
 docs/adr/0016-cancellation-semantics.md:8:  - Idempotent duplicate cancellation on `CANCEL_REQUESTED` returning HTTP 200 with state `CANCEL_REQUESTED` (no status code change).
 docs/adr/0016-cancellation-semantics.md:35:- Duplicate cancels on `CANCEL_REQUESTED` must be safe and idempotent (an owner decision; the blueprint is silent on duplicate cancels).
 docs/adr/0016-cancellation-semantics.md:46:   - *New Behavior*: A duplicate cancel on a `CANCEL_REQUESTED` job is an idempotent no-op performed directly in the repository `CancelJob` method under the job row lock (in PostgreSQL) or mutex (in-memory). It return
 docs/adr/0016-cancellation-semantics.md:71:   - Duplicate cancellation returns HTTP 200 with the identical response body as the initial request, changes nothing, and adds no duplicate audit events. There is no `duplicate` response field.
 docs/adr/0016-cancellation-semantics.md:75:*Note on Cancel Status Codes (Unchanged from Today):* The cancellation handler (`internal/api/handlers.go:267`) returns HTTP 200 `OK` for all valid cancellation requests (whether the job was `QUEUED`, `RETRYING`, `RUN
-docs/adr/0016-cancellation-semantics.md:85:       "lease_expires_at": "2026-10-26T20:20:00Z",
+docs/adr/0016-cancellation-semantics.md:85:       "lease_expires_at": "20:20:00Z",
 docs/adr/0016-cancellation-semantics.md:146:    - If job is in `CANCEL_REQUESTED`: Idempotently return HTTP 200 `OK` with `state: "CANCEL_REQUESTED"`, `message: "cancellation processed"` (same body as initial request, no state change, no duplicate event).
 docs/adr/0016-cancellation-semantics.md:149:  - Existing tests `CancelJob_QueuedAndRunning` in `internal/storage/storagetest/conformance.go:299-363` (specifically line 335) and `TestInMemoryRepository_SubmitJob_And_CancelJob_Events` in `internal/storage/inmemo
 docs/adr/0016-cancellation-semantics.md:150:  - Conformance plan adds `TestConformance_CancelJob_IdempotentCancelRequested` (planned test) to verify in-memory and PostgreSQL parity for duplicate cancel on `CANCEL_REQUESTED`.
@@ -2396,11 +2396,11 @@ docs/protocol.md:136:A duplicate cancel on a job in `CANCEL_REQUESTED` returns H
 docs/protocol.md:151:*Note on Cancel Status Codes (Unchanged from Today):* In Milestone 1–3 and continuing through Phase 4, the cancellation handler (`internal/api/handlers.go:267`) unconditionally returns HTTP 200 `OK` with `{"job_id": "...", "state": "..."
 docs/roadmap.md:55:   - Update `internal/domain` FSM with new transitions (`RUNNING -> RETRYING`, `CANCEL_REQUESTED -> CANCELLED`, `RETRYING -> RUNNING`), duplicate cancel idempotency, and state naming reconciliation (`AttemptCancelled`, `AttemptLost`).
 docs/roadmap.md:66:   - Implement cooperative cancellation via Go `context.Context` in worker executor and resolve concurrent cancellation races with duplicate cancel idempotency (HTTP 200).
-docs/security/findings.md:321:2026/10/27 14:40:41 INFO job cancellation requested job_id=job_1_1db394b06001 state=CANCEL_REQUESTED
-docs/security/findings.md:323:2026/10/27 14:40:41 INFO job cancellation requested job_id=job_1_1db394b06001 state=CANCELLED
+docs/security/findings.md:321:14:40:41 INFO job cancellation requested job_id=job_1_1db394b06001 state=CANCEL_REQUESTED
+docs/security/findings.md:323:14:40:41 INFO job cancellation requested job_id=job_1_1db394b06001 state=CANCELLED
 docs/security/findings.md:327:    sec022_probe_test.go:83: job A after commit: HTTP 200 {"id":"job_1_1db394b06001","task_type":"echo","payload":{"message":"probe"},"state":"CANCELLED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att
-docs/security/findings.md:340:2026/10/27 14:40:41 INFO job cancellation requested job_id=job_3_527689fa5dc1 state=CANCEL_REQUESTED
-docs/security/findings.md:342:2026/10/27 14:40:41 INFO job cancellation requested job_id=job_3_527689fa5dc1 state=CANCELLED
+docs/security/findings.md:340:14:40:41 INFO job cancellation requested job_id=job_3_527689fa5dc1 state=CANCEL_REQUESTED
+docs/security/findings.md:342:14:40:41 INFO job cancellation requested job_id=job_3_527689fa5dc1 state=CANCELLED
 docs/security/findings.md:346:    sec022_probe_test.go:83: job A after commit: HTTP 200 {"id":"job_3_527689fa5dc1","task_type":"echo","payload":{"message":"probe"},"state":"CANCELLED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att
 docs/security/findings.md:382:  1. Handle duplicate cancel on `CANCEL_REQUESTED` as an idempotent no-op returning HTTP 200 with `state: "CANCEL_REQUESTED"` and message `"cancellation processed"` (same body as initial cancel, no status code change).
 docs/security/test-plan.md:56:| **Duplicate Cancellation Idempotency** | Multiple concurrent or sequential cancel requests on a `CANCEL_REQUESTED` job. | Idempotently returns HTTP 200 with state `CANCEL_REQUESTED` (same response body as first cancel) with zero
@@ -2479,8 +2479,8 @@ $ awk 'NR>=90 && NR<=104 {printf "%d\t%s\n", NR, $0}' docs/protocol.md
 100	      "attempt_no": 1,
 101	      "worker_id": "worker-1",
 102	      "state": "COMPLETED",
-103	      "started_at": "2026-10-19T22:00:01Z",
-104	      "finished_at": "2026-10-19T22:00:04Z",
+103	      "started_at": "22:00:01Z",
+104	      "finished_at": "22:00:04Z",
 (exit 0)
 ```
 
@@ -2943,7 +2943,7 @@ docs/security/threat-model.md:128:| **Renewal Floods (Coordinator / DB DoS)** | 
 82	     ```json
 83	     {
 84	       "status": "RENEWED",
-85	       "lease_expires_at": "2026-10-26T20:20:00Z",
+85	       "lease_expires_at": "20:20:00Z",
 86	       "cancel_requested": true
 87	     }
 88	     ```

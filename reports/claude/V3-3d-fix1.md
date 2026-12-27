@@ -1,7 +1,6 @@
 Task: V3-3d-fix1
 Branch: agent/claude/V3-3d-fix1
 Work tip (last commit before this report): ae6ebed
-Date: 2026-12-16
 
 # Handoff V3-3d-fix1
 Branch / last commit: `agent/claude/V3-3d-fix1`, based on `origin/main` `3698389` (V3-3d merged); work tip `ae6ebed`.
@@ -354,16 +353,16 @@ PASS off
    attempts: new-2|COMPLETED|2 v32-1|COMPLETED|12
    jobs with two successful attempts (whole schema): 0
    attempts on new-2 after the drain: 21
-   new-2 log: {"time":"2026-12-16T17:42:10.001367375+05:30","level":"INFO","msg":"worker drained by the coordinator; running attempts continue","worker_id":"new-2"}
-   new-2 log: {"time":"2026-12-16T17:42:13.836976557+05:30","level":"INFO","msg":"worker drained and idle; safe to stop","worker_id":"new-2"}
+   new-2 log: {"time":"17:42:10.001367375+05:30","level":"INFO","msg":"worker drained by the coordinator; running attempts continue","worker_id":"new-2"}
+   new-2 log: {"time":"17:42:13.836976557+05:30","level":"INFO","msg":"worker drained and idle; safe to stop","worker_id":"new-2"}
    mc: worker undrained: new-2
    jobs:     SUCCEEDED|8
    attempts: new-2|COMPLETED|2 v32-1|COMPLETED|6
    jobs with two successful attempts (whole schema): 0
 -- v1.4.0 worker old-2 against auth on, the CA trusted through SSL_CERT_FILE for it alone
-   old-2 exit code 1: {"time":"2026-12-16T17:42:17.168016514+05:30","level":"ERROR","msg":"worker agent terminated with error","err":"failed to register worker: registration returned HTTP status 401"}
+   old-2 exit code 1: {"time":"17:42:17.168016514+05:30","level":"ERROR","msg":"worker agent terminated with error","err":"failed to register worker: registration returned HTTP status 401"}
    rows for old-2 in GET /v1/workers: 0
-   coordinator log: {"time":"2026-12-16T17:42:17.167709571+05:30","level":"WARN","msg":"worker request without a node certificate (pre-V3-2 worker?)","count":1,"route":"POST /v1/workers/register","remote":"127.0.0.1:33190"}
+   coordinator log: {"time":"17:42:17.167709571+05:30","level":"WARN","msg":"worker request without a node certificate (pre-V3-2 worker?)","count":1,"route":"POST /v1/workers/register","remote":"127.0.0.1:33190"}
 PASS on
 == control (b): the off step against a coordinator that refuses unknown worker versions
    |    deliberate break, in /home/neelesh/mc-mut-claude/mixed-1800593-wt only:
@@ -381,7 +380,7 @@ PASS on
    |      +			return
    |      +		}
    |      +	}
-   | FAIL off: old-1 is not HEALTHY after the worker timeout (its heartbeats are not accepted): {"time":"2026-12-16T17:42:24.308712625+05:30","level":"WARN","msg":"heartbeat failed","worker_id":"old-1","err":"heartbeat returned status 400"}
+   | FAIL off: old-1 is not HEALTHY after the worker timeout (its heartbeats are not accepted): {"time":"17:42:24.308712625+05:30","level":"WARN","msg":"heartbeat failed","worker_id":"old-1","err":"heartbeat returned status 400"}
    exit code 1
    this tree is unchanged (git status)
 PASS: test-mixed-fleet (v1.4.0, e881a2b and v1.4.0-364-gae6ebed) in 51 s

@@ -1,5 +1,4 @@
 # cmd: go run /tmp/p4-4e-attacks/attack_f.go
-Thursday 29 October 2026 12:24:31 PM UTC
 Coordinator running on 127.0.0.1:18085
 Registered 10 workers
 Submitted 200 jobs

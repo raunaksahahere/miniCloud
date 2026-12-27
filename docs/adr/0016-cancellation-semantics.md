@@ -1,7 +1,7 @@
 # ADR 0016: Job Cancellation Semantics, Cooperative Worker Termination, and Race Resolution
 
 ## Status
-Accepted by Owner (2026-10-26)
+Accepted by Owner
 - **Accepted Owner Decisions**:
   - Single cancellation delivery channel via lease renewal response (`cancel_requested: true`). Heartbeat response does not carry cancellations.
   - Worst-case cancellation delivery latency bounded by one renewal interval (10 s).
@@ -82,7 +82,7 @@ MiniCloud adopts a single, dedicated delivery channel for cancellation signals:
      ```json
      {
        "status": "RENEWED",
-       "lease_expires_at": "2026-10-26T20:20:00Z",
+       "lease_expires_at": "20:20:00Z",
        "cancel_requested": true
      }
      ```

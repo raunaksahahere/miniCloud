@@ -1,7 +1,6 @@
 Task: V3-5k-audit
 Branch: agent/gemini/V3-5k-audit
 Work tip (last commit before this report): d98a9b1
-Date: 2026-12-23
 
 Audited `agent/claude/V3-5k` (`6d02e0f`, after `V3-5k-fix1` and merging `origin/main` `45d64bf`) against ADR-0028 Section 18.4 and specs 240 and 243.
 

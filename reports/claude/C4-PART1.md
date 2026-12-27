@@ -1,7 +1,6 @@
 Task: C4-PART1 (V2-2b), coordinator DB path and mutex measurement harness (measurement only)
 Branch: agent/claude/C4
 Work tip (last commit before this report): 254e8ba
-Date: 2026-12-03
 
 # Handoff C4-PART1
 
@@ -61,7 +60,7 @@ WARNING: 1-minute load average 2.17 >= 1.0 (dry run continues; recording would r
 Measured stage, run lines and derived lines, verbatim (lines cut at 400 characters):
 ```
 WARNING: 1-minute load average 2.21 >= 1.0 (dry run continues; recording would refuse)
-[dry run, not idle, not a result] environment {"commit":"254e8ba","dirty":"true","go_version":"go1.27.4","cpu":"AMD Ryzen 7 7445HS w/ Radeon 740M Graphics","cpu_logical_cores":12,"ram":"15570916 kB","postgres_version":"16.16","minicloud_db_max_conns":20,"load1_at_start":2.21,"mode":"dry_run","started_at_utc":"2026-12-03T06:01:48Z","mutex_profile_fraction":1}
+[dry run, not idle, not a result] environment {"commit":"254e8ba","dirty":"true","go_version":"go1.27.4","cpu":"AMD Ryzen 7 7445HS w/ Radeon 740M Graphics","cpu_logical_cores":12,"ram":"15570916 kB","postgres_version":"16.16","minicloud_db_max_conns":20,"load1_at_start":2.21,"mode":"dry_run","started_at_utc":"06:01:48Z","mutex_profile_fraction":1}
 [dry run, not idle, not a result] matrix workers=[1 4] policies=[round_robin fifo_pull] queues=[empty backlog] jobs=50 reps=1 seed=1 cancel=1/10
 [dry run, not idle, not a result] run round_robin/empty/w1 rep 1: valid; drain 8870 ms, 5.6 jobs/s; Service.mu wait 182.44 ms over 100 contentions; pool empty acquires 0 (0.00 ms)
 [dry run, not idle, not a result] run round_robin/empty/w4 rep 1: valid; drain 5393 ms, 9.3 jobs/s; Service.mu wait 400.05 ms over 142 contentions; pool empty acquires 0 (0.00 ms)

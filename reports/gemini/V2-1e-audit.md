@@ -1,7 +1,6 @@
 Task: V2-1e-AUDIT (independent audit of V2-1e node abuse tests)
 Branch: agent/gemini/V2-1e-audit
 Work tip (last commit before this report): c339b15
-Date: 2026-11-30
 
 # V2-1e Independent Audit Report
 

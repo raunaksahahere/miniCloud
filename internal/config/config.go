@@ -60,14 +60,14 @@ type CoordinatorConfig struct {
 
 	// NodeHardwareMaxChanges and NodeHardwareChangeWindow are MINICLOUD_NODE_HARDWARE_MAX_CHANGES
 	// (default 3, 1..9) and MINICLOUD_NODE_HARDWARE_CHANGE_WINDOW (default 60m, 1m..24h): at most that
-	// many changed hardware versions per node in any rolling window (OD-23, owner decision 2026-11-30).
+	// many changed hardware versions per node in any rolling window (OD-23, owner decision).
 	// They replace MINICLOUD_NODE_HARDWARE_MIN_INTERVAL, which is now a startup error.
 	NodeHardwareMaxChanges   int
 	NodeHardwareChangeWindow time.Duration
 	// NodeMaxCount is MINICLOUD_NODE_MAX_COUNT: the soft ceiling on registered nodes (audit A-04).
 	// Default 10000, placeholder, not measured.
 	NodeMaxCount int
-	// NodeTelemetryInterval is MINICLOUD_NODE_TELEMETRY_INTERVAL (OD-23, owner decision 2026-11-30):
+	// NodeTelemetryInterval is MINICLOUD_NODE_TELEMETRY_INTERVAL (OD-23, owner decision):
 	// the interval the coordinator assigns to every node. Default 10s, bounds 1s..5m.
 	NodeTelemetryInterval time.Duration
 	// NodeLocalOnly is decided once from HTTPAddr (IsLocalOnlyAddr) and never recomputed.
@@ -459,7 +459,7 @@ func LoadCoordinatorConfig() (*CoordinatorConfig, error) {
 		cfg.AuthMode = AuthModeOff
 	}
 	if os.Getenv("MINICLOUD_PLACEMENT_DECLINE_COOLDOWN") == "" {
-		// Owner decision 2026-12-03 (V2-3a): an unset cool-down scales with the telemetry interval, so a
+		// Owner decision (V2-3a): an unset cool-down scales with the telemetry interval, so a
 		// telemetry interval above 30 s, valid before V2-3a, still starts. An explicit value must meet the rule.
 		cfg.PlacementDeclineCooldown = max(domain.DefaultDeclineCooldown, domain.DeclineCooldownTelemetryFactor*cfg.NodeTelemetryInterval)
 	}

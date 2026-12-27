@@ -1,7 +1,6 @@
 Task: REL-5-AUDIT (independent audit of the v1.3.0 release preparation)
 Branch: agent/gemini/REL-5-audit
 Work tip (last commit before this report): 82a1a89
-Date: 2026-12-03
 
 # Review REL-5: Independent Audit of v1.3.0 Release Preparation
 
@@ -68,7 +67,7 @@ ERROR log counts: c130=0 w130=0 c120=0 w120=0 c130b=0
 
 - Tools: `tar (GNU tar) 1.35`, `gzip 1.12`, `go1.27.4`.
 - **At `fbab87f` (`SOURCE_DATE_EPOCH=1796288657`):**
-  - Clean tree build SHA-256: `dce795f3e66a0e8ae1b8e7f4d918c37d539293da40464dc180f6aa009b4386c3` (`mod github.com/BlaZe08-Dev/MiniCloud v1.2.1-0.20261203090417-fbab87ffb604`, no `+dirty`).
+  - Clean tree build SHA-256: `dce795f3e66a0e8ae1b8e7f4d918c37d539293da40464dc180f6aa009b4386c3` (`mod github.com/BlaZe08-Dev/MiniCloud v1.2.1-0.RUN-fbab87ffb604`, no `+dirty`).
   - Why it differs from Claude's `45251f531c495270da0fa40e6a515efb485ed6a1783f1cffec38a23d817e507c`: Claude's working tree contained the untracked `Claude outputs/` directory, which stamped `+dirty` into Go's buildinfo in all four binaries. No extra `tar` or `gzip` flag is needed; Step 1 of `docs/release/RELEASE_CHECKLIST.md` already requires a clean working tree (`test -z "$(git status -s)"`).
 - **At branch tip `82a1a89` (two clean builds with separate `GOCACHE`, 2 s apart):**
   - Build 1: `a4cd80b6dbd573e2bbb868cc300a5961d8ab7b7f4f9df03db9c53cd222c74d7d`
@@ -83,13 +82,13 @@ Across the two builds at `82a1a89`:
   - `worker`: `986af3ecad22d6e814226e04824a7ce7ecc2a89e26a7469f211ae021469d45cb`
   - `mc`: `77ee0397c25b2708df7f2e40b8852f1bb87f70e796dcfcfc77c523b56d1cb4c4`
   - `migrate`: `a94a7d3e16ad8b61c843a07cbaf24f138f4e03d0abdb5da901a8194de434d157`
-- `go version -m` reports `go1.27.4` for all four, with `mod github.com/BlaZe08-Dev/MiniCloud v1.2.1-0.20261203091131-82a1a894b816` (clean, no `+dirty`).
+- `go version -m` reports `go1.27.4` for all four, with `mod github.com/BlaZe08-Dev/MiniCloud v1.2.1-0.RUN-82a1a894b816` (clean, no `+dirty`).
 - `strings <bin> | grep -cx v1.3.0`: `coordinator` 0, `worker` 1, `mc` 0, `migrate` 0.
 
 ## 5. `CHANGELOG.md` and `internal/version/version.go` (**read only**)
 
 - `internal/version/version.go:9` sets `var Version = "v1.3.0"`.
-- `CHANGELOG.md` has an empty `## [Unreleased]` (line 8) above `## [1.3.0] - 2026-12-03` (line 10).
+- `CHANGELOG.md` has an empty `## [Unreleased]` (line 8) above `## [1.3.0]` (line 10).
 - `git log --merges --oneline v1.2.0..origin/agent/claude/REL-5` (27 merges) is consistent with `[1.3.0]`: all user-visible/gate/harness/ADR changes since `v1.2.0` (`C1`, `C3`, `C3b`, `GATE-1`, `GATE-2`, `C4` part 1, `V2-3-ADR`) are recorded; docs-only and test-only merges are omitted as expected.
 
 ## 6. ADR-0023 (`docs/adr/0023-resource-aware-placement.md`) (**read only**)

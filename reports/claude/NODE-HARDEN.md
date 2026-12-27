@@ -1,7 +1,6 @@
 Task: NODE-HARDEN
 Branch: agent/claude/NODE-HARDEN
 Work tip: beb606f
-Date: 2026-12-01
 
 # NODE-HARDEN final report (builder: Claude Code, auditor: Gemini)
 
@@ -69,7 +68,7 @@ NODE-HARDEN is built on `agent/claude/NODE-HARDEN`, with base origin/main 67aaf4
 
 ### E. Docs
 - **ADR-0022 Section 18** (`docs/adr/0022-node-capability-model.md:820`), marked [Proposed]. It contains:
-  - The owner's Part A decisions, quoted and cited as "owner decision, 2026-11-30".
+  - The owner's Part A decisions, quoted and cited as "owner decision, ".
   - The SEC-070 sentence, verbatim.
   - The `display_name` rule.
   - No contract bump.

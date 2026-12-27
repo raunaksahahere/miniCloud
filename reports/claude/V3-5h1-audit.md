@@ -1,7 +1,6 @@
 Task: V3-5h1-audit
 Branch: agent/claude/V3-5h1-audit
 Work tip (last commit before this report): 8b08630
-Date: 2026-12-23
 
 V3-5h1-audit is done. The verdict is CHANGES REQUIRED. The two required code changes are already made on the audit branch, each with a test and mutation proofs. The full review is in docs/agents/reviews/V3-5h1-audit.md.
 

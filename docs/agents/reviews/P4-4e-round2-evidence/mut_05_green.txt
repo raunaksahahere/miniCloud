@@ -1,5 +1,5 @@
 === COMMAND: env -u MINICLOUD_TEST_DATABASE_URL go test -v -race -count=1 ./internal/executor -run TestRegistryExecute_OutputCapOnFailure ===
-=== TIMESTAMP: 2026-10-29T14:24:29Z ===
+=== TIMESTAMP: 14:24:29Z ===
 === RUN   TestRegistryExecute_OutputCapOnFailure
 --- PASS: TestRegistryExecute_OutputCapOnFailure (0.00s)
 PASS

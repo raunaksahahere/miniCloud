@@ -21,9 +21,9 @@
 All 5 mutants below are distinct from the builder's `M1`–`M10b` and were executed in a throwaway worktree `~/mc-mut-gemini` (removed afterwards):
 
 1. **A1 (`send_one` does not remove `$dest/$n` on read-back mismatch):** `sed -i 's/rm -f -- "$dest\/$n"/true/' scripts/backup-db.sh`
-   - Caught by `TestBackupScript_ChecksumOnlyAfterReadBack`: `backup_script_test.go:255: minicloud-20261218T111658Z-schema17.dump in the drop box after a failed read-back` -> `FAIL`.
+   - Caught by `TestBackupScript_ChecksumOnlyAfterReadBack`: `backup_script_test.go:255: minicloud-111658Z-schema17.dump in the drop box after a failed read-back` -> `FAIL`.
 2. **A2 (`do_prune` ignores checksum in `sent.list`):** `sed -i 's/in_sent "$n" "$(local_sha "$n")"/in_sent "$n"/' scripts/backup-db.sh`
-   - Caught by `TestBackupScript_RetentionKeepsUnsent`: `backup_script_test.go:212: minicloud-20261208T121658Z-schema17.dump pruned; only an old dump whose name and checksum are in the sent list may go` -> `FAIL`.
+   - Caught by `TestBackupScript_RetentionKeepsUnsent`: `backup_script_test.go:212: minicloud-121658Z-schema17.dump pruned; only an old dump whose name and checksum are in the sent list may go` -> `FAIL`.
 3. **A4 (`do_copy` does not write `held.list` when `sent.list` is missing):** `sed -i 's/local_dumps | head -n -1 >>"$HELD"/true/' scripts/backup-db.sh`
    - Caught by `TestBackupScript_MissingSentListSendsOnlyNewest`: `backup_script_test.go:274: drop box [...], want only ...` -> `FAIL`.
 4. **A5 (`do_copy` exits `0` instead of `1` when `sent.list` is missing):** `sed -i 's/rc=1/rc=0/' scripts/backup-db.sh`

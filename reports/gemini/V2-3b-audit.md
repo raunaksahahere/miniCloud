@@ -1,7 +1,6 @@
 Task: V2-3b-audit (independent audit of V2-3b)
 Branch: agent/gemini/V2-3b-audit
 Work tip (last commit before this report): a15e511
-Date: 2026-12-05
 
 # Audit V2-3b
 

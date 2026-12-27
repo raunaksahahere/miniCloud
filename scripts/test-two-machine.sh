@@ -240,7 +240,7 @@ completed_on_2() { [ "$(db "SELECT count(*) FROM attempts WHERE worker_id = '$W2
 on_attempt_1() { echo "$(db "SELECT count(*) FROM jobs j WHERE state = 'SUCCEEDED' AND id IN ($(inlist "$1")) AND (SELECT count(*) FROM attempts WHERE job_id = j.id) = 1") of 4 on attempt 1"; }
 address() { if ip -4 -o addr show dev "$M1_IF" 2>/dev/null | grep -qF " inet $1/"; then echo present; else echo gone; fi; }
 has_address() { [ "$(address "$1")" = present ]; }
-# In T4 tries 1 and 2 of the 2026-12-18 run Wi-Fi was back on within 4 s, before the NOW: say so.
+# In T4 tries 1 and 2 of the run Wi-Fi was back on within 4 s, before the NOW: say so.
 local_cut() { if has_address "$M1_IP"; then echo "address back: Wi-Fi was on again before the NOW"; else status "$W1"; fi; }
 slept() { python3 -I -c 'import time; print(round(time.clock_gettime(time.CLOCK_BOOTTIME) - time.clock_gettime(time.CLOCK_MONOTONIC)))'; } # seconds suspended since boot
 

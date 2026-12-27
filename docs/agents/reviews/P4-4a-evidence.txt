@@ -1,5 +1,4 @@
 === EVIDENCE P4-4a AUDIT ===
-Date: 2026-10-27
 Auditor: Gemini (agent/gemini/P4-4a-review)
 Tip reviewed: 8183a59b869ec771dd99a0dba4e32bb99b4ad320
 Base reviewed: f6c7ec8f72d84c3990a7b5951628cd259d405d50
@@ -68,21 +67,21 @@ $ git switch --detach 4ae7e3a
 $ go test -v -race -run TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot ./tests/review/...
 === RUN   TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot
 === RUN   TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot/memory
-2026/10/27 22:37:55 INFO worker registered worker_id=w_probe version=v1 slots=1 supported_tasks=[echo]
+22:37:55 INFO worker registered worker_id=w_probe version=v1 slots=1 supported_tasks=[echo]
     sec022_probe_test.go:57: register worker (1 slot): HTTP 200 {"heartbeat_interval_seconds":2,"status":"REGISTERED"}
-2026/10/27 22:37:55 INFO job submitted and queued job_id=job_1_0718a598a5f8 task_type=echo state=QUEUED max_attempts=3
-2026/10/27 22:37:55 INFO job dispatched to worker job_id=job_1_0718a598a5f8 attempt_id=att_1_7fcfbe2c6171 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
+22:37:55 INFO job submitted and queued job_id=job_1_0718a598a5f8 task_type=echo state=QUEUED max_attempts=3
+22:37:55 INFO job dispatched to worker job_id=job_1_0718a598a5f8 attempt_id=att_1_7fcfbe2c6171 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
     sec022_probe_test.go:61: poll #1: HTTP 200 {"assignment":{"job_id":"job_1_0718a598a5f8","attempt_id":"att_1_7fcfbe2c6171","attempt_no":1,"lease_token":"pAX1Z_o9PKYXsvyHhNjN4Bu9w9Ob1BrufNpdXm10VSU","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60}}
-2026/10/27 22:37:55 INFO job cancellation requested job_id=job_1_0718a598a5f8 state=CANCEL_REQUESTED
+22:37:55 INFO job cancellation requested job_id=job_1_0718a598a5f8 state=CANCEL_REQUESTED
     sec022_probe_test.go:71: cancel #1: HTTP 200 {"job_id":"job_1_0718a598a5f8","message":"cancellation processed","state":"CANCEL_REQUESTED"}
-2026/10/27 22:37:55 INFO job cancellation requested job_id=job_1_0718a598a5f8 state=CANCELLED
+22:37:55 INFO job cancellation requested job_id=job_1_0718a598a5f8 state=CANCELLED
     sec022_probe_test.go:73: cancel #2: HTTP 200 {"job_id":"job_1_0718a598a5f8","message":"cancellation processed","state":"CANCELLED"}
-2026/10/27 22:37:55 WARN rejecting result for already-terminal job job_id=job_1_0718a598a5f8 attempt_id=att_1_7fcfbe2c6171
+22:37:55 WARN rejecting result for already-terminal job job_id=job_1_0718a598a5f8 attempt_id=att_1_7fcfbe2c6171
     sec022_probe_test.go:77: late worker commit: HTTP 409 {"error":{"code":"JOB_ALREADY_TERMINAL","message":"job is already in a terminal state"}}
-    sec022_probe_test.go:80: job A after commit: HTTP 200 {"id":"job_1_0718a598a5f8","task_type":"echo","payload":{"message":"probe"},"state":"CANCELLED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_1_7fcfbe2c6171","created_at":"2026-10-27T17:07:55.420147068Z","updated_at":"2026-10-27T17:07:55.428115756Z"}
-    sec022_probe_test.go:84: attempts of job A: HTTP 200 {"attempts":[{"id":"att_1_7fcfbe2c6171","job_id":"job_1_0718a598a5f8","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"20b95243ee97ec613d209b3e598675f4228a2bbf07ba1f379273cbe68ba0f73f","state":"RUNNING","started_at":"2026-10-27T17:07:55.422385074Z","exit_code":0,"output":""}],"job_id":"job_1_0718a598a5f8"}
-    sec022_probe_test.go:94: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":0,"supported_tasks":["echo"],"last_heartbeat_at":"2026-10-27T17:07:55.417460039Z","registered_at":"2026-10-27T17:07:55.417460039Z"}]}
-2026/10/27 22:37:55 INFO job submitted and queued job_id=job_2_6d3c5c57f221 task_type=echo state=QUEUED max_attempts=3
+    sec022_probe_test.go:80: job A after commit: HTTP 200 {"id":"job_1_0718a598a5f8","task_type":"echo","payload":{"message":"probe"},"state":"CANCELLED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_1_7fcfbe2c6171","created_at":"17:07:55.420147068Z","updated_at":"17:07:55.428115756Z"}
+    sec022_probe_test.go:84: attempts of job A: HTTP 200 {"attempts":[{"id":"att_1_7fcfbe2c6171","job_id":"job_1_0718a598a5f8","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"20b95243ee97ec613d209b3e598675f4228a2bbf07ba1f379273cbe68ba0f73f","state":"RUNNING","started_at":"17:07:55.422385074Z","exit_code":0,"output":""}],"job_id":"job_1_0718a598a5f8"}
+    sec022_probe_test.go:94: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":0,"supported_tasks":["echo"],"last_heartbeat_at":"17:07:55.417460039Z","registered_at":"17:07:55.417460039Z"}]}
+22:37:55 INFO job submitted and queued job_id=job_2_6d3c5c57f221 task_type=echo state=QUEUED max_attempts=3
     sec022_probe_test.go:111: poll #2 (job job_2_6d3c5c57f221 queued): HTTP 503 {"error":{"code":"NO_WORKERS_AVAILABLE","message":"no healthy workers with available capacity"}}
     sec022_probe_test.go:116: INVARIANT VIOLATION: job job_1_0718a598a5f8 is CANCELLED but attempt att_1_7fcfbe2c6171 is still RUNNING
     sec022_probe_test.go:121: SLOT LEAK: idle 1-slot worker cannot claim queued job job_2_6d3c5c57f221: HTTP 503 {"error":{"code":"NO_WORKERS_AVAILABLE","message":"no healthy workers with available capacity"}}
@@ -100,22 +99,22 @@ $ URL=$(grep -E '^MINICLOUD_TEST_DATABASE_URL=' .env | cut -d= -f2-)
 $ MINICLOUD_TEST_DATABASE_URL="$URL" go test -v -race -run 'TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot/postgres' ./tests/review/...
 === RUN   TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot
 === RUN   TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot/postgres
-2026/10/27 22:38:09 INFO worker registered worker_id=w_probe version=v1 slots=1 supported_tasks=[echo]
+22:38:09 INFO worker registered worker_id=w_probe version=v1 slots=1 supported_tasks=[echo]
     sec022_probe_test.go:57: register worker (1 slot): HTTP 200 {"heartbeat_interval_seconds":2,"status":"REGISTERED"}
-2026/10/27 22:38:09 INFO job submitted and queued job_id=job_1_b744860d6bff task_type=echo state=QUEUED max_attempts=3
-2026/10/27 22:38:09 INFO job dispatched to worker job_id=job_1_b744860d6bff attempt_id=att_job_1_b744860d6bff_1 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
+22:38:09 INFO job submitted and queued job_id=job_1_b744860d6bff task_type=echo state=QUEUED max_attempts=3
+22:38:09 INFO job dispatched to worker job_id=job_1_b744860d6bff attempt_id=att_job_1_b744860d6bff_1 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
     sec022_probe_test.go:61: poll #1: HTTP 200 {"assignment":{"job_id":"job_1_b744860d6bff","attempt_id":"att_job_1_b744860d6bff_1","attempt_no":1,"lease_token":"QryPyvdEpWo8hwSfXqeoZCXxAsIkmutwMbgAQCZ4MBs","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60}}
-2026/10/27 22:38:09 INFO job cancellation requested job_id=job_1_b744860d6bff state=CANCEL_REQUESTED
+22:38:09 INFO job cancellation requested job_id=job_1_b744860d6bff state=CANCEL_REQUESTED
     sec022_probe_test.go:71: cancel #1: HTTP 200 {"job_id":"job_1_b744860d6bff","message":"cancellation processed","state":"CANCEL_REQUESTED"}
-2026/10/27 22:38:09 INFO job cancellation requested job_id=job_1_b744860d6bff state=CANCELLED
+22:38:09 INFO job cancellation requested job_id=job_1_b744860d6bff state=CANCELLED
     sec022_probe_test.go:73: cancel #2: HTTP 200 {"job_id":"job_1_b744860d6bff","message":"cancellation processed","state":"CANCELLED"}
-2026/10/27 22:38:09 WARN rejecting result for already-terminal job job_id=job_1_b744860d6bff attempt_id=att_job_1_b744860d6bff_1
+22:38:09 WARN rejecting result for already-terminal job job_id=job_1_b744860d6bff attempt_id=att_job_1_b744860d6bff_1
     sec022_probe_test.go:77: late worker commit: HTTP 409 {"error":{"code":"JOB_ALREADY_TERMINAL","message":"job is already in a terminal state"}}
-    sec022_probe_test.go:80: job A after commit: HTTP 200 {"id":"job_1_b744860d6bff","task_type":"echo","payload":{"message":"probe"},"state":"CANCELLED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_job_1_b744860d6bff_1","created_at":"2026-10-27T22:38:09.060746+05:30","updated_at":"2026-10-27T22:38:09.17437+05:30"}
-    sec022_probe_test.go:84: attempts of job A: HTTP 200 {"attempts":[{"id":"att_job_1_b744860d6bff_1","job_id":"job_1_b744860d6bff","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"69312701d539d0c7fbec3193e75d24426e551d9c3c4a226f80f917a348f78b46","state":"RUNNING","started_at":"2026-10-27T22:38:09.139002+05:30","exit_code":0,"output":""}],"job_id":"job_1_b744860d6bff"}
-    sec022_probe_test.go:94: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":0,"supported_tasks":["echo"],"last_heartbeat_at":"2026-10-27T22:38:09.02779+05:30","registered_at":"2026-10-27T22:38:09.02779+05:30"}]}
+    sec022_probe_test.go:80: job A after commit: HTTP 200 {"id":"job_1_b744860d6bff","task_type":"echo","payload":{"message":"probe"},"state":"CANCELLED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_job_1_b744860d6bff_1","created_at":"22:38:09.060746+05:30","updated_at":"22:38:09.17437+05:30"}
+    sec022_probe_test.go:84: attempts of job A: HTTP 200 {"attempts":[{"id":"att_job_1_b744860d6bff_1","job_id":"job_1_b744860d6bff","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"69312701d539d0c7fbec3193e75d24426e551d9c3c4a226f80f917a348f78b46","state":"RUNNING","started_at":"22:38:09.139002+05:30","exit_code":0,"output":""}],"job_id":"job_1_b744860d6bff"}
+    sec022_probe_test.go:94: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":0,"supported_tasks":["echo"],"last_heartbeat_at":"22:38:09.02779+05:30","registered_at":"22:38:09.02779+05:30"}]}
     sec022_probe_test.go:106: SQL: worker_capacity.available_slots=0, active attempts on terminal jobs=1
-2026/10/27 22:38:09 INFO job submitted and queued job_id=job_2_36157be80bc3 task_type=echo state=QUEUED max_attempts=3
+22:38:09 INFO job submitted and queued job_id=job_2_36157be80bc3 task_type=echo state=QUEUED max_attempts=3
     sec022_probe_test.go:111: poll #2 (job job_2_36157be80bc3 queued): HTTP 503 {"error":{"code":"NO_WORKERS_AVAILABLE","message":"no healthy workers with available capacity"}}
     sec022_probe_test.go:116: INVARIANT VIOLATION: job job_1_b744860d6bff is CANCELLED but attempt att_job_1_b744860d6bff_1 is still RUNNING
     sec022_probe_test.go:121: SLOT LEAK: idle 1-slot worker cannot claim queued job job_2_36157be80bc3: HTTP 503 {"error":{"code":"NO_WORKERS_AVAILABLE","message":"no healthy workers with available capacity"}}
@@ -129,22 +128,22 @@ FAIL
 $ go test -v -race -run 'TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot/memory' ./tests/review/...
 === RUN   TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot
 === RUN   TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot/memory
-2026/10/27 22:38:32 INFO worker registered worker_id=w_probe version=v1 slots=1 supported_tasks=[echo]
+22:38:32 INFO worker registered worker_id=w_probe version=v1 slots=1 supported_tasks=[echo]
     sec022_probe_test.go:57: register worker (1 slot): HTTP 200 {"heartbeat_interval_seconds":2,"status":"REGISTERED"}
-2026/10/27 22:38:32 INFO job submitted and queued job_id=job_1_e3e641cd1ccb task_type=echo state=QUEUED max_attempts=3
-2026/10/27 22:38:32 INFO job dispatched to worker job_id=job_1_e3e641cd1ccb attempt_id=att_1_4f9ee3bfdc7b attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
+22:38:32 INFO job submitted and queued job_id=job_1_e3e641cd1ccb task_type=echo state=QUEUED max_attempts=3
+22:38:32 INFO job dispatched to worker job_id=job_1_e3e641cd1ccb attempt_id=att_1_4f9ee3bfdc7b attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
     sec022_probe_test.go:61: poll #1: HTTP 200 {"assignment":{"job_id":"job_1_e3e641cd1ccb","attempt_id":"att_1_4f9ee3bfdc7b","attempt_no":1,"lease_token":"MJy35R6b-nDOMyrJ8DuC-IESN7LxLUydP7tAyycextU","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60}}
-2026/10/27 22:38:32 INFO job cancellation requested job_id=job_1_e3e641cd1ccb state=CANCEL_REQUESTED
+22:38:32 INFO job cancellation requested job_id=job_1_e3e641cd1ccb state=CANCEL_REQUESTED
     sec022_probe_test.go:71: cancel #1: HTTP 200 {"job_id":"job_1_e3e641cd1ccb","message":"cancellation processed","state":"CANCEL_REQUESTED"}
-2026/10/27 22:38:32 INFO job cancellation requested job_id=job_1_e3e641cd1ccb state=CANCEL_REQUESTED
+22:38:32 INFO job cancellation requested job_id=job_1_e3e641cd1ccb state=CANCEL_REQUESTED
     sec022_probe_test.go:73: cancel #2: HTTP 200 {"job_id":"job_1_e3e641cd1ccb","message":"cancellation processed","state":"CANCEL_REQUESTED"}
-2026/10/27 22:38:32 INFO job result committed job_id=job_1_e3e641cd1ccb attempt_id=att_1_4f9ee3bfdc7b final_state=SUCCEEDED exit_code=0
+22:38:32 INFO job result committed job_id=job_1_e3e641cd1ccb attempt_id=att_1_4f9ee3bfdc7b final_state=SUCCEEDED exit_code=0
     sec022_probe_test.go:77: late worker commit: HTTP 200 {"job_state":"SUCCEEDED","status":"COMMITTED"}
-    sec022_probe_test.go:80: job A after commit: HTTP 200 {"id":"job_1_e3e641cd1ccb","task_type":"echo","payload":{"message":"probe"},"state":"SUCCEEDED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_1_4f9ee3bfdc7b","created_at":"2026-10-27T17:08:32.023761298Z","updated_at":"2026-10-27T17:08:32.033689824Z","cancel_requested_at":"2026-10-27T17:08:32.028885483Z","result":{"exit_code":0,"output":"done"}}
-    sec022_probe_test.go:84: attempts of job A: HTTP 200 {"attempts":[{"id":"att_1_4f9ee3bfdc7b","job_id":"job_1_e3e641cd1ccb","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"81632f54c892ab4a9e4ada82acf8153b568283acdc03a3eca99f1126b482a8fc","state":"COMPLETED","started_at":"2026-10-27T17:08:32.026230606Z","finished_at":"2026-10-27T17:08:32.033689824Z","exit_code":0,"output":"done"}],"job_id":"job_1_e3e641cd1ccb"}
-    sec022_probe_test.go:94: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":1,"supported_tasks":["echo"],"last_heartbeat_at":"2026-10-27T17:08:32.020935953Z","registered_at":"2026-10-27T17:08:32.020935953Z"}]}
-2026/10/27 22:38:32 INFO job submitted and queued job_id=job_2_3a3ffeae2ee0 task_type=echo state=QUEUED max_attempts=3
-2026/10/27 22:38:32 INFO job dispatched to worker job_id=job_2_3a3ffeae2ee0 attempt_id=att_2_ee6d4c8a94aa attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
+    sec022_probe_test.go:80: job A after commit: HTTP 200 {"id":"job_1_e3e641cd1ccb","task_type":"echo","payload":{"message":"probe"},"state":"SUCCEEDED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_1_4f9ee3bfdc7b","created_at":"17:08:32.023761298Z","updated_at":"17:08:32.033689824Z","cancel_requested_at":"17:08:32.028885483Z","result":{"exit_code":0,"output":"done"}}
+    sec022_probe_test.go:84: attempts of job A: HTTP 200 {"attempts":[{"id":"att_1_4f9ee3bfdc7b","job_id":"job_1_e3e641cd1ccb","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"81632f54c892ab4a9e4ada82acf8153b568283acdc03a3eca99f1126b482a8fc","state":"COMPLETED","started_at":"17:08:32.026230606Z","finished_at":"17:08:32.033689824Z","exit_code":0,"output":"done"}],"job_id":"job_1_e3e641cd1ccb"}
+    sec022_probe_test.go:94: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":1,"supported_tasks":["echo"],"last_heartbeat_at":"17:08:32.020935953Z","registered_at":"17:08:32.020935953Z"}]}
+22:38:32 INFO job submitted and queued job_id=job_2_3a3ffeae2ee0 task_type=echo state=QUEUED max_attempts=3
+22:38:32 INFO job dispatched to worker job_id=job_2_3a3ffeae2ee0 attempt_id=att_2_ee6d4c8a94aa attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
     sec022_probe_test.go:111: poll #2 (job job_2_3a3ffeae2ee0 queued): HTTP 200 {"assignment":{"job_id":"job_2_3a3ffeae2ee0","attempt_id":"att_2_ee6d4c8a94aa","attempt_no":1,"lease_token":"hlqvmtNP53KZUh89Dx7Gpjyt1xLDkc0kZuNHondokhs","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60}}
 --- PASS: TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot (0.04s)
     --- PASS: TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot/memory (0.03s)
@@ -154,23 +153,23 @@ ok  	github.com/BlaZe08-Dev/Minicloud/tests/review	1.064s
 $ MINICLOUD_TEST_DATABASE_URL="$URL" go test -v -race -run 'TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot/postgres' ./tests/review/...
 === RUN   TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot
 === RUN   TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot/postgres
-2026/10/27 22:38:43 INFO worker registered worker_id=w_probe version=v1 slots=1 supported_tasks=[echo]
+22:38:43 INFO worker registered worker_id=w_probe version=v1 slots=1 supported_tasks=[echo]
     sec022_probe_test.go:57: register worker (1 slot): HTTP 200 {"heartbeat_interval_seconds":2,"status":"REGISTERED"}
-2026/10/27 22:38:43 INFO job submitted and queued job_id=job_1_3aa3241e8078 task_type=echo state=QUEUED max_attempts=3
-2026/10/27 22:38:43 INFO job dispatched to worker job_id=job_1_3aa3241e8078 attempt_id=att_job_1_3aa3241e8078_1 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
+22:38:43 INFO job submitted and queued job_id=job_1_3aa3241e8078 task_type=echo state=QUEUED max_attempts=3
+22:38:43 INFO job dispatched to worker job_id=job_1_3aa3241e8078 attempt_id=att_job_1_3aa3241e8078_1 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
     sec022_probe_test.go:61: poll #1: HTTP 200 {"assignment":{"job_id":"job_1_3aa3241e8078","attempt_id":"att_job_1_3aa3241e8078_1","attempt_no":1,"lease_token":"GZ_G1AyDkoahU5Mm3EQfTBgAVC9-98Mf7E3TNwxfcig","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60}}
-2026/10/27 22:38:43 INFO job cancellation requested job_id=job_1_3aa3241e8078 state=CANCEL_REQUESTED
+22:38:43 INFO job cancellation requested job_id=job_1_3aa3241e8078 state=CANCEL_REQUESTED
     sec022_probe_test.go:71: cancel #1: HTTP 200 {"job_id":"job_1_3aa3241e8078","message":"cancellation processed","state":"CANCEL_REQUESTED"}
-2026/10/27 22:38:43 INFO job cancellation requested job_id=job_1_3aa3241e8078 state=CANCEL_REQUESTED
+22:38:43 INFO job cancellation requested job_id=job_1_3aa3241e8078 state=CANCEL_REQUESTED
     sec022_probe_test.go:73: cancel #2: HTTP 200 {"job_id":"job_1_3aa3241e8078","message":"cancellation processed","state":"CANCEL_REQUESTED"}
-2026/10/27 22:38:43 INFO job result committed job_id=job_1_3aa3241e8078 attempt_id=att_job_1_3aa3241e8078_1 final_state=SUCCEEDED exit_code=0
+22:38:43 INFO job result committed job_id=job_1_3aa3241e8078 attempt_id=att_job_1_3aa3241e8078_1 final_state=SUCCEEDED exit_code=0
     sec022_probe_test.go:77: late worker commit: HTTP 200 {"job_state":"SUCCEEDED","status":"COMMITTED"}
-    sec022_probe_test.go:80: job A after commit: HTTP 200 {"id":"job_1_3aa3241e8078","task_type":"echo","payload":{"message":"probe"},"state":"SUCCEEDED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_job_1_3aa3241e8078_1","created_at":"2026-10-27T22:38:43.232184+05:30","updated_at":"2026-10-27T22:38:43.303137+05:30","result":{"exit_code":0,"output":"done"}}
-    sec022_probe_test.go:84: attempts of job A: HTTP 200 {"attempts":[{"id":"att_job_1_3aa3241e8078_1","job_id":"job_1_3aa3241e8078","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"609fb8661c9b662bc5e4a6ef1e9b055d7981af6b19306a4c53ad972d336ba751","state":"COMPLETED","started_at":"2026-10-27T22:38:43.274033+05:30","finished_at":"2026-10-27T22:38:43.303137+05:30","exit_code":0,"output":"done"}],"job_id":"job_1_3aa3241e8078"}
-    sec022_probe_test.go:94: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":1,"supported_tasks":["echo"],"last_heartbeat_at":"2026-10-27T22:38:43.222425+05:30","registered_at":"2026-10-27T22:38:43.222425+05:30"}]}
+    sec022_probe_test.go:80: job A after commit: HTTP 200 {"id":"job_1_3aa3241e8078","task_type":"echo","payload":{"message":"probe"},"state":"SUCCEEDED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_job_1_3aa3241e8078_1","created_at":"22:38:43.232184+05:30","updated_at":"22:38:43.303137+05:30","result":{"exit_code":0,"output":"done"}}
+    sec022_probe_test.go:84: attempts of job A: HTTP 200 {"attempts":[{"id":"att_job_1_3aa3241e8078_1","job_id":"job_1_3aa3241e8078","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"609fb8661c9b662bc5e4a6ef1e9b055d7981af6b19306a4c53ad972d336ba751","state":"COMPLETED","started_at":"22:38:43.274033+05:30","finished_at":"22:38:43.303137+05:30","exit_code":0,"output":"done"}],"job_id":"job_1_3aa3241e8078"}
+    sec022_probe_test.go:94: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":1,"supported_tasks":["echo"],"last_heartbeat_at":"22:38:43.222425+05:30","registered_at":"22:38:43.222425+05:30"}]}
     sec022_probe_test.go:106: SQL: worker_capacity.available_slots=1, active attempts on terminal jobs=0
-2026/10/27 22:38:43 INFO job submitted and queued job_id=job_2_24863975176b task_type=echo state=QUEUED max_attempts=3
-2026/10/27 22:38:43 INFO job dispatched to worker job_id=job_2_24863975176b attempt_id=att_job_2_24863975176b_1 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
+22:38:43 INFO job submitted and queued job_id=job_2_24863975176b task_type=echo state=QUEUED max_attempts=3
+22:38:43 INFO job dispatched to worker job_id=job_2_24863975176b attempt_id=att_job_2_24863975176b_1 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
     sec022_probe_test.go:111: poll #2 (job job_2_24863975176b queued): HTTP 200 {"assignment":{"job_id":"job_2_24863975176b","attempt_id":"att_job_2_24863975176b_1","attempt_no":1,"lease_token":"Zu_omBGBGshsQMVJtx718gwTo0O1rz45ugRl8MGGi4M","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60}}
 --- PASS: TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot (0.72s)
     --- PASS: TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot/postgres (0.71s)
@@ -354,13 +353,13 @@ PASS
 $ go test -v -race -run 'TestAudit_Point4' ./tests/review/...
 === RUN   TestAudit_Point4a_CommitTerminalJob_WrongAttemptID_And_WrongToken
 === RUN   TestAudit_Point4a_CommitTerminalJob_WrongAttemptID_And_WrongToken/memory
-2026/10/27 22:52:19 INFO worker registered worker_id=w_4a version=v1 slots=1 supported_tasks=[echo]
-2026/10/27 22:52:19 INFO job submitted and queued job_id=job_1_e82996c42a1e task_type=echo state=QUEUED max_attempts=3
-2026/10/27 22:52:19 INFO job dispatched to worker job_id=job_1_e82996c42a1e attempt_id=att_1_9e2a4d14b28d attempt_no=1 worker_id=w_4a policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/27 22:52:19 INFO job cancellation requested job_id=job_1_e82996c42a1e state=CANCEL_REQUESTED
-2026/10/27 22:52:19 WARN rejecting result for already-terminal job job_id=job_1_e82996c42a1e attempt_id=att_bogus
+22:52:19 INFO worker registered worker_id=w_4a version=v1 slots=1 supported_tasks=[echo]
+22:52:19 INFO job submitted and queued job_id=job_1_e82996c42a1e task_type=echo state=QUEUED max_attempts=3
+22:52:19 INFO job dispatched to worker job_id=job_1_e82996c42a1e attempt_id=att_1_9e2a4d14b28d attempt_no=1 worker_id=w_4a policy=fifo_pull reason="claimed by polling worker with capacity"
+22:52:19 INFO job cancellation requested job_id=job_1_e82996c42a1e state=CANCEL_REQUESTED
+22:52:19 WARN rejecting result for already-terminal job job_id=job_1_e82996c42a1e attempt_id=att_bogus
     audit_attacks_test.go:106: Case 1 API response (wrong attempt ID): HTTP 409 {"error":{"code":"JOB_ALREADY_TERMINAL","message":"job is already in a terminal state"}}
-2026/10/27 22:52:19 WARN rejecting result for already-terminal job job_id=job_1_e82996c42a1e attempt_id=att_1_9e2a4d14b28d
+22:52:19 WARN rejecting result for already-terminal job job_id=job_1_e82996c42a1e attempt_id=att_1_9e2a4d14b28d
     audit_attacks_test.go:148: Case 2 API response (wrong token, real attempt): HTTP 409 {"error":{"code":"JOB_ALREADY_TERMINAL","message":"job is already in a terminal state"}}
 --- PASS: TestAudit_Point4a_CommitTerminalJob_WrongAttemptID_And_WrongToken (0.03s)
 === RUN   TestAudit_Point4b_ConcurrentCancels
@@ -377,13 +376,13 @@ $ go test -v -race -run 'TestAudit_Point4' ./tests/review/...
 $ MINICLOUD_TEST_DATABASE_URL="$URL" go test -v -race -run 'TestAudit_Point4.*/postgres' ./tests/review/...
 === RUN   TestAudit_Point4a_CommitTerminalJob_WrongAttemptID_And_WrongToken
 === RUN   TestAudit_Point4a_CommitTerminalJob_WrongAttemptID_And_WrongToken/postgres
-2026/10/27 22:52:30 INFO worker registered worker_id=w_4a version=v1 slots=1 supported_tasks=[echo]
-2026/10/27 22:52:30 INFO job submitted and queued job_id=job_1_7ec132eee6b8 task_type=echo state=QUEUED max_attempts=3
-2026/10/27 22:52:30 INFO job dispatched to worker job_id=job_1_7ec132eee6b8 attempt_id=att_job_1_7ec132eee6b8_1 attempt_no=1 worker_id=w_4a policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/27 22:52:30 INFO job cancellation requested job_id=job_1_7ec132eee6b8 state=CANCEL_REQUESTED
-2026/10/27 22:52:30 WARN rejecting result for already-terminal job job_id=job_1_7ec132eee6b8 attempt_id=att_bogus
+22:52:30 INFO worker registered worker_id=w_4a version=v1 slots=1 supported_tasks=[echo]
+22:52:30 INFO job submitted and queued job_id=job_1_7ec132eee6b8 task_type=echo state=QUEUED max_attempts=3
+22:52:30 INFO job dispatched to worker job_id=job_1_7ec132eee6b8 attempt_id=att_job_1_7ec132eee6b8_1 attempt_no=1 worker_id=w_4a policy=fifo_pull reason="claimed by polling worker with capacity"
+22:52:30 INFO job cancellation requested job_id=job_1_7ec132eee6b8 state=CANCEL_REQUESTED
+22:52:30 WARN rejecting result for already-terminal job job_id=job_1_7ec132eee6b8 attempt_id=att_bogus
     audit_attacks_test.go:106: Case 1 API response (wrong attempt ID): HTTP 409 {"error":{"code":"JOB_ALREADY_TERMINAL","message":"job is already in a terminal state"}}
-2026/10/27 22:52:30 WARN rejecting result for already-terminal job job_id=job_1_7ec132eee6b8 attempt_id=att_job_1_7ec132eee6b8_1
+22:52:30 WARN rejecting result for already-terminal job job_id=job_1_7ec132eee6b8 attempt_id=att_job_1_7ec132eee6b8_1
     audit_attacks_test.go:148: Case 2 API response (wrong token, real attempt): HTTP 409 {"error":{"code":"JOB_ALREADY_TERMINAL","message":"job is already in a terminal state"}}
 --- PASS: TestAudit_Point4a_CommitTerminalJob_WrongAttemptID_And_WrongToken (1.06s)
 === RUN   TestAudit_Point4b_ConcurrentCancels

@@ -4,7 +4,7 @@ This runbook sets up a remote MiniCloud worker on a second Linux machine (machin
 
 **Scope and guarantees:**
 - **In-process tasks only** (`echo`, `sleep`, `sha256_loop`) on machine 2 (OD-53 A). Both machines have Docker and Tailscale installed; this setup uses neither.
-- **Started by hand** in a terminal on machine 2 (OD-56 C). After the two-machine run passed (2026-12-18, `docs/runs/2026-12-18-two-machine.md`), [Part 6](#part-6-run-the-worker-as-a-systemd-service-v3-4e) installs it as a `systemd` service instead (slice `V3-4e`).
+- **Started by hand** in a terminal on machine 2 (OD-56 C). After the two-machine run passed (`docs/runs/two-machine.md`), [Part 6](#part-6-run-the-worker-as-a-systemd-service-v3-4e) installs it as a `systemd` service instead (slice `V3-4e`).
 - **PostgreSQL stays on `127.0.0.1:5433` on machine 1.** Never expose Postgres to the LAN or copy a database URL or `.env` to machine 2.
 - **Never copy** `ca.key`, `server.key`, an API bearer token (`mct_...`), or `.env` to machine 2. Machine 2 receives only the static worker binary, `ca.crt`, and a single-use enrollment token (`mce_...`, mode `0600`).
 - **Never clone machine 2's disk after the worker's first start.** The copy would share its node identity (ADR-0027 Section 4.3 item 6).
@@ -64,7 +64,7 @@ ip -br -4 addr show wlo1      # machine 1: expect 192.168.1.25/24
 ip -br -4 addr show wlp2s0    # machine 2: expect 192.168.1.14/24
 ```
 
-**Without the router: a manual address with `nmcli`** `[Changes machine 1 or 2]`. Used in the 2026-12-18 run for T7. Pick a free address outside the router's DHCP pool if you know it; `<conn>` is the connection name, `<router>` usually `192.168.1.1`:
+**Without the router: a manual address with `nmcli`** `[Changes machine 1 or 2]`. Used in the run for T7. Pick a free address outside the router's DHCP pool if you know it; `<conn>` is the connection name, `<router>` usually `192.168.1.1`:
 
 ```bash
 nmcli -g GENERAL.CONNECTION device show wlo1      # prints <conn>; wlp2s0 on machine 2
@@ -303,7 +303,7 @@ enrollment token et_<id>, single use, expires <timestamp>; shown once, give it t
 
 ## Part 2: Machine 2 (Remote Worker)
 
-### Step 10: Preflight checks on machine 2 (read-only) — T3 (run 2026-12-18, passed)
+### Step 10: Preflight checks on machine 2 (read-only) — T3 (run, passed)
 
 Check the distribution, architecture, glibc version (informational — the static binary does not depend on it), clock, free disk, `curl`, and that no HTTP proxy is set (ADR-0027 Section 8.1 item 1, G11):
 
@@ -322,9 +322,9 @@ env | grep -i proxy || echo "no proxy env set"
 - `timedatectl` shows `System clock synchronized: yes`.
 - The last line is `no proxy env set`. If a proxy is set, unset it in T3 before going on, so worker traffic is not sent through it.
 
-### Step 11: Copy files to machine 2 and verify SHA-256 sums — T3 `[Changes machine 2]` (run 2026-12-18, passed)
+### Step 11: Copy files to machine 2 and verify SHA-256 sums — T3 `[Changes machine 2]` (run, passed)
 
-Copy **only** the static worker, `ca.crt` and `enroll.tok`. `scp` from machine 2 needs an SSH server on machine 1 (`systemctl is-active ssh` prints `active`; it was there in the 2026-12-18 run). Each `scp` asks for `neelesh`'s password on machine 1; the first one also asks you to accept machine 1's host key:
+Copy **only** the static worker, `ca.crt` and `enroll.tok`. `scp` from machine 2 needs an SSH server on machine 1 (`systemctl is-active ssh` prints `active`; it was there in the run). Each `scp` asks for `neelesh`'s password on machine 1; the first one also asks you to accept machine 1's host key:
 
 ```bash
 mkdir -p -m 0700 "$HOME/minicloud"
@@ -345,7 +345,7 @@ Now delete machine 1's copy of the token, in **T2**:
 rm -f "$HOME/.config/minicloud-tls/enroll.tok"
 ```
 
-### Step 12: Add `mc-coord` to `/etc/hosts` and write the worker settings — T3 `[Changes machine 2]` `[Needs sudo]` (run 2026-12-18, passed)
+### Step 12: Add `mc-coord` to `/etc/hosts` and write the worker settings — T3 `[Changes machine 2]` `[Needs sudo]` (run, passed)
 
 Machine 2 reaches machine 1 by the name `mc-coord` (OD-52 A+B). The static worker uses Go's own resolver, which reads `/etc/hosts`. In a two-place setup (OD-63 A), `/etc/hosts` keeps **two** `mc-coord` lines—home Wi-Fi first and Tailscale second—so nothing is edited when travelling (the one exception is case F3 in [Two-place network](two-place-network.md#3-mint-etchosts-order-wi-fi-first-tailscale-second-owner-setup)). The command below adds only the first (Wi-Fi) line; see [Two-place network Section 3](two-place-network.md#3-mint-etchosts-order-wi-fi-first-tailscale-second-owner-setup) for adding the second (Tailscale) line:
 
@@ -374,7 +374,7 @@ END
 
 Load `worker.env` again in every new terminal on machine 2 before running the worker.
 
-### Step 13: Check that 8443 is reachable and PostgreSQL is not (read-only) — T3 (run 2026-12-18, passed)
+### Step 13: Check that 8443 is reachable and PostgreSQL is not (read-only) — T3 (run, passed)
 
 Run both. The second result proves something only if the first one works:
 
@@ -395,7 +395,7 @@ If the first command fails, stop here. The enrollment token is still unused:
 - **Could not resolve host:** hosts file (Step 12).
 - **Certificate error:** wrong `ca.crt`, a missing name in the certificate (Step 4), or a wrong clock (Step 10).
 
-### Step 14: Enroll machine 2 and approve on machine 1 — T3, then T2 `[Changes machine 2]` (run 2026-12-18, passed)
+### Step 14: Enroll machine 2 and approve on machine 1 — T3, then T2 `[Changes machine 2]` (run, passed)
 
 In **T3**, enroll. This creates `~/.minicloud/` (mode `0700`) and `node.key` (mode `0600`, never leaves machine 2), and sends a signing request with the one-time token:
 
@@ -424,7 +424,7 @@ Approve only if this is the fingerprint the worker printed. Approve? [y/N] y
 node approved: <node_id> sha256:<fp>
 ```
 
-### Step 15: Start the worker by hand on machine 2 — T3 (run 2026-12-18, passed)
+### Step 15: Start the worker by hand on machine 2 — T3 (run, passed)
 
 ```bash
 . "$HOME/minicloud/worker.env"
@@ -433,7 +433,7 @@ node approved: <node_id> sha256:<fp>
 
 **Expected output:** JSON log lines that include `"msg":"worker successfully registered with coordinator","worker_id":"mint-1"`. Leave it running.
 
-### Step 16: Verify `HEALTHY` and run a smoke-test job — T2 (run 2026-12-18, passed)
+### Step 16: Verify `HEALTHY` and run a smoke-test job — T2 (run, passed)
 
 ```bash
 ./bin/mc workers
@@ -458,7 +458,7 @@ Then, with that job ID:
 
 It shows `State: SUCCEEDED`, `Exit Code: 0` and `Output: {"slept_ms":200}`.
 
-### Step 17: Stop the worker — T3 `(run 2026-12-18, passed)`
+### Step 17: Stop the worker — T3 `(run, passed)`
 
 Press `Ctrl-C` in T3. The worker logs `"received termination signal, stopping worker agent"`, then `"worker process exited cleanly"`, and exits `0`.
 
@@ -475,13 +475,13 @@ Follow [ADR-0026](../adr/0026-node-agent-evolution.md) Section 7.5 (also summari
    ./bin/mc admin worker drain mint-1 --wait
    ```
    Expected output: `worker drained: mint-1` followed by `worker drained and idle: mint-1`.
-2. **T3 — stop the worker:** press `Ctrl-C`. `(drain/upgrade/restart ran 2026-12-18, 2026-12-23, and 2026-12-24)`
+2. **T3 — stop the worker:** press `Ctrl-C`. `(drain/upgrade/restart ran)`
 3. **T2 — build the new static binary:**
    ```bash
    make build-worker-static
    sha256sum bin/worker-static
    ```
-4. **T3 — keep a backup and replace the binary:** `[Changes machine 2]` `(run 2026-12-18, 2026-12-23, and 2026-12-24, passed)`
+4. **T3 — keep a backup and replace the binary:** `[Changes machine 2]` `(run, and, passed)`
    ```bash
    cp "$HOME/minicloud/worker" "$HOME/minicloud/worker.prev"
    scp neelesh@192.168.1.25:MiniCloud/bin/worker-static "$HOME/minicloud/worker.new"
@@ -492,7 +492,7 @@ Follow [ADR-0026](../adr/0026-node-agent-evolution.md) Section 7.5 (also summari
    ```bash
    mv "$HOME/minicloud/worker.new" "$HOME/minicloud/worker"
    ```
-5. **T3 — start it again as in Step 15.** `worker.env` keeps the same worker ID, so the worker re-registers and stays `DRAINING` across the restart. `(run 2026-12-18, 2026-12-23, and 2026-12-24, passed)`
+5. **T3 — start it again as in Step 15.** `worker.env` keeps the same worker ID, so the worker re-registers and stays `DRAINING` across the restart. `(run, and, passed)`
 6. **T2 — undrain and verify:**
    ```bash
    ./bin/mc admin worker undrain mint-1
@@ -528,7 +528,7 @@ Follow [ADR-0026](../adr/0026-node-agent-evolution.md) Section 7.5 (also summari
 
 ## Run the Two-Machine Test
 
-`scripts/test-two-machine.sh` runs steps T0 to T9 of [ADR-0027](../adr/0027-multi-machine.md) Section 9.2. You need both laptops next to each other. The script itself needs about 7 minutes (measured in a rehearsal on one machine); your own actions come on top, and T7 (the router) takes the longest. Start it on machine 1. It prints every action for you ("turn Wi-Fi off on the Mint laptop"), checks the result in the database, and prints PASS or FAIL. It never logs in to machine 2 and never changes a network setting. `(run 2026-12-18, passed: [2026-12-18-two-machine.md](../runs/2026-12-18-two-machine.md))`
+`scripts/test-two-machine.sh` runs steps T0 to T9 of [ADR-0027](../adr/0027-multi-machine.md) Section 9.2. You need both laptops next to each other. The script itself needs about 7 minutes (measured in a rehearsal on one machine); your own actions come on top, and T7 (the router) takes the longest. Start it on machine 1. It prints every action for you ("turn Wi-Fi off on the Mint laptop"), checks the result in the database, and prints PASS or FAIL. It never logs in to machine 2 and never changes a network setting. `(run, passed: [two-machine.md](../runs/two-machine.md))`
 
 **Before you start:**
 - Steps 1 and 6 (addresses, firewall) and the `mc-coord` line of Step 12 are done. The other steps are not needed: the test brings its own certificates, tokens and worker.
@@ -541,10 +541,10 @@ cd ~/MiniCloud-claude
 ./scripts/test-two-machine.sh
 ```
 
-- **Keep Wi-Fi off until it says NOW.** In the 2026-12-18 run, T4 failed twice because Wi-Fi on machine 1 was switched on again 1 to 4 s after it was switched off (`journalctl -u NetworkManager` shows both `radio-control` lines); the script now says `address back` when that happens.
+- **Keep Wi-Fi off until it says NOW.** In the run, T4 failed twice because Wi-Fi on machine 1 was switched on again 1 to 4 s after it was switched off (`journalctl -u NetworkManager` shows both `radio-control` lines); the script now says `address back` when that happens.
 - **When it says NOW, act at once.** The worker on machine 2 keeps a finished result for only 60 seconds while it is cut off. If a step fails because you were too slow, type `again`.
 - T2 to T9 can be skipped with `skip`. A run with a skipped step ends with `RESULT: INCOMPLETE`, not `PASS`. T7 changes machine 1's address (router reservation, or `nmcli` as in Step 1) and puts it back.
-- **T6a needs suspend on machine 2.** A laptop used as a server may have suspend masked (`systemctl status suspend.target` shows `masked`); then Suspend does nothing, or, as on the Mint laptop on 2026-12-18 after unmasking, the laptop may reboot instead of resuming (`uptime -s` shows the reboot; `m2.sh slept` prints 0). Unmask only for the test (`sudo systemctl unmask sleep.target suspend.target`) and mask again afterwards (`sudo systemctl mask sleep.target suspend.target`).
+- **T6a needs suspend on machine 2.** A laptop used as a server may have suspend masked (`systemctl status suspend.target` shows `masked`); then Suspend does nothing, or, as on the Mint laptop after unmasking, the laptop may reboot instead of resuming (`uptime -s` shows the reboot; `m2.sh slept` prints 0). Unmask only for the test (`sudo systemctl unmask sleep.target suspend.target`) and mask again afterwards (`sudo systemctl mask sleep.target suspend.target`).
 - The log stays in `~/minicloud-runs/two-machine-<time>/`. At the end, stop the worker on machine 2 and run `rm -rf ~/minicloud-test` there.
 
 ---
@@ -567,7 +567,7 @@ Commands on machine 1 need `mc.env` (for `mc`) or `coordinator.env` (for `coordi
 
 ## Part 6: Run the Worker as a systemd Service (V3-4e)
 
-The unit file is [`deployments/systemd/minicloud-worker.service`](../../deployments/systemd/minicloud-worker.service) (ADR-0027 Section 8.1 item 7, OD-56 C). It runs the worker as `blazeee` with the settings of Step 12, starts it at boot after `network-online.target`, and restarts it 30 s after an error exit, at most 5 starts in 10 minutes. Why the limit: a revoked node and a failed first registration both exit with status 1, so a revoked worker would otherwise restart forever. A late network needs no restart: an approved worker retries `GET /v1/enroll/status` until the coordinator answers (`internal/worker/enroll.go` `waitApproved`). Exit status 78 (`worker distrust`, [worker-distrust.md](worker-distrust.md)) is never restarted (`RestartPreventExitStatus=78`). A stop (`systemctl stop`, or the worker's own clean exit) is not restarted (run 2026-12-18, passed; see [the run record](../runs/2026-12-18-two-machine.md#systemd-service-checks-v3-4e-runbook-part-6)).
+The unit file is [`deployments/systemd/minicloud-worker.service`](../../deployments/systemd/minicloud-worker.service) (ADR-0027 Section 8.1 item 7, OD-56 C). It runs the worker as `blazeee` with the settings of Step 12, starts it at boot after `network-online.target`, and restarts it 30 s after an error exit, at most 5 starts in 10 minutes. Why the limit: a revoked node and a failed first registration both exit with status 1, so a revoked worker would otherwise restart forever. A late network needs no restart: an approved worker retries `GET /v1/enroll/status` until the coordinator answers (`internal/worker/enroll.go` `waitApproved`). Exit status 78 (`worker distrust`, [worker-distrust.md](worker-distrust.md)) is never restarted (`RestartPreventExitStatus=78`). A stop (`systemctl stop`, or the worker's own clean exit) is not restarted (run, passed; see [the run record](../runs/two-machine.md#systemd-service-checks-v3-4e-runbook-part-6)).
 
 **Wi-Fi at boot.** The worker can only connect at boot if the Wi-Fi connection comes up before anyone logs in. That holds when the connection is for all users and its password is stored by the system, not in your keyring:
 
@@ -577,7 +577,7 @@ nmcli -g connection.permissions,802-11-wireless-security.psk-flags connection sh
 
 An empty first field and `0` mean yes. Otherwise: `nmcli connection modify "<conn>" connection.permissions '' 802-11-wireless-security.psk-flags 0`, which asks for the Wi-Fi password once (`[Needs sudo]` may apply).
 
-### Install — T3 `[Changes machine 2]` `[Needs sudo]` (run 2026-12-18, passed)
+### Install — T3 `[Changes machine 2]` `[Needs sudo]` (run, passed)
 
 Steps 10 to 14 are done, and the worker is stopped (`Ctrl-C`). Copy the unit from machine 1 and install it:
 
@@ -593,7 +593,7 @@ Expected: `Active: active (running)`, and in T2 `./bin/mc workers` shows `mint-1
 
 Upgrade (Part 3) with the service: replace `Ctrl-C` with `sudo systemctl stop minicloud-worker`, and "start it again" with `sudo systemctl start minicloud-worker`.
 
-### Test by hand — T3 and T2 `[Changes machine 2]` `[Needs sudo]` (run 2026-12-18, passed)
+### Test by hand — T3 and T2 `[Changes machine 2]` `[Needs sudo]` (run, passed)
 
 Three checks, each with what to expect. Run them in this order; the last one ends with a new enrollment.
 
@@ -612,7 +612,7 @@ Three checks, each with what to expect. Run them in this order; the last one end
    systemctl show minicloud-worker -p NRestarts
    journalctl -u minicloud-worker --since -5min | grep -c 'starting MiniCloud worker process'
    ```
-   Expected: `failed`, `NRestarts` at most `5`, and the service stopped with `Start request repeated too quickly`. Note that the 5-in-10-minutes limit (`StartLimitBurst=5`, `StartLimitIntervalSec=600`) counts every start of the unit in the window, including the boot start and any manual restart (such as check 2). So run check 3 at least 10 minutes after the last start, or expect fewer automatic restarts (for example, in the 2026-12-18 run, boot + check 2's manual restart + 3 automatic restarts reached the burst limit, leaving `NRestarts=4` and `3` in the 5-minute grep). A stop with `Start request repeated too quickly` is the pass condition. The same limit, checked on machine 1 with a stand-in that always fails (`systemd-run --user -p Restart=on-failure -p RestartSec=1 -p StartLimitIntervalSec=600 -p StartLimitBurst=5 /bin/false`), ended `failed` with `NRestarts=5` (V3-4e1). To use machine 2 again: Step 9 with `--node <node_id>`, Step 14 with `--force`, then `sudo systemctl reset-failed minicloud-worker` and `sudo systemctl start minicloud-worker`.
+   Expected: `failed`, `NRestarts` at most `5`, and the service stopped with `Start request repeated too quickly`. Note that the 5-in-10-minutes limit (`StartLimitBurst=5`, `StartLimitIntervalSec=600`) counts every start of the unit in the window, including the boot start and any manual restart (such as check 2). So run check 3 at least 10 minutes after the last start, or expect fewer automatic restarts (for example, in the run, boot + check 2's manual restart + 3 automatic restarts reached the burst limit, leaving `NRestarts=4` and `3` in the 5-minute grep). A stop with `Start request repeated too quickly` is the pass condition. The same limit, checked on machine 1 with a stand-in that always fails (`systemd-run --user -p Restart=on-failure -p RestartSec=1 -p StartLimitIntervalSec=600 -p StartLimitBurst=5 /bin/false`), ended `failed` with `NRestarts=5` (V3-4e1). To use machine 2 again: Step 9 with `--node <node_id>`, Step 14 with `--force`, then `sudo systemctl reset-failed minicloud-worker` and `sudo systemctl start minicloud-worker`.
 
 ### Uninstall — T3 `[Changes machine 2]` `[Needs sudo]` `[Not run: needs machine 2]`
 

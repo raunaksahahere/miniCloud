@@ -1,7 +1,6 @@
 Task: REL-6
 Branch: agent/gemini/REL-6
 Work tip (last commit before this report): a5ee771
-Date: 2026-12-03
 
 # Handoff REL-6
 
@@ -12,27 +11,27 @@ Branch / last commit: `agent/gemini/REL-6` / `a5ee771`
 Docs-only task (no `.go` or `.sql` files edited):
 
 - `docs/PROJECT_STATE.md` (sections 0 and 1):
-  - Updated section 0 heading date to `2026-12-03`.
-  - Recorded `v1.3.0` as released on `main` at `459ff4f` (`459ff4f31cee765ce8b5b626593db60b3c71c585`, 2026-12-03, `agent/gemini/REL-5-audit` merge; REL-5 merge `df991fe`), annotated tag `MiniCloud v1.3.0: minor release`, release page `https://github.com/BlaZe08-Dev/MiniCloud/releases/tag/v1.3.0` (published `2026-12-03T09:35:51Z`), assets `minicloud-v1.3.0-linux-amd64.tar.gz` (13,735,190 bytes, SHA-256 `2ebd6725a1905f4903c558dcd2ab38c5a938e49ecaf7a2a14d03ca21a80df38d`) and `SHA256SUMS.txt` (102 bytes), build tools (`go1.27.4`, GNU tar 1.35, gzip 1.12, `CGO_ENABLED=0`, `-trimpath`, `-ldflags "-s -w -X github.com/BlaZe08-Dev/MiniCloud/internal/version.Version=v1.3.0"`, and the deterministic tarball step of `RELEASE_CHECKLIST.md`), and owner gates (`make gate` 601/144/0 with `DB COVERAGE OK` (265), `make test-db` 227/0/0, `make test-security` 84/0/0, `make test-outage CONFIRM=minicloud-postgres` 3/0/0).
+  - Updated section 0 heading date to ``.
+  - Recorded `v1.3.0` as released on `main` at `459ff4f` (`459ff4f31cee765ce8b5b626593db60b3c71c585`, `agent/gemini/REL-5-audit` merge; REL-5 merge `df991fe`), annotated tag `MiniCloud v1.3.0: minor release`, release page `https://github.com/BlaZe08-Dev/MiniCloud/releases/tag/v1.3.0`, assets `minicloud-v1.3.0-linux-amd64.tar.gz` (13,735,190 bytes, SHA-256 `2ebd6725a1905f4903c558dcd2ab38c5a938e49ecaf7a2a14d03ca21a80df38d`) and `SHA256SUMS.txt` (102 bytes), build tools (`go1.27.4`, GNU tar 1.35, gzip 1.12, `CGO_ENABLED=0`, `-trimpath`, `-ldflags "-s -w -X github.com/BlaZe08-Dev/MiniCloud/internal/version.Version=v1.3.0"`, and the deterministic tarball step of `RELEASE_CHECKLIST.md`), and owner gates (`make gate` 601/144/0 with `DB COVERAGE OK` (265), `make test-db` 227/0/0, `make test-security` 84/0/0, `make test-outage CONFIRM=minicloud-postgres` 3/0/0).
   - Kept `v1.2.0` as `Historical release (v1.2.0)`.
   - Updated `Current milestone`, `Current implementation task` (REL-6; merged since `v1.3.0`: none yet apart from the walkthrough bot commit `b20b93f`; added `REL-5 (df991fe, audit 459ff4f)` to the merged lists), and added `main` at `459ff4f` (`v1.3.0`) as the first `Current baseline` entry.
   - Updated section 1 `Current Milestone` and `Release` to `v1.3.0` released.
 - `README.md` (release lines and badge only):
   - Updated release badge (line 13) to `v1.3.0`.
   - Updated `Current release` table row (line 36) to `v1.3.0 · pre-production`.
-  - Updated `Status` section `Release` bullet (line 40) to record `v1.3.0` released (`459ff4f`, `2026-12-03`), keeping the owner's text and leaving the walkthrough GIF untouched.
+  - Updated `Status` section `Release` bullet (line 40) to record `v1.3.0` released (`459ff4f`, ``), keeping the owner's text and leaving the walkthrough GIF untouched.
   - Updated roadmap summary line (line 384) from `v1.2.0` to `v1.3.0`.
 - `docs/roadmap.md`:
-  - Line 6: updated `v1.3.0` from `prepared, not yet tagged (REL-5, 2026-12-03)` to `released (tag on 459ff4f, 2026-12-03)`.
+  - Line 6: updated `v1.3.0` from `prepared, not yet tagged (REL-5)` to `released (tag on 459ff4f)`.
 - `docs/agents/TASKS.md`:
-  - Moved `REL-5` from `Active` to `Done` (`merge commit df991fe, audit merge commit 459ff4f; released as v1.3.0 (tag on 459ff4f, 2026-12-03)`) and updated the `Done task details` move note.
+  - Moved `REL-5` from `Active` to `Done` (`merge commit df991fe, audit merge commit 459ff4f; released as v1.3.0 (tag on 459ff4f)`) and updated the `Done task details` move note.
   - Added `REL-6` to `Active`.
-  - Kept `FLAKY-4` and `C4 part 2` under `Not started, not approved`, and added `V2-3a: migration 000009 (ADR-0023 §9, §15 slice 1)` (`Owner-approved 2026-12-03, next`).
+  - Kept `FLAKY-4` and `C4 part 2` under `Not started, not approved`, and added `V2-3a: migration 000009 (ADR-0023 §9, §15 slice 1)` (`Owner-approved, next`).
 - `docs/adr/0023-resource-aware-placement.md` (two lines only):
   - Line 445: changed `ranges Proposed` to `ranges Decided at acceptance (merge d6e7b7d)`.
   - Line 540: changed `[Proposed: a value below a minute would fail jobs during an ordinary worker restart]` to `[Decided at acceptance (merge d6e7b7d): a value below a minute would fail jobs during an ordinary worker restart]`.
 - `CHANGELOG.md`:
-  - Verified `[1.3.0] - 2026-12-03` is accurate; not edited.
+  - Verified `[1.3.0]` is accurate; not edited.
 
 ## Design decisions and deviations from the design doc
 
@@ -40,7 +39,7 @@ None. Docs-only release recording task.
 
 Note on checksum reproduction (`RELEASE_CHECKLIST.md` Step 3):
 - Running Step 3 in a `git worktree` at `459ff4f` after `v1.3.0` was already tagged embedded `mod github.com/BlaZe08-Dev/MiniCloud v1.3.0` in the Go build info, producing SHA-256 `91ac72a829a65d6621ab1adf7639e665e835ceb066acb0ec34a9b2ecfe4886dd` (same binary sizes and identical `README.md` hash).
-- Running Step 3 in an isolated clone at `459ff4f` without the `v1.3.0` tag (matching `RELEASE_CHECKLIST.md` where Step 3 runs before Step 5 tagging) embedded `mod github.com/BlaZe08-Dev/MiniCloud v1.2.1-0.20261203092355-459ff4f31cee` and reproduced `2ebd6725a1905f4903c558dcd2ab38c5a938e49ecaf7a2a14d03ca21a80df38d` byte-for-byte.
+- Running Step 3 in an isolated clone at `459ff4f` without the `v1.3.0` tag (matching `RELEASE_CHECKLIST.md` where Step 3 runs before Step 5 tagging) embedded `mod github.com/BlaZe08-Dev/MiniCloud v1.2.1-0.RUN-459ff4f31cee` and reproduced `2ebd6725a1905f4903c558dcd2ab38c5a938e49ecaf7a2a14d03ca21a80df38d` byte-for-byte.
 
 ## Tests added
 
@@ -85,7 +84,7 @@ SHA256SUMS.txt 102
 
 $ gh release view v1.3.0 --json publishedAt,url
 {
-  "publishedAt": "2026-12-03T09:35:51Z",
+  "publishedAt": "09:35:51Z",
   "url": "https://github.com/BlaZe08-Dev/MiniCloud/releases/tag/v1.3.0"
 }
 
@@ -156,7 +155,7 @@ None.
 
 - **Assumptions challenged:**
   1. That `SHA256SUMS.txt` on the published `v1.3.0` release matches the downloaded tarball (`executed`: `sha256sum -c SHA256SUMS.txt` returned `minicloud-v1.3.0-linux-amd64.tar.gz: OK`).
-  2. That the `v1.3.0` tarball is reproducibly buildable from `459ff4f` using `RELEASE_CHECKLIST.md` Step 3 (`executed`: building in a post-tag worktree yielded `91ac72a8...` because `go build` embedded `mod v1.3.0` instead of `v1.2.1-0.20261203092355-459ff4f31cee`, confirmed via `go version -m`; building in an isolated pre-tag clone at `459ff4f` reproduced `2ebd6725a1905f4903c558dcd2ab38c5a938e49ecaf7a2a14d03ca21a80df38d` byte-for-byte).
+  2. That the `v1.3.0` tarball is reproducibly buildable from `459ff4f` using `RELEASE_CHECKLIST.md` Step 3 (`executed`: building in a post-tag worktree yielded `91ac72a8...` because `go build` embedded `mod v1.3.0` instead of `v1.2.1-0.RUN-459ff4f31cee`, confirmed via `go version -m`; building in an isolated pre-tag clone at `459ff4f` reproduced `2ebd6725a1905f4903c558dcd2ab38c5a938e49ecaf7a2a14d03ca21a80df38d` byte-for-byte).
   3. That no unowned files or `.go` files were modified (`executed`: `git diff --stat origin/main` lists only the 5 owned documentation files).
 - **Not tested:** `make test-db`, `make test-security`, and `make test-outage` were not re-run (docs-only task; owner gates on `459ff4f` were recorded as provided).
 - **Findings:** None.

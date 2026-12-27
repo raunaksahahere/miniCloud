@@ -1,13 +1,12 @@
 Task: V3-GATE-G1
 Branch: agent/claude/V3-gate-g1
 Work tip (last commit before this report): 31dc3b9
-Date: 2026-12-23
 
 # Handoff V3-GATE-G1
 
 Branch / last commit: `agent/claude/V3-gate-g1`, `31dc3b9`, from `origin/main` `8970e7e`, merged with `c55d04d` (V3-5k and V3-GATE-DOCS). Auditor: Gemini.
 
-**Result: B2, B3 and B4 are closed. B1 and B5 closed with the merges, so only B6 is open: all suites on one release commit.** The gate itself was not run. Full run record: `docs/runs/2026-12-23-v3-gate-g1.md`.
+**Result: B2, B3 and B4 are closed. B1 and B5 closed with the merges, so only B6 is open: all suites on one release commit.** The gate itself was not run. Full run record: `docs/runs/v3-gate-g1.md`.
 
 **Needs the owner:** two empty test volumes are left on Zorin, because the repository's guard hook does not let an agent delete volumes. Remove them with `docker volume rm minicloud_pgdata_clean minicloud_pgdata_clean2`. Everything else I created is removed.
 
@@ -87,7 +86,7 @@ Open questions for the orchestrator: none.
 
 # Fix round 1 (V3-GATE-G1-fix1)
 
-Work tip (last commit before this section): `b262fcb`. Date: 2026-12-23. First merged `origin/agent/gemini/V3-gate-g1-audit` (`45f9bd5`).
+Work tip (last commit before this section): `b262fcb`. First merged `origin/agent/gemini/V3-gate-g1-audit` (`45f9bd5`).
 
 **Both findings are fixed. The orchestrator reviews; no second audit.**
 

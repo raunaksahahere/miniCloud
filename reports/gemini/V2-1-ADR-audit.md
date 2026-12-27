@@ -1,7 +1,6 @@
 Task: V2-1-ADR-audit
 Branch: agent/gemini/V2-1-ADR-audit
 Work tip (last commit before this report): 846f882
-Date: 2026-11-20
 
 # V2-1-ADR-audit: Read-only Audit of ADR-0022 (Node and Capability Model)
 

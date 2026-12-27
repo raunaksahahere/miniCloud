@@ -1,7 +1,6 @@
 Task: V3-1-MEASURE-audit
 Branch: agent/gemini/V3-1-MEASURE-audit
 Work tip (last commit before this report): bea40e0
-Date: 2026-12-14
 
 # Review V3-1-MEASURE
 
@@ -21,7 +20,7 @@ Real Docker was used **only** through `sudo -n -u mcworker /usr/local/libexec/mi
            runner_test.go:97: good inspect reported [HostConfig.Mounts]
        --- FAIL: TestVerify_GoodPasses_EachMutationFails (0.00s)
        === RUN   TestExecute_HappyPath
-       2026/12/14 13:09:48 WARN container: declining the attempt step=create_verify err="container verification mismatch: [HostConfig.Mounts]"
+       13:09:48 WARN container: declining the attempt step=create_verify err="container verification mismatch: [HostConfig.Mounts]"
            runner_test.go:279: Execute = "", declined: container_unavailable; want "hi\n", nil
        --- FAIL: TestExecute_HappyPath (0.01s)
        FAIL
@@ -138,11 +137,11 @@ All executed against the real `mcworker` rootless daemon via `mc-test-as-mcworke
    ```
    === RUN   TestAudit_SpotCheckProbes
    === RUN   TestAudit_SpotCheckProbes/P3_tmpfs_memory
-       audit_attack_test.go:151: stdout="dd_rc=137\n-rw-r--r--    1 root     root      31629312 Dec 14 07:40 /work/f\n" stderr="Killed\n" startErr=0 state=map[Dead:false Error: ExitCode:0 FinishedAt:2026-12-14T07:40:40.014808289Z OOMKilled:true Paused:false Pid:0 Restarting:false Running:false StartedAt:2026-12-14T07:40:39.903949727Z Status:exited] inspectErr=<nil>
+       audit_attack_test.go:151: stdout="dd_rc=137\n-rw-r--r--    1 root     root      31629312 07:40 /work/f\n" stderr="Killed\n" startErr=0 state=map[Dead:false Error: ExitCode:0 FinishedAt:07:40:40.014808289Z OOMKilled:true Paused:false Pid:0 Restarting:false Running:false StartedAt:07:40:39.903949727Z Status:exited] inspectErr=<nil>
    === RUN   TestAudit_SpotCheckProbes/P7_tmpfs_owner_uid997
        audit_attack_test.go:167: stdout="overlay / overlay ro,relatime,lowerdir=/home/mcworker/.local/share/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/119/fs:/home/mcworker/.local/share/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/2/fs,upperdir=/home/mcworker/.local/share/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/120/fs,workdir=/home/mcworker/.local/share/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/120/work,redirect_dir=nofollow,userxattr 0 0\ntmpfs /tmp tmpfs rw,nosuid,nodev,noexec,relatime,size=8192k,uid=997,gid=985,inode64 0 0\ntmpfs /work tmpfs rw,nosuid,nodev,noexec,relatime,size=16384k,uid=997,gid=985,inode64 0 0\n" stderr="" startErr=0
    === RUN   TestAudit_SpotCheckProbes/P11_OOM
-       audit_attack_test.go:185: stdout="" stderr="Killed\n" startErr=0 state=map[Dead:false Error: ExitCode:137 FinishedAt:2026-12-14T07:40:40.693539847Z OOMKilled:true Paused:false Pid:0 Restarting:false Running:false StartedAt:2026-12-14T07:40:40.409678167Z Status:exited] inspectErr=<nil>
+       audit_attack_test.go:185: stdout="" stderr="Killed\n" startErr=0 state=map[Dead:false Error: ExitCode:137 FinishedAt:07:40:40.693539847Z OOMKilled:true Paused:false Pid:0 Restarting:false Running:false StartedAt:07:40:40.409678167Z Status:exited] inspectErr=<nil>
    --- PASS: TestAudit_SpotCheckProbes (0.96s)
    ```
 

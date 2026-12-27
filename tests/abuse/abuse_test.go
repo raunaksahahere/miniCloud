@@ -103,7 +103,7 @@ func TestAbuse_MalformedBodies(t *testing.T) {
 	})
 }
 
-// TestAbuse_TrailingDuplicateUnknownFields pins OD-27 (C3, ADR-0004 amendment 2026-12-02), which
+// TestAbuse_TrailingDuplicateUnknownFields pins OD-27 (C3, ADR-0004 amendment), which
 // fixed F-4e-8 (SEC-038, trailing data after the JSON value was ignored) and F-4e-9 (SEC-039,
 // duplicate keys resolved to the last value): both are now 400 MALFORMED_JSON with nothing stored,
 // including names that differ only in case. Unknown keys are still ignored, and client-supplied

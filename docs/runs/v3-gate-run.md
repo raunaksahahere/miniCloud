@@ -1,10 +1,10 @@
-# V3 gate run for v1.5.0, 2026-12-23 to 2026-12-24 (V3-GATE-RUN)
+# V3 gate run for v1.5.0 (V3-GATE-RUN)
 
 Run by Claude Code on Zorin, following `docs/security/v3-gate.md` Section 6. All times are IST. Every result is **executed** unless it says otherwise.
 
 **Tested commit: `0165f8a3fc6385325f6fd8d012b97b764326e6b0`** (`origin/main`, merge of PR #193, `internal/version` `v1.5.0`). The tree was clean and on this commit before each of steps 2 to 8; the clones of step 9 were checked to be on it too.
 
-**Result: all 12 steps passed on `0165f8a`.** Steps 1 to 9 were run by Claude Code (2026-12-23 to 2026-12-24); steps 10 to 12 were run by the owner (2026-12-24). The V3 gate passed on `0165f8a`. This file is on a later commit than the tested one. Its branch is merged after the tag, so that the tag stays on the tested commit.
+**Result: all 12 steps passed on `0165f8a`.** Steps 1 to 9 were run by Claude Code (to); steps 10 to 12 were run by the owner. The V3 gate passed on `0165f8a`. This file is on a later commit than the tested one. Its branch is merged after the tag, so that the tag stays on the tested commit.
 
 ## 1. Results
 
@@ -22,9 +22,9 @@ Go 1.27.4, linux/amd64, kernel 7.0.0-44-generic, AMD Ryzen 7 7445HS, 14 GiB RAM.
 | 8 | `flock ~/.minicloud-heavy.lock make test-stress` | 00:19:17 | 00:21:48 | 2 (6 subtests) | 0 | 0 | PASS |
 | 9 | README "From a clean checkout", new clone, run 1 | 00:22:05 | 00:23:16 | 1233 | 277 | 0 | PASS, log incomplete (Section 4) |
 | 9 | the same, second new clone, run 2 | 00:23:31 | 00:24:45 | 1233 | 277 | 0 | PASS, log complete |
-| 10 | `make test-outage CONFIRM=minicloud-postgres` (owner) | 2026-12-24 | | 3 | 0 | 0 | PASS (11.545 s, Section 6) |
+| 10 | `make test-outage CONFIRM=minicloud-postgres` (owner) | | | 3 | 0 | 0 | PASS (11.545 s, Section 6) |
 | 11 | Both laptops on the release commit, and the short check (owner) | 10:41 | 10:45 | | | | PASS with notes (Section 6) |
-| 12 | After the tag: `make release TAG=v1.5.0`, `make verify-release TAG=v1.5.0` (owner) | 2026-12-24 | | | | | PASS (Section 6) |
+| 12 | After the tag: `make release TAG=v1.5.0`, `make verify-release TAG=v1.5.0` (owner) | | | | | | PASS (Section 6) |
 
 Steps 2 to 8 each ran once. The counts of step 9 are those of its `make gate`.
 
@@ -84,9 +84,9 @@ Not covered: a machine without cached Go modules and Docker images, and the defa
 
 The clones, containers and networks of step 9 are removed. The owner's `minicloud` database was not touched.
 
-## 6. Owner runs (steps 10 to 12, 2026-12-24, IST)
+## 6. Owner runs (steps 10 to 12, IST)
 
-Every result in this section is **executed by the owner** on 2026-12-24 (IST), recorded by Gemini during `POST-RELEASE-1.5.0` unless marked otherwise.
+Every result in this section is **executed by the owner** (IST), recorded by Gemini during `POST-RELEASE-1.5.0` unless marked otherwise.
 
 ### Step 10: `make test-outage CONFIRM=minicloud-postgres` on `0165f8a`
 
@@ -100,7 +100,7 @@ Every result in this section is **executed by the owner** on 2026-12-24 (IST), r
 
 Binaries were stamped `v1.4.0-688-g0165f8a` (built before the tag).
 
-- **Backup first:** `minicloud-20261224T051045Z-schema17.dump`.
+- **Backup first:** `minicloud-051045Z-schema17.dump`.
 - **Zorin (10:41):** upgraded in `docs/runbooks/coordinator.md` Section 6 order (stop, migrate: 0 applied, install, start). `MINICLOUD_LIMIT_EXEMPT_ADDRESSES` set to Mint's two addresses. `/readyz` answered ready.
 - **Mint (10:43 to 10:45):** drained, static worker SHA-256 `e9302b9680b91eb5ec9860e5843d02ce4f34352eee2da804df282a999aa98fd6` checked on Mint, replaced, undrained.
 - **Jobs:** four `sleep` jobs `SUCCEEDED` on attempt 1. Mint's log shows jobs 2 and 4; jobs 1 and 3 ran on `zorin-1` **[inferred: it was the only other worker]**.

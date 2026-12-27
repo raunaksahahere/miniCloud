@@ -1,7 +1,6 @@
 Task: REL-3-AUDIT (independent audit of the v1.2.0 release preparation)
 Branch: agent/gemini/REL-3-audit
 Work tip (last commit before this report): 903538d
-Date: 2026-12-01
 
 # Review REL-3: Independent Audit of v1.2.0 Release Preparation
 
@@ -41,7 +40,7 @@ Every setting name, default, bound, route, status code, and behaviour in `docs/r
 
 ## CHANGELOG `[1.2.0]` Audit
 
-- Empty `## [Unreleased]` sits above `## [1.2.0] - 2026-12-01` (read).
+- Empty `## [Unreleased]` sits above `## [1.2.0]` (read).
 - Checked `git log --merges --oneline b55a1d8..origin/main` (26 merge commits covering REL-2, V2-1-ADR, V2-1a..V2-1e, DEV-HOOKS-1, DEV-GOPIN-1, DOC-SYNC-3, DOC-SYNC-4, V2-OD23, MOD-PATH, GO-127, NODE-HARDEN). Every merged task is represented, including the previously missing `V2-OD23` `s5` entry; nothing is invented (read).
 - Confirmed there is no `### Fixed` section: no entry fixes `v1.1.0` behaviour (`F-AUDIT-2` fixed unreleased `V2-1d` timer code) (read).
 
@@ -52,17 +51,17 @@ Built from a clean checkout of `agent/gemini/REL-3-audit` (`git status` empty) i
 ```
 minicloud-v1.2.0-linux-amd64.tar.gz: OK
 6f1647adafce4f4cbb267ed2bcdf86554f5c7a96bb9729982c21b50a94a404f8  minicloud-v1.2.0-linux-amd64.tar.gz
--rw-rw-r-- 1 neelesh neelesh 13737025 Dec  1 17:47 minicloud-v1.2.0-linux-amd64.tar.gz
+-rw-rw-r-- 1 neelesh neelesh 13737025 17:47 minicloud-v1.2.0-linux-amd64.tar.gz
 
 minicloud-v1.2.0-linux-amd64/:
--rwxrwxr-x 1 neelesh neelesh 11747488 Dec  1 17:47 coordinator
--rwxrwxr-x 1 neelesh neelesh  6725792 Dec  1 17:47 mc
--rwxrwxr-x 1 neelesh neelesh 10084512 Dec  1 17:47 migrate
--rw-rw-r-- 1 neelesh neelesh    30890 Dec  1 17:47 README.md
--rwxrwxr-x 1 neelesh neelesh  6979744 Dec  1 17:47 worker
+-rwxrwxr-x 1 neelesh neelesh 11747488 17:47 coordinator
+-rwxrwxr-x 1 neelesh neelesh  6725792 17:47 mc
+-rwxrwxr-x 1 neelesh neelesh 10084512 17:47 migrate
+-rw-rw-r-- 1 neelesh neelesh    30890 17:47 README.md
+-rwxrwxr-x 1 neelesh neelesh  6979744 17:47 worker
 ```
 
-- `go version -m` reports `go1.27.4` for all four binaries (`coordinator`, `worker`, `mc`, `migrate`), with `mod github.com/BlaZe08-Dev/MiniCloud v1.1.1-0.20261201081534-903538dfdf16` (clean, no `+dirty`).
+- `go version -m` reports `go1.27.4` for all four binaries (`coordinator`, `worker`, `mc`, `migrate`), with `mod github.com/BlaZe08-Dev/MiniCloud v1.1.1-0.RUN-903538dfdf16` (clean, no `+dirty`).
 - `strings <bin> | grep -cx v1.2.0`: `coordinator` 0, `worker` 1, `mc` 0, `migrate` 0.
 - `GET /v1/workers` reports `"version":"v1.2.0"`.
 - **Reproducibility:** all four binaries (`coordinator`, `worker`, `mc`, `migrate`) were **byte-identical** (`cmp -s` and `sha256sum`) across two clean builds:
@@ -122,7 +121,7 @@ Counts reported as top-level (`^--- X`) and with subtests (`^\s*--- X`):
 
 ## `AGENTS.md` `[Proposed]` Change (Read)
 
-Confirmed `38f184e` only moves handoff/audit output to `reports/` (noting specs/decision logs stay private since 2026-11-29) and keeps the section 8 formats unchanged. Two points for the owner to decide:
+Confirmed `38f184e` only moves handoff/audit output to `reports/` (noting specs/decision logs stay private) and keeps the section 8 formats unchanged. Two points for the owner to decide:
 1. **Audit branch suffix:** section 7 step 3 still names the auditor branch `agent/<auditor>/<task-id>-review`, while every task since V2-1 has used `-audit` (e.g. `agent/gemini/REL-3-audit`).
 2. **Fix-round report files:** the new text says follow-ups go into separate `reports/<builder>/<TASK-ID>-roundN.md` files, while recent tasks appended a "Fix round N" section to the same report (e.g. `reports/claude/DEV-GOPIN-1.md`).
 

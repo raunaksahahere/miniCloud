@@ -10,21 +10,21 @@ $ go test -count=1 -v -run . ./internal/scheduler/ ./internal/storage/
 === RUN   TestCursorSet_RestartContinuesRotation
 --- PASS: TestCursorSet_RestartContinuesRotation (0.00s)
 === RUN   TestRoundRobinScheduler_Determinism
-2026/10/31 15:23:36 INFO scheduler decision policy=round_robin task_type=echo candidates="[worker-b worker-a worker-c]" selected=worker-a reason="round-robin selected candidate 1 of 3 eligible"
-2026/10/31 15:23:36 INFO scheduler decision policy=round_robin task_type=echo candidates="[worker-b worker-a worker-c]" selected=worker-b reason="round-robin selected candidate 2 of 3 eligible"
-2026/10/31 15:23:36 INFO scheduler decision policy=round_robin task_type=echo candidates="[worker-b worker-a worker-c]" selected=worker-c reason="round-robin selected candidate 3 of 3 eligible"
-2026/10/31 15:23:36 INFO scheduler decision policy=round_robin task_type=echo candidates="[worker-b worker-a worker-c]" selected=worker-a reason="round-robin selected candidate 1 of 3 eligible"
-2026/10/31 15:23:36 INFO scheduler decision policy=round_robin task_type=echo candidates="[worker-b worker-a worker-c]" selected=worker-b reason="round-robin selected candidate 2 of 3 eligible"
-2026/10/31 15:23:36 INFO scheduler decision policy=round_robin task_type=echo candidates="[worker-b worker-a worker-c]" selected=worker-c reason="round-robin selected candidate 3 of 3 eligible"
+15:23:36 INFO scheduler decision policy=round_robin task_type=echo candidates="[worker-b worker-a worker-c]" selected=worker-a reason="round-robin selected candidate 1 of 3 eligible"
+15:23:36 INFO scheduler decision policy=round_robin task_type=echo candidates="[worker-b worker-a worker-c]" selected=worker-b reason="round-robin selected candidate 2 of 3 eligible"
+15:23:36 INFO scheduler decision policy=round_robin task_type=echo candidates="[worker-b worker-a worker-c]" selected=worker-c reason="round-robin selected candidate 3 of 3 eligible"
+15:23:36 INFO scheduler decision policy=round_robin task_type=echo candidates="[worker-b worker-a worker-c]" selected=worker-a reason="round-robin selected candidate 1 of 3 eligible"
+15:23:36 INFO scheduler decision policy=round_robin task_type=echo candidates="[worker-b worker-a worker-c]" selected=worker-b reason="round-robin selected candidate 2 of 3 eligible"
+15:23:36 INFO scheduler decision policy=round_robin task_type=echo candidates="[worker-b worker-a worker-c]" selected=worker-c reason="round-robin selected candidate 3 of 3 eligible"
 --- PASS: TestRoundRobinScheduler_Determinism (0.00s)
 === RUN   TestRoundRobinScheduler_FiltersIneligible
-2026/10/31 15:23:36 INFO scheduler decision policy=round_robin task_type=echo candidates=[worker-ready] selected=worker-ready reason="round-robin selected candidate 1 of 1 eligible"
+15:23:36 INFO scheduler decision policy=round_robin task_type=echo candidates=[worker-ready] selected=worker-ready reason="round-robin selected candidate 1 of 1 eligible"
 --- PASS: TestRoundRobinScheduler_FiltersIneligible (0.00s)
 === RUN   TestRoundRobinScheduler_NoWorkersAvailable
-2026/10/31 15:23:36 WARN scheduler decision: no workers available policy=round_robin task_type=echo total_workers=1 reason="no healthy worker with available slots supports requested task type"
+15:23:36 WARN scheduler decision: no workers available policy=round_robin task_type=echo total_workers=1 reason="no healthy worker with available slots supports requested task type"
 --- PASS: TestRoundRobinScheduler_NoWorkersAvailable (0.00s)
 === RUN   TestRoundRobinScheduler_ExcludesUnhealthyWorkers
-2026/10/31 15:23:36 WARN scheduler decision: no workers available policy=round_robin task_type=echo total_workers=2 reason="no healthy worker with available slots supports requested task type"
+15:23:36 WARN scheduler decision: no workers available policy=round_robin task_type=echo total_workers=2 reason="no healthy worker with available slots supports requested task type"
 --- PASS: TestRoundRobinScheduler_ExcludesUnhealthyWorkers (0.00s)
 PASS
 ok  	github.com/BlaZe08-Dev/Minicloud/internal/scheduler	0.311s

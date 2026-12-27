@@ -1,7 +1,6 @@
 Task: P4-08e fix round 1 (after the independent audit)
 Branch: agent/claude/P4-08e
 Work tip (last commit before this report): d2600bd
-Date: 2026-11-02
 
 No production code changed. F-R5 (backoff overflow, `ComputeBackoffWithJitter`) was not touched: it is P4-14.
 

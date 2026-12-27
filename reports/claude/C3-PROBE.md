@@ -1,7 +1,6 @@
 Task: C3-PROBE
 Branch: agent/claude/C3-PROBE
 Work tip (last commit before this report): 7f8cc1e
-Date: 2026-12-02
 
 # Handoff C3-PROBE
 

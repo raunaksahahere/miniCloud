@@ -109,7 +109,7 @@ func writeJSON(w http.ResponseWriter, status int, data any) {
 	_, _ = w.Write(append(b, '\n')) // trailing newline, as json.Encoder wrote
 }
 
-// decodeJSONBody decodes a /v1 request body into v (OD-27, ADR-0004 amendment 2026-12-02). The body
+// decodeJSONBody decodes a /v1 request body into v (OD-27, ADR-0004 amendment). The body
 // must be exactly one JSON value with unique member names; names equal under v1's case-insensitive
 // matching count as duplicates. UnmarshalRead reads to EOF, so trailing data, including padding past
 // the MaxBytesReader limit, is an error. Every other v1 semantic comes from DefaultOptionsV1: unknown
@@ -303,7 +303,7 @@ func (h *Handler) HandleSubmitJob(w http.ResponseWriter, r *http.Request) {
 
 	var req SubmitJobRequest
 	// Invalid UTF-8 anywhere, including inside the raw payload, is rejected here only: payload is stored
-	// and echoed byte for byte, so accepting it made GET /v1/jobs/{id} invalid JSON (OD 2026-12-03, C3b).
+	// and echoed byte for byte, so accepting it made GET /v1/jobs/{id} invalid JSON (OD, C3b).
 	if err := decodeJSONBody(r, &req, jsontext.AllowInvalidUTF8(false)); err != nil {
 		writeError(w, http.StatusBadRequest, "MALFORMED_JSON", "malformed JSON request body")
 		return

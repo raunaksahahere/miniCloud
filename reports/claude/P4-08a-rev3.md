@@ -1,7 +1,6 @@
 Task: P4-08a revision 3, orchestrator items N6 to N8 on ADR-0017 (rate limit and cost of the refresh, config single source, record format)
 Branch: agent/claude/P4-08a
 Work tip (last commit before this report): 1a991f6
-Date: 2026-10-31
 
 Design only. Edited: `docs/adr/0017-assignment-round-robin.md` and this report. No code, no tests, no migration. No PR, no merge.
 

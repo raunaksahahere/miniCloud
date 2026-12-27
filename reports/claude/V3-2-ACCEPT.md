@@ -1,7 +1,6 @@
 Task: V3-2-ACCEPT
 Branch: agent/claude/V3-2-ADR
 Work tip (last commit before this report): 58acbfa
-Date: 2026-12-14
 
 # Handoff V3-2-ACCEPT
 
@@ -12,11 +11,11 @@ Branch / last commit: `agent/claude/V3-2-ADR`, work tip `58acbfa` (on top of `79
 Docs only. Changed `docs/adr/0025-authentication-and-transport-security.md` and `docs/agents/TASKS.md` (one Active row and one entry at the end). No other ADR, no test-plan edit, no code.
 
 ADR-0025:
-- **Status:** now **Accepted (2026-12-14)**, with a table of the owner answers: OD-37 A, OD-38 C, OD-39 D, OD-40 A, OD-41 B, OD-42 A, OD-43 A, OD-44 C, OD-45 A, OD-46 A. The status says that two answers differ from the recommendation (OD-39, OD-44). It also says their consequences are orchestrator design, labelled [Proposed].
+- **Status:** now **Accepted**, with a table of the owner answers: OD-37 A, OD-38 C, OD-39 D, OD-40 A, OD-41 B, OD-42 A, OD-43 A, OD-44 C, OD-45 A, OD-46 A. The status says that two answers differ from the recommendation (OD-39, OD-44). It also says their consequences are orchestrator design, labelled [Proposed].
 - **Labels:**
   - Every `[Owner question OD-n]` label is now `[Decided: owner OD-n X]`, and the label legend is updated.
   - Inline "if OD-n" and "recommended" wording is gone from Sections 2, 5.2 (expiry is now 90 days by default, at most 1 year; a longer value gets 400), 7.2, AM-7 and AM-10.
-  - Section 16 marks each answer "Decided (owner, 2026-12-14)" and keeps every option. The OD-39 and OD-44 recommendations are marked "(not taken)".
+  - Section 16 marks each answer "Decided (owner)" and keeps every option. The OD-39 and OD-44 recommendations are marked "(not taken)".
 - **OD-39 D, pending nodes and approval (Proposed).** Section 6.2 now has items 6 to 9, and the change reaches Sections 2, 3.1, 3.2, 3.6 (new A5b), 4.5, 5.3, 5.4, 6.1, 6.3, 6.4, 6.5, 7.3, 9.1, 10, 11, 12, 13 and 14.
   - **Enrollment:** enrolling with a valid token signs the certificate and stores the credential as `pending`. The enroll body carries a display name, which is validated and used only to show the owner which machine is asking.
   - **While pending:** a pending certificate passes TLS and the credential check. It may call only `GET /v1/enroll/status` (new). Every other node route, and renew, answer 403 `NODE_PENDING_APPROVAL` before any handler runs.

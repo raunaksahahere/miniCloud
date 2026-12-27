@@ -1,7 +1,6 @@
 Task: V2-2-AUDIT
 Branch: agent/gemini/V2-2-audit
 Work tip (last commit before this report): 9383daf
-Date: 2026-11-20
 
 ## Summary of Commands & Outputs
 
@@ -19,7 +18,7 @@ Date: 2026-11-20
 ## Findings Summary
 
 - F-V2-2-01 (Major): `cmd/mcbench/guard.go:26` - Database guard bypass via query parameters (`?database=` or `?dbname=`).
-- F-V2-2-02 (Minor): `docs/benchmarks/s2-20261119-deaa293.md:13` - `s2_poll_204_while_job_queued` reports 0.000 ms on N=0.
+- F-V2-2-02 (Minor): `docs/benchmarks/s2-deaa293.md:13` - `s2_poll_204_while_job_queued` reports 0.000 ms on N=0.
 - F-V2-2-03 (Minor): `cmd/mcbench/idle.go:32` - 1-minute load average alone does not guarantee idle host (15-min was ~0.95).
 - F-V2-2-04 (Minor): `docs/benchmarks/README.md:21` - Multi-component concurrency competition on dual-core host not stated in prose.
 - Observations: O-1 wire key mismatch (`id` vs `attempt_id`); O-2 unauthenticated `lease_token_hash` and `output` exposure.

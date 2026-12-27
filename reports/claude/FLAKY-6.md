@@ -1,7 +1,6 @@
 Task: FLAKY-6
 Branch: agent/claude/FLAKY-6
 Work tip (last commit before this report): c169eee
-Date: 2026-12-16
 
 # Handoff FLAKY-6
 Branch / last commit: `agent/claude/FLAKY-6`, based on `origin/main` `06a5e69`; work tip `c169eee`.
@@ -22,13 +21,13 @@ FAIL	github.com/BlaZe08-Dev/MiniCloud/internal/worker	74.254s
 ```
 19 `--- FAIL` lines in 200 runs. The log lines just before the failures show two mechanisms:
 ```
-2026/12/15 22:44:21 INFO worker agent shutting down worker_id=w1
-2026/12/15 22:44:21 WARN node certificate renewal failed; retrying err="Post \"https://127.0.0.1:44827/v1/enroll/renew\": context canceled"
+22:44:21 INFO worker agent shutting down worker_id=w1
+22:44:21 WARN node certificate renewal failed; retrying err="Post \"https://127.0.0.1:44827/v1/enroll/renew\": context canceled"
 --- FAIL: TestWorker_RenewsAtTwoThirds (0.37s)
 ```
 ```
-2026/12/15 22:44:21 INFO worker agent shutting down worker_id=w1
-2026/12/15 22:44:21 INFO node certificate renewed not_after=2027-03-15T17:14:21.000Z fingerprint=sha256:7748...
+22:44:21 INFO worker agent shutting down worker_id=w1
+22:44:21 INFO node certificate renewed not_after=2027-03-15T17:14:21.000Z fingerprint=sha256:7748...
 --- FAIL: TestWorker_RenewsAtTwoThirds (0.37s)
 ```
 Root cause (executed log evidence plus code reading): the test synchronised on the coordinator side (second credential stored) but asserts the worker side (pair on disk). The coordinator stores the credential before it answers. The worker then reads the answer and writes the pair in `renewNodeCert` (`internal/worker/enroll.go:210`).
@@ -105,7 +104,6 @@ None. Two existing tests were fixed. The "mutation proof" is the before and afte
 - Not tested: the renewal under a coordinator that answers slowly (beyond the race reproduced here).
 
 ## Fix round 1
-Date: 2026-12-16. Commits:
 - `b97f42b`: merge `origin/main`.
 - `388a701`: (a) the renewal wait.
 - `ec024fc`: (b) the clean stop during registration.

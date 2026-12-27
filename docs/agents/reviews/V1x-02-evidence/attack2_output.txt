@@ -1,13 +1,13 @@
-{"time":"2026-11-16T18:52:02.687489338+05:30","level":"INFO","msg":"starting MiniCloud coordinator..."}
-{"time":"2026-11-16T18:52:02.709481009+05:30","level":"INFO","msg":"connected to postgres storage","schema_version":5,"max_conns":20}
-{"time":"2026-11-16T18:52:02.709541413+05:30","level":"INFO","msg":"dispatch policy configured","policy":"fifo_pull","assignment_accept_window":"5s","assignment_interval":"1s","assignment_max_lapses":3,"assignment_fallback_age":"30s","assignment_batch_limit":50,"assignment_min_yield":"10ms"}
-{"time":"2026-11-16T18:52:02.710128422+05:30","level":"INFO","msg":"coordinator listening for requests","addr":"127.0.0.1:8991"}
-{"time":"2026-11-16T18:52:02.82381237+05:30","level":"INFO","msg":"worker registered","worker_id":"w_hdr_1","version":"v0.1.0","slots":5,"supported_tasks":["echo"]}
-{"time":"2026-11-16T18:52:02.885849639+05:30","level":"INFO","msg":"job submitted and queued","job_id":"job_1_b9e70ce30717","task_type":"echo","state":"QUEUED","max_attempts":3}
-{"time":"2026-11-16T18:52:02.909917746+05:30","level":"INFO","msg":"job dispatched to worker","job_id":"job_1_b9e70ce30717","attempt_id":"att_job_1_b9e70ce30717_1","attempt_no":1,"worker_id":"w_hdr_1","policy":"fifo_pull","reason":"claimed by polling worker with capacity"}
-{"time":"2026-11-16T18:52:02.986004508+05:30","level":"INFO","msg":"job cancellation requested","job_id":"job_1_b9e70ce30717","state":"CANCEL_REQUESTED"}
-{"time":"2026-11-16T18:52:03.053433918+05:30","level":"INFO","msg":"received termination signal, initiating graceful shutdown","signal":"terminated"}
-{"time":"2026-11-16T18:52:03.053703572+05:30","level":"INFO","msg":"coordinator stopped cleanly"}
+{"time":"18:52:02.687489338+05:30","level":"INFO","msg":"starting MiniCloud coordinator..."}
+{"time":"18:52:02.709481009+05:30","level":"INFO","msg":"connected to postgres storage","schema_version":5,"max_conns":20}
+{"time":"18:52:02.709541413+05:30","level":"INFO","msg":"dispatch policy configured","policy":"fifo_pull","assignment_accept_window":"5s","assignment_interval":"1s","assignment_max_lapses":3,"assignment_fallback_age":"30s","assignment_batch_limit":50,"assignment_min_yield":"10ms"}
+{"time":"18:52:02.710128422+05:30","level":"INFO","msg":"coordinator listening for requests","addr":"127.0.0.1:8991"}
+{"time":"18:52:02.82381237+05:30","level":"INFO","msg":"worker registered","worker_id":"w_hdr_1","version":"v0.1.0","slots":5,"supported_tasks":["echo"]}
+{"time":"18:52:02.885849639+05:30","level":"INFO","msg":"job submitted and queued","job_id":"job_1_b9e70ce30717","task_type":"echo","state":"QUEUED","max_attempts":3}
+{"time":"18:52:02.909917746+05:30","level":"INFO","msg":"job dispatched to worker","job_id":"job_1_b9e70ce30717","attempt_id":"att_job_1_b9e70ce30717_1","attempt_no":1,"worker_id":"w_hdr_1","policy":"fifo_pull","reason":"claimed by polling worker with capacity"}
+{"time":"18:52:02.986004508+05:30","level":"INFO","msg":"job cancellation requested","job_id":"job_1_b9e70ce30717","state":"CANCEL_REQUESTED"}
+{"time":"18:52:03.053433918+05:30","level":"INFO","msg":"received termination signal, initiating graceful shutdown","signal":"terminated"}
+{"time":"18:52:03.053703572+05:30","level":"INFO","msg":"coordinator stopped cleanly"}
 ==============================================================================================================
 Endpoint                         | Status | Content-Type               | X-Content-Type-Options | Writer         
 ==============================================================================================================

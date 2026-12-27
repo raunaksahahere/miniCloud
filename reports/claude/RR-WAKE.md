@@ -1,7 +1,6 @@
 Task: RR-WAKE
 Branch: agent/claude/RR-WAKE
 Work tip (last commit before this report): a0f306d
-Date: 2026-12-08
 
 # Handoff RR-WAKE
 
@@ -10,7 +9,7 @@ Branch / last commit: `agent/claude/RR-WAKE`, based on `origin/main` at `5f9d133
 ## What changed (by package)
 
 - `internal/coordinator`: one helper, `Service.kickAssignment()` (`assignment_loop.go:164`), a non-blocking send on the existing `assignKick` channel (buffer of one, unchanged). `SubmitJob` now calls it instead of its inline `select`. The slot-freeing paths below call it. The loop (`AssignmentLoop.Run`) is unchanged: it already woke on `assignKick`.
-- `docs/adr/0017-assignment-round-robin.md`: dated amendment "Amendment 2026-12-08 (RR-WAKE)" at the end.
+- `docs/adr/0017-assignment-round-robin.md`: dated amendment "Amendment (RR-WAKE)" at the end.
 - `docs/agents/TASKS.md`: one row at the end of the Active table and one entry at the end of the Active section.
 
 ## The slot-freeing paths (file and line of the kick)

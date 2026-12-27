@@ -1,7 +1,6 @@
 Task: V2-3-ADR-audit
 Branch: agent/gemini/V2-3-ADR-audit
 Work tip (last commit before this report): 69495e2
-Date: 2026-12-03
 
 # Review V2-3-ADR: ADR-0023 resource-aware placement (audit)
 
@@ -30,7 +29,7 @@ Every owner and orchestrator answer in the audit brief appears in `docs/adr/0023
 - **OV-5, 7, 9, 10, 13 Proposed until merge:** Section 1.1 A15; Section 16.
 
 ### Wording drift found
-1. **Known timer-start label drift (nit):** P10 (Section 2), L-4 (Section 12), and the OV-14 bullet (Section 17) still label the timer start as "Proposed", contradicting Section 6.1.3 and Section 16 OV-14a (`Decided: orchestrator, 2026-12-03`).
+1. **Known timer-start label drift (nit):** P10 (Section 2), L-4 (Section 12), and the OV-14 bullet (Section 17) still label the timer start as "Proposed", contradicting Section 6.1.3 and Section 16 OV-14a (`Decided: orchestrator,`).
 2. **Revision header (nit):** `Status` and Section 16 still say `Revision 4 (fix round 2)` / `Status after fix round 2` after fix round 3 (`5a41db5`).
 
 ## 2. Revision 4 and fix round 3 design (read only)

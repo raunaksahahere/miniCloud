@@ -12,7 +12,7 @@ Verdict: **APPROVE**
 | `scripts/test-two-machine.sh --self-test` | `scripts/test-two-machine.sh --self-test` | `PASS self-test: 61 checks; each accepts its right value and makes the run FAIL on its wrong value; 10 text checks` | yes |
 | `scripts/test-two-machine.sh --dry-run` and `bash -n` | `bash -n scripts/test-two-machine.sh && scripts/test-two-machine.sh --dry-run` | exit 0 | yes |
 | `systemd-analyze verify` | `systemd-analyze verify deployments/systemd/minicloud-worker.service` | `minicloud-worker.service: Command /home/blazeee/minicloud/worker is not executable: No such file or directory` (exit 1; only missing machine-2 binary) | yes |
-| Run record secret scan | `grep -niE 'mct_\|mce_\|BEGIN [A-Z ]*KEY\|BEGIN CERT\|postgres(ql)?://\|password\|passwd\|secret\|bearer\|authorization\|token' docs/runs/2026-12-18-two-machine.md` | 2 lines only (line 65 prose, line 83 `ok T0.no_token`) | yes |
+| Run record secret scan | `grep -niE 'mct_\|mce_\|BEGIN [A-Z ]*KEY\|BEGIN CERT\|postgres(ql)?://\|password\|passwd\|secret\|bearer\|authorization\|token' docs/runs/two-machine.md` | 2 lines only (line 65 prose, line 83 `ok T0.no_token`) | yes |
 
 ## Audit checks
 
@@ -41,8 +41,8 @@ Verdict: **APPROVE**
    - `bash -n`, `--self-test` (61 value checks + 10 text checks), `--dry-run` all pass `[executed]`.
    - T4 `local_cut` reports `"address back: Wi-Fi was on again before the NOW"` when `has_address "$M1_IP"` is true; T7 offers router or `nmcli` and `after_fail T7` prints both Zorin and Mint restore commands; T8 refusal points to `after_fail T8` `worker.prev` restore instructions `[confirmed by code reading]`.
 
-5. **Run record (`docs/runs/2026-12-18-two-machine.md`)**:
-   - No secrets found in `docs/runs/2026-12-18-two-machine.md` `[executed]`.
+5. **Run record (`docs/runs/two-machine.md`)**:
+   - No secrets found in `docs/runs/two-machine.md` `[executed]`.
    - Summary table and failed-tries table match the `PASS`/`FAIL`/`RESULT` lines in `run.log` `[confirmed by code reading]`.
 
 ## Findings
@@ -53,7 +53,7 @@ None (no blocker, major, or minor findings).
 
 - Mutant 1 & 2 on `a.renewPending` in `internal/worker/enroll.go` (caught by `TestWorker_RenewSaveFailureNoNewCredential`).
 - Removing `case errors.Is(err, context.Canceled)` in `internal/api/handlers.go` (caught by `TestMapError_ClientCancelIsNotError`).
-- Secret grep across `docs/runs/2026-12-18-two-machine.md`.
+- Secret grep across `docs/runs/two-machine.md`.
 - `ProtectSystem=full` vs `NodeCredFiles` and `AcquireWorkerLock` path resolution.
 - `systemd-analyze verify` on `deployments/systemd/minicloud-worker.service`.
 

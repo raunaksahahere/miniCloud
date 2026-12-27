@@ -1,7 +1,6 @@
 Task: TEST-HYGIENE-1-audit
 Branch: agent/claude/TEST-HYGIENE-1-audit
 Audited: agent/claude2/TEST-HYGIENE-1 at e269d8a (report `reports/claude2/TEST-HYGIENE-1.md`)
-Date: 2026-12-08
 
 # Audit TEST-HYGIENE-1
 

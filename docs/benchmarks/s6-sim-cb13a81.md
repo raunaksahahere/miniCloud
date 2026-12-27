@@ -4,7 +4,7 @@
 
 Source: real run. Command: `mcbench -scenario s6 -db-url postgres://127.0.0.1:5433/minicloud_claude_test?sslmode=disable -allowed-db minicloud_claude_test -bin-dir bin -out /home/neelesh/mcbench-s6-sim -node-interval 2s`
 
-Environment: commit cb13a81831b70d19ed8dffd5c4f88a2e27dd5616 (dirty=false), go1.27.4, Linux 7.0.0-44-generic, AMD Ryzen 7 7445HS w/ Radeon 740M Graphics (12 cores), RAM 15570904 kB, PostgreSQL 16.16, policy round_robin (set by mcbench on the coordinator it started; workers simulated over HTTP), slots 4, workers 3, N 5, load before 0.65/0.61/0.78, after 1.59/1.48/1.16, 2026-12-06T08:32:09Z to 2026-12-06T08:43:47Z, idle check passed (max-load 1.00).
+Environment: commit cb13a81831b70d19ed8dffd5c4f88a2e27dd5616 (dirty=false), go1.27.4, Linux 7.0.0-44-generic, AMD Ryzen 7 7445HS w/ Radeon 740M Graphics (12 cores), RAM 15570904 kB, PostgreSQL 16.16, policy round_robin (set by mcbench on the coordinator it started; workers simulated over HTTP), slots 4, workers 3, N 5, load before 0.65/0.61/0.78, after 1.59/1.48/1.16, 08:32:09Z to 08:43:47Z, idle check passed (max-load 1.00).
 
 | series | unit | N | min | median | p95 | max | warm-up discarded |
 |---|---|---|---|---|---|---|---|

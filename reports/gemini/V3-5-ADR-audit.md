@@ -1,7 +1,6 @@
 Task: V3-5-ADR-audit
 Branch: agent/gemini/V3-5-ADR-audit
 Work tip (last commit before this report): b9bda0a
-Date: 2026-12-18
 
 # Review V3-5-ADR-audit
 

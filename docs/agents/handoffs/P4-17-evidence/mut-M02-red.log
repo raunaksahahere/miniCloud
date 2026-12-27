@@ -20,19 +20,19 @@ FAIL
 FAIL	github.com/BlaZe08-Dev/Minicloud/internal/config	0.030s
 === RUN   TestMain_DispatchPolicyFromEnv_EndToEnd
 === RUN   TestMain_DispatchPolicyFromEnv_EndToEnd/unset
-2026/11/15 10:48:13 INFO dispatch policy configured policy=round_robin assignment_accept_window=5s assignment_interval=100ms assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
-2026/11/15 10:48:13 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/11/15 10:48:13 INFO job submitted and queued job_id=job_1_dfe8654096c4 task_type=echo state=QUEUED max_attempts=3
+10:48:13 INFO dispatch policy configured policy=round_robin assignment_accept_window=5s assignment_interval=100ms assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
+10:48:13 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+10:48:13 INFO job submitted and queued job_id=job_1_dfe8654096c4 task_type=echo state=QUEUED max_attempts=3
 === RUN   TestMain_DispatchPolicyFromEnv_EndToEnd/empty
-2026/11/15 10:48:13 INFO dispatch policy configured policy=round_robin assignment_accept_window=5s assignment_interval=100ms assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
-2026/11/15 10:48:13 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/11/15 10:48:13 INFO job submitted and queued job_id=job_2_a5eae6f9fc0b task_type=echo state=QUEUED max_attempts=3
+10:48:13 INFO dispatch policy configured policy=round_robin assignment_accept_window=5s assignment_interval=100ms assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
+10:48:13 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+10:48:13 INFO job submitted and queued job_id=job_2_a5eae6f9fc0b task_type=echo state=QUEUED max_attempts=3
 === RUN   TestMain_DispatchPolicyFromEnv_EndToEnd/explicit_round_robin
-2026/11/15 10:48:13 INFO dispatch policy configured policy=round_robin assignment_accept_window=5s assignment_interval=100ms assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
-2026/11/15 10:48:13 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
-2026/11/15 10:48:13 INFO job submitted and queued job_id=job_3_0fc7a8cb1559 task_type=echo state=QUEUED max_attempts=3
+10:48:13 INFO dispatch policy configured policy=round_robin assignment_accept_window=5s assignment_interval=100ms assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
+10:48:13 INFO worker registered worker_id=w1 version="" slots=1 supported_tasks=[echo]
+10:48:13 INFO job submitted and queued job_id=job_3_0fc7a8cb1559 task_type=echo state=QUEUED max_attempts=3
 === RUN   TestMain_DispatchPolicyFromEnv_EndToEnd/explicit_fifo_pull
-2026/11/15 10:48:13 INFO dispatch policy configured policy=round_robin assignment_accept_window=5s assignment_interval=100ms assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
+10:48:13 INFO dispatch policy configured policy=round_robin assignment_accept_window=5s assignment_interval=100ms assignment_max_lapses=3 assignment_fallback_age=30s assignment_batch_limit=50 assignment_min_yield=10ms
     main_test.go:554: effective policy = "round_robin", want "fifo_pull"
 === RUN   TestMain_DispatchPolicyFromEnv_EndToEnd/invalid
 --- FAIL: TestMain_DispatchPolicyFromEnv_EndToEnd (0.02s)

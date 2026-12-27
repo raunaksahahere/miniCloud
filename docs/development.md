@@ -1,4 +1,4 @@
-Moved from the README by README-1 (2026-12-03).
+Moved from the README by README-1.
 
 # MiniCloud Development
 

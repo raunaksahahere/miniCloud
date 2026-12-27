@@ -1,7 +1,6 @@
 Task: RISK-REGISTER-1
 Branch: agent/gemini/risk-register-1
 Work tip (last commit before this report): f10f506
-Date: 2026-12-24
 
 # Handoff RISK-REGISTER-1
 
@@ -10,15 +9,15 @@ Branch / last commit: `agent/gemini/risk-register-1` / `f10f506` (from `origin/m
 ## What changed (by package / area)
 
 - **Risk register & records:**
-  - `docs/security/risk-register.md` (new): 32 rows (`R-01` to `R-24` from the 2026-12-24 outside review PDF, plus `R-25` to `R-32` from Section 2b), summary counts, P0 status, credential/cert expiry table, and verbatim R-11/R-23 measurements.
-  - `docs/runs/2026-12-24-restore-drill.md` (new): records the owner's second drill (`86356df`, `minicloud-20261224T051045Z-schema17.dump`, `56250` bytes, row counts compared, `4.117s`).
+  - `docs/security/risk-register.md` (new): 32 rows (`R-01` to `R-24` from the outside review PDF, plus `R-25` to `R-32` from Section 2b), summary counts, P0 status, credential/cert expiry table, and verbatim R-11/R-23 measurements.
+  - `docs/runs/restore-drill-row-counts.md` (new): records the owner's second drill (`86356df`, `minicloud-051045Z-schema17.dump`, `56250` bytes, row counts compared, `4.117s`).
   - `docs/runbooks/owner-session.md` (new) and `docs/runbooks/README.md`: short checklist for a planned owner session with both laptops (restore Parts B–D, live `worker distrust` + new CA, containers on Mint, load across two machines, Durgapur / Tailscale job), each listing what is at risk, what to back up first, and how to go back. Nothing executed.
   - `docs/agents/TASKS.md`: appended `RISK-REGISTER-1` entry at the end.
 - **R-04 (container shared-kernel trust boundary) & R-17 (at-least-once semantics):**
   - `README.md`: added plain shared-kernel statement, at-least-once / idempotency-key statement, and shortened Known limits linking to `docs/security/risk-register.md`.
   - `docs/security/threat-model.md`: added shared-kernel trust boundary to the Docker Isolation row.
   - `docs/runbooks/mcworker-rootless-docker.md`: added shared-kernel trust boundary note.
-  - `docs/release/v1.5.0-notes.md`: added dated post-release note (2026-12-24) to the repo copy only (GitHub published notes untouched).
+  - `docs/release/v1.5.0-notes.md`: added dated post-release note to the repo copy only (GitHub published notes untouched).
   - `docs/protocol.md`: added At-Least-Once Execution & Idempotency note in Section 2.
 - **Tests added (test files only; zero product code changed):**
   - `internal/config/ipv6_test.go` (`TestLoadWorkerConfig_CoordinatorURLList_IPv6`, `TestLoadCoordinatorConfig_HTTPAddr_IPv6`).
@@ -73,14 +72,14 @@ Note: no production guard was modified, so mutation proofs are not applicable to
 (1 row)
 
 === DUMP WITH backup-db.sh (R-11) ===
-dump written: minicloud-20261224T083426Z-schema17.dump
--rw-------   1 neelesh neelesh 9318143 Dec 24 14:04 minicloud-20261224T083426Z-schema17.dump
+dump written: minicloud-083426Z-schema17.dump
+-rw-------   1 neelesh neelesh 9318143 14:04 minicloud-083426Z-schema17.dump
 restored counts: api_clients|2 api_tokens|2 attempts|100003 audit_events|100006 job_events|400015 jobs_state_CANCELLED|10000 jobs_state_FAILED|10000 jobs_state_SUCCEEDED|80003 jobs|100003 node_credentials|1 nodes|1 results|90003 schema_version|17
-PASS restore drill: minicloud-20261224T083426Z-schema17.dump (9318143 bytes) into minicloud_gemini_test, schema 17; copy+checksum 0.046s, start 2.565s, pg_restore 2.998s, checks 0.422s; total 6.032s
+PASS restore drill: minicloud-083426Z-schema17.dump (9318143 bytes) into minicloud_gemini_test, schema 17; copy+checksum 0.046s, start 2.565s, pg_restore 2.998s, checks 0.422s; total 6.032s
 === RESTORE DRILL WITH TAMPERED COUNT (FAIL expected) ===
 count < jobs|999999
 count > jobs|100003
-FAIL restore drill: row counts differ from minicloud-20261224T083426Z-schema17.dump.counts (< file, > restored) (after 5.212s)
+FAIL restore drill: row counts differ from minicloud-083426Z-schema17.dump.counts (< file, > restored) (after 5.212s)
 TAMPER_RC=1
 ```
 
@@ -96,9 +95,9 @@ test run label io.minicloud.test_run=run-9c6bfff713b9698b, image docker.io/libra
         attempt1-run-9c6bfff713b9698b
         attempt1-run-9c6bfff713b9698b
         attempt1-run-9c6bfff713b9698b
-2026/12/24 14:05:52 INFO container: AppArmor profile after run container=mc-run-9c6bfff713b9698b-iso-a1 apparmor_profile=""
+14:05:52 INFO container: AppArmor profile after run container=mc-run-9c6bfff713b9698b-iso-a1 apparmor_profile=""
     isolation_attempt_docker_test.go:92: attempt 1 exited after docker kill with err: exit 137: 
-2026/12/24 14:05:52 INFO container: AppArmor profile after run container=mc-run-9c6bfff713b9698b-iso-a2 apparmor_profile=""
+14:05:52 INFO container: AppArmor profile after run container=mc-run-9c6bfff713b9698b-iso-a2 apparmor_profile=""
     isolation_attempt_docker_test.go:120: attempt 2 (mc-run-9c6bfff713b9698b-iso-a2, job job_iso_rr1) output:
         work_marker=absent
         tmp_marker=absent
@@ -190,7 +189,7 @@ GATE PASSED (277 skipped; a skip is not a pass, AGENTS.md section 5) (full log: 
 
 ---
 
-## Fix round 1 (2026-12-24)
+## Fix round 1
 
 Work tip (fixes commit before this report update): `fe5b9b6` on `agent/gemini/risk-register-1`. `origin/main` was checked via `git fetch origin` and stayed at `86356df` (already an ancestor; no merge needed).
 
@@ -205,11 +204,11 @@ Work tip (fixes commit before this report update): `fe5b9b6` on `agent/gemini/ri
 2. **`docs/runbooks/owner-session.md` Section 3 (bonus mismatch found during full audit):**
    - `deployments/systemd/minicloud-worker.service` has **no** separate `EnvironmentFile=` (settings are `Environment=` lines inside the unit file). Updated "What to back up first" and "How to go back" to reference `/etc/systemd/system/minicloud-worker.service` plus `sudo systemctl daemon-reload && sudo systemctl restart minicloud-worker`.
 3. **`docs/security/test-plan.md:14` (Go Native Fuzzing):**
-   - Replaced `designed, not executed` with the executed run of 2026-12-24 (post-`v1.5.0`) naming all five targets and execution counts (`FuzzDecodeJSONBody` `352,379`, `FuzzDecodeRequirements` `1,800,366`, `FuzzDecodeAndValidate` `6,272,931`, `FuzzParseHTTPAddrs` `4,665,900`, `FuzzParseCoordinatorURLs` `3,316,405`; `2m` each, `-parallel=2`, 0 crashes).
+   - Replaced `designed, not executed` with the executed run (post-`v1.5.0`) naming all five targets and execution counts (`FuzzDecodeJSONBody` `352,379`, `FuzzDecodeRequirements` `1,800,366`, `FuzzDecodeAndValidate` `6,272,931`, `FuzzParseHTTPAddrs` `4,665,900`, `FuzzParseCoordinatorURLs` `3,316,405`; `2m` each, `-parallel=2`, 0 crashes).
    - Stated plainly that they cover decoders and address/URL parsers rather than the full API through HTTP.
    - Corrected the HTTP 400 claim to state only what tests show: the fuzz targets call decoders/parsers directly (no HTTP status assertions); HTTP `400` (`MALFORMED_JSON`) is checked separately by `TestAPI_JSONDecodeCharacterization` (`internal/api/json_decode_characterization_test.go`), where `POST /v1/jobs` rejects malformed JSON and invalid UTF-8 with HTTP `400` while other `/v1` routes (e.g. `POST /v1/workers/register`) accept invalid UTF-8 with HTTP `200` (replacing invalid bytes with U+FFFD).
 4. **`docs/security/v3-gate.md` (G-07 and line 133):**
-   - Added dated post-`v1.5.0` notes (2026-12-24) that G-07 (`TestDocker_AttemptIsolation_KilledAttemptFilesInvisible`) and Go native fuzzing (line 133, five targets covering decoders and address/URL parsers) now have executed tests. Gate result left unchanged (`met, disclose` / V3 gate passed on `0165f8a`).
+   - Added dated post-`v1.5.0` notes that G-07 (`TestDocker_AttemptIsolation_KilledAttemptFilesInvisible`) and Go native fuzzing (line 133, five targets covering decoders and address/URL parsers) now have executed tests. Gate result left unchanged (`met, disclose` / V3 gate passed on `0165f8a`).
 5. **`docs/security/risk-register.md` (R-22):**
    - Fixed `TestFailover_Audit_HTTPSChecks` line number from `273` to `272` (`internal/pki/failover_audit_test.go:272`).
 

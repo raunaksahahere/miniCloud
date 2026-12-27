@@ -2,15 +2,15 @@
 
 ## Status
 
-**Accepted (2026-12-16; owner answers to OD-20 and OD-47 to OD-51 recorded in Section 15; implemented 2026-12-16 in V3-3a to V3-3d, PRs #163–#167; docs closed in V3-3e).** Task V3-3-ADR (branch `agent/claude/V3-3-ADR`, based on `origin/main` at `e881a2b`), fix round 1 V3-3-ADR-fix1 (audit `docs/agents/reviews/V3-3-ADR-audit.md`). Builder: Claude Code. Auditor: Gemini.
+**Accepted (owner answers to OD-20 and OD-47 to OD-51 recorded in Section 15; implemented in V3-3a to V3-3d, PRs #163–#167; docs closed in V3-3e).** Task V3-3-ADR (branch `agent/claude/V3-3-ADR`, based on `origin/main` at `e881a2b`), fix round 1 V3-3-ADR-fix1 (audit `docs/agents/reviews/V3-3-ADR-audit.md`). Builder: Claude Code. Auditor: Gemini.
 
-Design only. No Go code, no migration, no setting and no test ships with this ADR. It changes no other ADR and no other document: every change to an accepted ADR, `docs/protocol.md`, `docs/post-v1/` or `docs/security/` is listed as AM-n (Section 14) and applied by the slice that implements it. The owner answered OD-20 (existing) and OD-47 to OD-51 (new) on 2026-12-16 (Section 15). Accepted covers those answers and the decisions they fix; every design detail still labelled [Proposed] stays a proposal the implementing slice may refine, and the items in Section 16 stay open.
+Design only. No Go code, no migration, no setting and no test ships with this ADR. It changes no other ADR and no other document: every change to an accepted ADR, `docs/protocol.md`, `docs/post-v1/` or `docs/security/` is listed as AM-n (Section 14) and applied by the slice that implements it. The owner answered OD-20 (existing) and OD-47 to OD-51 (new) (Section 15). Accepted covers those answers and the decisions they fix; every design detail still labelled [Proposed] stays a proposal the implementing slice may refine, and the items in Section 16 stay open.
 
 Builds on [ADR 0004](0004-version-boundaries-and-compatibility.md) (additive `/v1`), [ADR 0014](0014-lease-model-and-expiry.md) (leases), [ADR 0017](0017-assignment-round-robin.md) (assignment, worker status), [ADR 0018](0018-ai-assisted-workflow-dispatch.md) (D1, D3), [ADR 0019](0019-worker-concurrency-semantics.md) (slots, shutdown), [ADR 0020](0020-round-robin-real-slots.md) (`executes_concurrently`), [ADR 0022](0022-node-capability-model.md) (node identity, reporting), [ADR 0023](0023-resource-aware-placement.md) (placement, telemetry, decline), [ADR 0024](0024-docker-executor.md) (container task, self-check, reapers) and [ADR 0025](0025-authentication-and-transport-security.md) (mTLS, enrollment, OD-45, scopes, audit).
 
 ### Labels
 
-- **[Decided: owner OD-n]**: the owner's answer of 2026-12-16 (Section 15).
+- **[Decided: owner OD-n]**: the owner's answer (Section 15).
 - **[Decided: source]**: an accepted ADR, the roadmap, `AGENTS.md`, or merged code on `origin/main` at `e881a2b` (confirmed by code reading unless marked otherwise).
 - **[Proposed]**: this ADR's design choice; the implementing slice may refine it and records any change in its report.
 - **[Proposed; placeholder]**: a number chosen for the design, not measured.
@@ -168,7 +168,7 @@ So in `on` an old worker **fails closed and changes nothing**: no worker row, no
 
 ### 6.2 OD-20
 
-[Decided: owner OD-20 A, 2026-12-16] OD-20 ("How many worker processes one node runs, and whether one agent process hosts several worker identities", `docs/post-v1/OPEN_DECISIONS.md`) is answered: one worker identity per process, several processes per machine allowed. No multi-identity slice exists (the former V3-3f is removed). The options as asked are in Section 15.
+[Decided: owner OD-20 A] OD-20 ("How many worker processes one node runs, and whether one agent process hosts several worker identities", `docs/post-v1/OPEN_DECISIONS.md`) is answered: one worker identity per process, several processes per machine allowed. No multi-identity slice exists (the former V3-3f is removed). The options as asked are in Section 15.
 
 ### 6.3 Local worker-ID lock (G4)
 
@@ -370,7 +370,7 @@ All tests below are planned tests (designed, not executed).
 | V3-3d | mixed-fleet script and `make test-mixed-fleet` (Section 11), executed with real output | Claude Code | Gemini |
 | V3-3e | docs: AM-1 to AM-7, `docs/configuration.md` drain and upgrade runbook and the recheck setting | Gemini | orchestrator review |
 
-The owner answers of 2026-12-16 unblock every slice. Order: V3-3a and V3-3b can run in parallel; V3-3c and V3-3c2 need V3-3b (the heartbeat field and the `UpsertWorker` `CASE` that keeps a refreshed drained worker drained); V3-3d needs V3-3b and V3-3c for its `on` drain step (its `off` half can start earlier); V3-3e last.
+The owner answers unblock every slice. Order: V3-3a and V3-3b can run in parallel; V3-3c and V3-3c2 need V3-3b (the heartbeat field and the `UpsertWorker` `CASE` that keeps a refreshed drained worker drained); V3-3d needs V3-3b and V3-3c for its `on` drain step (its `off` half can start earlier); V3-3e last.
 
 ### Build record and orchestrator decisions (V3-3e)
 
@@ -401,7 +401,7 @@ The owner answers of 2026-12-16 unblock every slice. Order: V3-3a and V3-3b can 
 | ID | Target | Change | Slice |
 |---|---|---|---|
 | AM-1 | `docs/protocol.md` section 6.4 | replace "deploy together as a synchronized release ... not a supported long-term operating mode" with the V3-3 support statement: a v1.4.0 worker is supported against the V3-3 coordinator in `off`; in `on` it is refused, with a diagnostic log line (owner OD-48 B) | V3-3e |
-| AM-2 | `docs/post-v1/OPEN_DECISIONS.md` | OD-07: answered by the roadmap V3-3 row ("extend the worker runtime, no second daemon"), recorded in ADR-0026; OD-20: answered A (owner, 2026-12-16); add OD-47 to OD-51 with the owner's answers (Section 15) | V3-3e |
+| AM-2 | `docs/post-v1/OPEN_DECISIONS.md` | OD-07: answered by the roadmap V3-3 row ("extend the worker runtime, no second daemon"), recorded in ADR-0026; OD-20: answered A (owner); add OD-47 to OD-51 with the owner's answers (Section 15) | V3-3e |
 | AM-3 | ADR-0017 Section 3.4 and Q11 | "Q11: no `DRAINING` path in V1" gains "V3-3 defines it (ADR-0026 Section 7.2)" | V3-3b |
 | AM-4 | ADR-0025 Section 9.1 | add `worker.drained`, `worker.undrained` to the audit event list | V3-3b |
 | AM-5 | `docs/protocol.md` sections 4.2, 4.3 and 9.2 | heartbeat `draining`, poll 204 for a drained worker, the two admin routes | V3-3b |
@@ -410,7 +410,7 @@ The owner answers of 2026-12-16 unblock every slice. Order: V3-3a and V3-3b can 
 
 ## 15. Owner questions
 
-The owner answered every question below on 2026-12-16. The options are kept as they were asked; the answer follows each recommendation. The ADR's letters are authoritative; each answer is recorded by its meaning.
+The owner answered every question below. The options are kept as they were asked; the answer follows each recommendation. The ADR's letters are authoritative; each answer is recorded by its meaning.
 
 ### OD-20 (existing): How many worker identities one agent process hosts
 
@@ -420,7 +420,7 @@ The owner answered every question below on 2026-12-16. The options are kept as t
 
 Recommendation: **A**. It is what OD-45 A already describes and what the code does today; B buys deduplication that no measurement asks for yet.
 
-**Owner answer, 2026-12-16: A.** One worker identity per process; several processes per machine allowed. No multi-identity slice (the former V3-3f is removed).
+**Owner answer: A.** One worker identity per process; several processes per machine allowed. No multi-identity slice (the former V3-3f is removed).
 
 ### OD-47: What the agent manages in V3-3 (scope)
 
@@ -430,7 +430,7 @@ Recommendation: **A**. It is what OD-45 A already describes and what the code do
 
 Recommendation: **A**. Each extra item is a separate design with its own risks and no measured need.
 
-**Owner answer, 2026-12-16: B.** The minimal scope plus capability refresh without restart. Designed in Section 8a, built in slice V3-3c2; a local health endpoint (C) is not in V3-3.
+**Owner answer: B.** The minimal scope plus capability refresh without restart. Designed in Section 8a, built in slice V3-3c2; a local health endpoint (C) is not in V3-3.
 
 ### OD-48: Must `on` mode refuse old workers?
 
@@ -440,7 +440,7 @@ Recommendation: **A**. Each extra item is a separate design with its own risks a
 
 Recommendation: **B**. A is already the behaviour; B makes the failure easy to diagnose. C undoes V3-2.
 
-**Owner answer, 2026-12-16: B.** Old workers are refused in `on`, and the coordinator logs the clear diagnostic line (Section 9, "Old-worker diagnostic"; slice V3-3b).
+**Owner answer: B.** Old workers are refused in `on`, and the coordinator logs the clear diagnostic line (Section 9, "Old-worker diagnostic"; slice V3-3b).
 
 ### OD-49: Drain mechanism and where it is available
 
@@ -450,7 +450,7 @@ Recommendation: **B**. A is already the behaviour; B makes the failure easy to d
 
 Recommendation: **A**. `off` is the loopback development mode; keeping admin routes out of it keeps the ADR-0025 boundary simple.
 
-**Owner answer, 2026-12-16: A.** Coordinator-side drain through an admin command, `on` only. The `off` mixed-fleet run does not exercise drain.
+**Owner answer: A.** Coordinator-side drain through an admin command, `on` only. The `off` mixed-fleet run does not exercise drain.
 
 ### OD-50: Does a drain survive the worker's re-registration?
 
@@ -460,7 +460,7 @@ Recommendation: **A**. `off` is the loopback development mode; keeping admin rou
 
 Recommendation: **B**. An admin action should end with an admin action; it matches revocation, which also persists until undone.
 
-**Owner answer, 2026-12-16: B.** A drain survives re-registration; only `undrain` clears it (Section 7.2, `UpsertWorker` keeps `DRAINING`).
+**Owner answer: B.** A drain survives re-registration; only `undrain` clears it (Section 7.2, `UpsertWorker` keeps `DRAINING`).
 
 ### OD-51: Upgrade with running containers
 
@@ -470,7 +470,7 @@ Recommendation: **B**. An admin action should end with an admin action; it match
 
 Recommendation: **A**. B adds a stored secret and a broken output path; C changes a decided behaviour.
 
-**Owner answer, 2026-12-16: A.** Drain first; running containers are not adopted across a restart (Section 7.5).
+**Owner answer: A.** Drain first; running containers are not adopted across a restart (Section 7.5).
 
 Drain timeout is part of OD-49 A and OD-51 A: the coordinator never times out a drain (it cancels nothing), and each running attempt is already bounded by its `timeout_seconds` (`AGENTS.md` invariant 4); `mc admin worker drain --wait --timeout` bounds only how long the operator waits. A coordinator-side drain deadline that cancels attempts was not chosen (OD-50 B, OD-51 A); it would need a new owner decision.
 

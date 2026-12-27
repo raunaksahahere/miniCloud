@@ -1,7 +1,6 @@
 Task: P4-05 narrow re-check (round 3, audit only)
 Branch: agent/claude/P4-05-review-3
 Work tip (last commit before this report): 34eaea9897c0c1aae638ac8413c38b3319e7c34d
-Date: 2026-10-29
 
 Target: origin/agent/gemini/P4-05 at ab76a8d88f2ea2dcf14c6a68e53aa3a1074cc8bd. Record: docs/agents/reviews/P4-05-round3.md, evidence in docs/agents/reviews/P4-05-round3-evidence.txt.
 

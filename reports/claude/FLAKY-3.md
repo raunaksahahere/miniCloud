@@ -1,7 +1,6 @@
 Task: FLAKY-3
 Branch: agent/claude/FLAKY-3
 Work tip (last commit before this report): 47b7d84
-Date: 2026-12-01
 
 # FLAKY-3 final report
 

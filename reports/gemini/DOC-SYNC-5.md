@@ -1,7 +1,6 @@
 Task: DOC-SYNC-5
 Branch: agent/gemini/DOC-SYNC-5
 Work tip (last commit before this report): d1db3d5
-Date: 2026-12-01
 
 # Handoff DOC-SYNC-5
 
@@ -13,7 +12,7 @@ Docs and rules only (no `.go` files modified):
 
 1. `docs/agents/TASKS.md` (source: `28_DOC-SYNC-5_gemini.md` Build 1 & 4; verified against `git log --merges --oneline origin/main | head -12`):
    - Moved `REL-4` from Active to Done (`done: merge commit a1f7f95`), keeping its detail text unchanged except the status line.
-   - Added Done table entries for `FLAKY-2` (`7b4eaf9`, builder Claude Code, auditor orchestrator review), `FLAKY-1` (`b54e1c3`, audit `e496ad7`, builder Claude Code, auditor Gemini), `DOC-HARDEN-1` (`493d536`, builder Gemini, auditor orchestrator review, including fix round 1: O1 and SEC-070), `REL-4` (`a1f7f95`, builder Gemini, auditor orchestrator review), and `P4-13` (docs drift audit 2026-11-01, imported from tag `archive/gemini/P4-13`, findings fixed in `06e84e5`).
+   - Added Done table entries for `FLAKY-2` (`7b4eaf9`, builder Claude Code, auditor orchestrator review), `FLAKY-1` (`b54e1c3`, audit `e496ad7`, builder Claude Code, auditor Gemini), `DOC-HARDEN-1` (`493d536`, builder Gemini, auditor orchestrator review, including fix round 1: O1 and SEC-070), `REL-4` (`a1f7f95`, builder Gemini, auditor orchestrator review), and `P4-13` (docs drift audit, imported from tag `archive/gemini/P4-13`, findings fixed in `06e84e5`).
    - Added `DOC-SYNC-5` to Active.
    - Left `[Proposed] Flaky TestLocalCore_MultiProcessIntegration` unchanged.
 
@@ -21,7 +20,7 @@ Docs and rules only (no `.go` files modified):
    - Section 0, `Current implementation task`: updated to `DOC-SYNC-5`, listing `REL-4 (a1f7f95)`, `DOC-HARDEN-1 (493d536, including fix round 1: O1 and SEC-070)`, `FLAKY-1 (b54e1c3, audit e496ad7)`, and `FLAKY-2 (7b4eaf9)` as merged since `v1.2.0`.
    - Section 0, `Current baseline`: prepended `main` at `7b4eaf9`, go1.27.4, owner's gate `PASS 599 SKIP 142 FAIL 0`, keeping all older entries.
    - Section 0, line 13 (`V1.0.x maintenance list`): marked the `"version": "v0.1.0"` observation as resolved in `V1x-03` (PR #70 `0ec1f66`) in place without deleting history.
-   - Section 0, `Repository cleanup (2026-12-01)`: added one line recording that remote branches were cleaned up so only `main` remains and 31 unmerged review branches are kept as `archive/claude/*` and `archive/gemini/*` tags.
+   - Section 0, `Repository cleanup`: added one line recording that remote branches were cleaned up so only `main` remains and 31 unmerged review branches are kept as `archive/claude/*` and `archive/gemini/*` tags.
 
 3. `AGENTS.md` (source: `28_DOC-SYNC-5_gemini.md` Build 3, owner-approved rule change):
    - Added to **Section 6 (`## 6. Quality gates (every task, before the handoff, and again before merge)`)**:
@@ -69,7 +68,6 @@ c8cb10e Merge branch 'agent/claude/MOD-PATH'
 31
 commit 06e84e5127389def9c92dca112c10a9a8393b538
 Author: Neel <neeleshmalakar1@gmail.com>
-Date:   Sun Nov 15 12:46:26 2026 +0530
 
     docs: sync phase 4 docs drift, schema migrations, field limits, and env
 ```

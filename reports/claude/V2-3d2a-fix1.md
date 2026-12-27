@@ -2,7 +2,6 @@ Task: V2-3d2a-fix1 (the job view must not wait on the service lock)
 Branch: agent/claude/V2-3d2a
 Base: `7097fd9` (V2-3d2a report)
 Work tip (last commit before this report): 1eda4a3
-Date: 2026-12-06
 
 **Summary.** Fixed on `agent/claude/V2-3d2a`. The four placement settings request paths read now have their own `settingsMu` (RWMutex); `UnplaceableTimeout`, the memory check in `SubmitJobWithRequirements` and the copy in `DeclineAttempt` take it instead of `s.mu`. The only difference in the set of methods that take `s.mu`, base `b7016e3` against the tip, is the new startup setter `SetMaxDeclines`. **Gates:** `make gate` PASS 757 / SKIP 216 / FAIL 0, `DB COVERAGE OK: 554` (before the edit 754/215/0 and 553; +3 tests, +1 database test); `make test-db` 332/0/0 (before 331); `make test-security` 84/0/0; `make test-compat` v1.3.0 and v1.2.0 pass (URL exported); `-race -count=20` on `internal/api`, `internal/coordinator`, `cmd/coordinator` and the new PostgreSQL case pass. **Mutants:** 4, all killed on the first run. Labels: **[Decided]** = the brief; **[Proposed]** = my choice. Pushed.
 

@@ -1,5 +1,5 @@
---- /home/blazeee/MiniCloud-claude/internal/coordinator/assignment.go	2026-10-31 14:16:13.745574048 +0530
-+++ -	2026-10-31 14:20:07.204307518 +0530
+--- /home/blazeee/MiniCloud-claude/internal/coordinator/assignment.go
++++ -
 @@ -69,7 +69,7 @@
  		return nil, err
  	}

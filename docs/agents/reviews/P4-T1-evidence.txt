@@ -1,7 +1,6 @@
 === P4-T1 AUDIT EVIDENCE ===
 Audit Clone: /tmp/audit-t1
 Commit: 7960fe96d2b787aec4e3b02ed135a06041c32e28
-Date: Wednesday 28 October 2026 10:15:46 PM UTC
 
 === GATE RUNS IN AUDIT CLONE (URL UNSET) ===
 $ test -z "$(gofmt -l .)" && echo GOFMT OK
@@ -12,19 +11,19 @@ $ make test-docs
 go test ./tests/docs
 ok  	github.com/BlaZe08-Dev/Minicloud/tests/docs	0.750s
 $ env -u MINICLOUD_TEST_DATABASE_URL go test -v -race -count=1 ./...
-    sec022_probe_test.go:61: poll #1: HTTP 200 {"assignment":{"job_id":"job_1_6a8a7b48d527","attempt_id":"att_1_14aaa0187613","attempt_no":1,"lease_token":"LP2VMlWO80d4LSOf4J22RYpASSjjleBc3VbLLPzjXj8","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60,"lease_expires_at":"2026-10-28T22:16:37.647857588Z","lease_duration_seconds":30}}
-2026/10/29 03:46:07 INFO job cancellation requested job_id=job_1_6a8a7b48d527 state=CANCEL_REQUESTED
+    sec022_probe_test.go:61: poll #1: HTTP 200 {"assignment":{"job_id":"job_1_6a8a7b48d527","attempt_id":"att_1_14aaa0187613","attempt_no":1,"lease_token":"LP2VMlWO80d4LSOf4J22RYpASSjjleBc3VbLLPzjXj8","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60,"lease_expires_at":"22:16:37.647857588Z","lease_duration_seconds":30}}
+03:46:07 INFO job cancellation requested job_id=job_1_6a8a7b48d527 state=CANCEL_REQUESTED
     sec022_probe_test.go:71: cancel #1: HTTP 200 {"job_id":"job_1_6a8a7b48d527","message":"cancellation processed","state":"CANCEL_REQUESTED"}
-2026/10/29 03:46:07 INFO job cancellation requested job_id=job_1_6a8a7b48d527 state=CANCEL_REQUESTED
+03:46:07 INFO job cancellation requested job_id=job_1_6a8a7b48d527 state=CANCEL_REQUESTED
     sec022_probe_test.go:73: cancel #2: HTTP 200 {"job_id":"job_1_6a8a7b48d527","message":"cancellation processed","state":"CANCEL_REQUESTED"}
-2026/10/29 03:46:07 INFO job result committed job_id=job_1_6a8a7b48d527 attempt_id=att_1_14aaa0187613 final_state=SUCCEEDED exit_code=0
+03:46:07 INFO job result committed job_id=job_1_6a8a7b48d527 attempt_id=att_1_14aaa0187613 final_state=SUCCEEDED exit_code=0
     sec022_probe_test.go:77: late worker commit: HTTP 200 {"job_state":"SUCCEEDED","status":"COMMITTED"}
-    sec022_probe_test.go:80: job A after commit: HTTP 200 {"id":"job_1_6a8a7b48d527","task_type":"echo","payload":{"message":"probe"},"state":"SUCCEEDED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_1_14aaa0187613","created_at":"2026-10-28T22:16:07.645951073Z","updated_at":"2026-10-28T22:16:07.653459299Z","cancel_requested_at":"2026-10-28T22:16:07.650084579Z","result":{"exit_code":0,"output":"done"}}
-    sec022_probe_test.go:84: attempts of job A: HTTP 200 {"attempts":[{"id":"att_1_14aaa0187613","job_id":"job_1_6a8a7b48d527","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"17147b4a77ce9779e9f3bdf7384e346c774c9495445dc7625d32960ccf3ed450","state":"COMPLETED","started_at":"2026-10-28T22:16:07.647799133Z","finished_at":"2026-10-28T22:16:07.653459299Z","lease_expires_at":"2026-10-28T22:16:37.647857588Z","exit_code":0,"output":"done"}],"job_id":"job_1_6a8a7b48d527"}
-    sec022_probe_test.go:94: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":1,"supported_tasks":["echo"],"last_heartbeat_at":"2026-10-28T22:16:07.643942147Z","registered_at":"2026-10-28T22:16:07.643942147Z"}]}
-2026/10/29 03:46:07 INFO job submitted and queued job_id=job_2_8eb05ff5d3f2 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 03:46:07 INFO job dispatched to worker job_id=job_2_8eb05ff5d3f2 attempt_id=att_2_c1a8d67cbe43 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
-    sec022_probe_test.go:111: poll #2 (job job_2_8eb05ff5d3f2 queued): HTTP 200 {"assignment":{"job_id":"job_2_8eb05ff5d3f2","attempt_id":"att_2_c1a8d67cbe43","attempt_no":1,"lease_token":"JVUFIlwy-8RXoLW_KmX73T4xz2HWHvEnIT0ysJC187g","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60,"lease_expires_at":"2026-10-28T22:16:37.659795832Z","lease_duration_seconds":30}}
+    sec022_probe_test.go:80: job A after commit: HTTP 200 {"id":"job_1_6a8a7b48d527","task_type":"echo","payload":{"message":"probe"},"state":"SUCCEEDED","priority":0,"max_attempts":3,"timeout_seconds":60,"current_attempt_id":"att_1_14aaa0187613","created_at":"22:16:07.645951073Z","updated_at":"22:16:07.653459299Z","cancel_requested_at":"22:16:07.650084579Z","result":{"exit_code":0,"output":"done"}}
+    sec022_probe_test.go:84: attempts of job A: HTTP 200 {"attempts":[{"id":"att_1_14aaa0187613","job_id":"job_1_6a8a7b48d527","attempt_no":1,"worker_id":"w_probe","lease_token_hash":"17147b4a77ce9779e9f3bdf7384e346c774c9495445dc7625d32960ccf3ed450","state":"COMPLETED","started_at":"22:16:07.647799133Z","finished_at":"22:16:07.653459299Z","lease_expires_at":"22:16:37.647857588Z","exit_code":0,"output":"done"}],"job_id":"job_1_6a8a7b48d527"}
+    sec022_probe_test.go:94: workers: HTTP 200 {"workers":[{"id":"w_probe","version":"v1","status":"HEALTHY","total_slots":1,"available_slots":1,"supported_tasks":["echo"],"last_heartbeat_at":"22:16:07.643942147Z","registered_at":"22:16:07.643942147Z"}]}
+03:46:07 INFO job submitted and queued job_id=job_2_8eb05ff5d3f2 task_type=echo state=QUEUED max_attempts=3
+03:46:07 INFO job dispatched to worker job_id=job_2_8eb05ff5d3f2 attempt_id=att_2_c1a8d67cbe43 attempt_no=1 worker_id=w_probe policy=fifo_pull reason="claimed by polling worker with capacity"
+    sec022_probe_test.go:111: poll #2 (job job_2_8eb05ff5d3f2 queued): HTTP 200 {"assignment":{"job_id":"job_2_8eb05ff5d3f2","attempt_id":"att_2_c1a8d67cbe43","attempt_no":1,"lease_token":"JVUFIlwy-8RXoLW_KmX73T4xz2HWHvEnIT0ysJC187g","task_type":"echo","payload":{"message":"probe"},"timeout_seconds":60,"lease_expires_at":"22:16:37.659795832Z","lease_duration_seconds":30}}
 === RUN   TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot/postgres
     sec022_probe_test.go:44: skipping postgres probe: MINICLOUD_TEST_DATABASE_URL is unset
 --- PASS: TestReviewP400_SEC022_DoubleCancelLeaksWorkerSlot (0.02s)
@@ -329,9 +328,9 @@ scripts/demo.sh:17:    if [[ -n "${WORKER2_PID:-}" ]]; then kill "${WORKER2_PID}
 
 --- 6.5: Inspect scripts/ directory ---
 total 12
-drwxrwxr-x 2 blazeee blazeee 4096 Oct 29 03:43 .
-drwxrwxr-x 9 blazeee blazeee 4096 Oct 29 03:43 ..
--rwxrwxr-x 1 blazeee blazeee 2647 Oct 29 03:43 demo.sh
+drwxrwxr-x 2 blazeee blazeee 4096 03:43 .
+drwxrwxr-x 9 blazeee blazeee 4096 03:43 ..
+-rwxrwxr-x 1 blazeee blazeee 2647 03:43 demo.sh
 --- 6.6: git grep docker across all files in repository ---
 AGENTS.md:255:The commands below use `docker exec` on the container by name, so they are safe from
 AGENTS.md:260:docker exec -i minicloud-postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d postgres' <<'SQL'
@@ -383,7 +382,7 @@ docs/agents/reviews/P0-03.md:72:Evidence: code, ev 15/16: `tests/integration/pos
 docs/agents/reviews/P0-03.md:75:- **Container interruption warning:** With `MINICLOUD_TEST_DATABASE_URL` set in your environment, `go test ./...` (and therefore `make test` and `make test-race`) runs outage tests (`tests/integration/postgres_wiring_test.go`, `tests/integration/part_d_security_test.go`) that run `docker compose stop postgres` and `start postgres` on the shared `minicloud-postgres` container. Anything else using that database is disconnected meanwhile. For database tests use `make test-db`, which reads the URL from `.env` and runs only `internal/storage/postgres`. To run everything else, unset the variable: `env -u MINICLOUD_TEST_DATABASE_URL go test ./...`. Database tests skip when it is unset; a skipped test is not a passed test.
 docs/agents/reviews/P4-00-round2-evidence.txt:1511:CHANGELOG.md:137:  - `docs/adr/0005-docker-isolation-in-v3.md`: Deferring Docker container execution to V3 with unprivileged allowlisted task execution in V1/V2 (Accepted).
 docs/agents/reviews/P4-00-round2-evidence.txt:1583:docs/testing-postgres.md:117:	@docker compose -f deployments/docker-compose.yml --env-file .env exec -it postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
-docs/agents/reviews/P4-00-round3-evidence.txt:734:docs/adr/0005-docker-isolation-in-v3.md:4:Accepted by project owner (2026-10-20).
+docs/agents/reviews/P4-00-round3-evidence.txt:734:docs/adr/0005-docker-isolation-in-v3.md:4:Accepted by project owner.
 docs/roadmap.md:36:   - Author `deployments/docker-compose.yml`, `init-test-db.sh`, `.env.example`, and database Makefile targets.
 docs/security/findings.md:15:| **SEC-003** | Informational | Confirmed, Fixed (Slice 3d) | Docker Compose | Compose `POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}` lacked fail-fast syntax `${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}` (`deployments/docker-compose.yml:8`), causing empty password warning. Confirmed by execution. | Fixed via fail-fast `${POSTGRES_PASSWORD:?...}` and `--env-file .env` in Makefile and integration test helpers. |
 docs/security/findings.md:139:- **Detail**: Confirmed by execution: `env -u POSTGRES_PASSWORD docker compose -f deployments/docker-compose.yml ps` emitted warning `The "POSTGRES_PASSWORD" variable is not set. Defaulting to a blank string.` and proceeded. Fixed by updating `deployments/docker-compose.yml:8` to `${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}` and passing `--env-file .env` explicitly in `Makefile` and integration test helpers. Execution without `.env` now fails fast with `required variable POSTGRES_PASSWORD is missing a value: set POSTGRES_PASSWORD in .env`. Note: `docs/testing-postgres.md` previously showed a stale snippet with fallback credentials, since corrected.

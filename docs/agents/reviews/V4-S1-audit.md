@@ -65,7 +65,7 @@ No production code was changed. Added audit tests (`internal/api/joblist_audit_t
   - `git show v1.5.0:scripts/revoke-all-credentials.sql` exited `0`, revoked `api_clients` 2/2, `api_tokens` 2/2, `enrollment_tokens` 1/1, `node_credentials` 1/1, `still_valid = 0` on all 4 rows, and second run exited `0` with `revoked_now = 0`.
   - Documented in `docs/runbooks/coordinator-compromised.md` Step 6 and `docs/runbooks/coordinator.md` Section 6.
 - **O2 (restore drill):** `[Executed]` On a schema 17 dump of `minicloud_gemini_test`:
-  - Without `--serve`: `EXIT=0`, `PASS restore drill: minicloud-20261224T125933Z-schema17.dump (54098 bytes) into minicloud_gemini_test, schema 17; ...`
+  - Without `--serve`: `EXIT=0`, `PASS restore drill: minicloud-125933Z-schema17.dump (54098 bytes) into minicloud_gemini_test, schema 17; ...`
   - With `--serve`: `EXIT=1`, `FAIL restore drill: migrate changed the restored schema: Successfully applied 1 migration(s). (after 2.380s)`
   - Documented in `docs/runbooks/restore.md` Part A (use matching release checkout/worktree for `--serve` on older dumps). Parts B and D already run `restore-drill.sh` without `--serve` and handle 17 → 18 in B5/D6; `coordinator-compromised.md` Step 6 runs after Part D B5 migrates to 18 (and now also warns for un-upgraded schema 17 DBs).
 - **O3 (machine names):** Recorded as finding **F-V4S1-2** (minor).

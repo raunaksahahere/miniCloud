@@ -1,7 +1,6 @@
 Task: REL-4
 Branch: agent/gemini/REL-4
 Work tip (last commit before this report): 9b4bf2c
-Date: 2026-12-01
 
 # Handoff REL-4
 
@@ -10,28 +9,28 @@ Branch / last commit: `agent/gemini/REL-4` / `9b4bf2c`
 ## What changed (by file, with source)
 
 - `docs/PROJECT_STATE.md` (sections 0 and 1):
-  - Updated section 0 heading date to `2026-12-01`.
-  - Updated `Release` line to record `v1.2.0` (annotated tag `v1.2.0`, message `MiniCloud v1.2.0: minor release`, commit `ab7c9217cbb39de0965d60208e821d4e973cd059`, REL-3 merge `1f32a25`, audit merge `ab7c921`, date `2026-12-01`, release page `https://github.com/BlaZe08-Dev/MiniCloud/releases/tag/v1.2.0`, assets `minicloud-v1.2.0-linux-amd64.tar.gz` at `13737069` bytes with SHA-256 `faeb3d3559e804a8696ef06a702a31036f84b76937be2a1eb8a2f6abebdc91e6` and `SHA256SUMS.txt` at `102` bytes, build flags `go1.27.4`, `CGO_ENABLED=0`, `-trimpath`, `-ldflags "-s -w -X github.com/BlaZe08-Dev/MiniCloud/internal/version.Version=v1.2.0"` with only `worker` carrying the version string, and owner gate counts on `ab7c921`).
+  - Updated section 0 heading date to ``.
+  - Updated `Release` line to record `v1.2.0` (annotated tag `v1.2.0`, message `MiniCloud v1.2.0: minor release`, commit `ab7c9217cbb39de0965d60208e821d4e973cd059`, REL-3 merge `1f32a25`, audit merge `ab7c921`, date ``, release page `https://github.com/BlaZe08-Dev/MiniCloud/releases/tag/v1.2.0`, assets `minicloud-v1.2.0-linux-amd64.tar.gz` at `13737069` bytes with SHA-256 `faeb3d3559e804a8696ef06a702a31036f84b76937be2a1eb8a2f6abebdc91e6` and `SHA256SUMS.txt` at `102` bytes, build flags `go1.27.4`, `CGO_ENABLED=0`, `-trimpath`, `-ldflags "-s -w -X github.com/BlaZe08-Dev/MiniCloud/internal/version.Version=v1.2.0"` with only `worker` carrying the version string, and owner gate counts on `ab7c921`).
   - Kept the full `v1.1.0` text as `Historical release (v1.1.0)` before `Historical release (v1.0.0)`.
-  - Updated `Current milestone` to `v1.2.0` released, next `DOC-HARDEN-1` (owner-approved 2026-12-01, docs only, starts after REL-4 merges), then `V2-3` (blocked on its ADR and owner answers OD-21, OD-22, OD-24, D-1), keeping the V2-1 slice list.
+  - Updated `Current milestone` to `v1.2.0` released, next `DOC-HARDEN-1` (owner-approved, docs only, starts after REL-4 merges), then `V2-3` (blocked on its ADR and owner answers OD-21, OD-22, OD-24, D-1), keeping the V2-1 slice list.
   - Updated `Current implementation task` to `REL-4` and added `REL-3 (merge commit 1f32a25, audit merge commit ab7c921)` to the merged list.
   - Added `Current baseline` entry for `main` at `ab7c921` (`v1.2.0`) with both top-level and subtest counts from the owner logs (`/tmp/rel-race.log`, `/tmp/rel-db.log`, `/tmp/rel-sec.log`, `/tmp/rel-outage.log`), plus the `agent/gemini/REL-4` branch counts (`make gate` 599/142/0, `make test-db` 218/0/0, `make test-security` 84/0/0).
   - Updated section 1 `Current Milestone` and `Release` to match section 0.
 - `README.md`:
   - Updated release badge (line 13) from `v1.1.0` to `v1.2.0` (URL, badge text, alt text).
   - Updated `Current release` table row to `v1.2.0 · pre-production`.
-  - Updated `Status` section `Release` bullet to `v1.2.0` (tag `v1.2.0`, `2026-12-01`, commit `ab7c921`), keeping the `v1.2.0` summary wording and links to `CHANGELOG.md` and `docs/release/v1.2.0-notes.md`, and removed the `Prepared, not yet released` bullet.
+  - Updated `Status` section `Release` bullet to `v1.2.0` (tag `v1.2.0`, ``, commit `ab7c921`), keeping the `v1.2.0` summary wording and links to `CHANGELOG.md` and `docs/release/v1.2.0-notes.md`, and removed the `Prepared, not yet released` bullet.
   - Added three rows to the Settings table before `MINICLOUD_NODE_TELEMETRY_INTERVAL`, verified against `internal/config/config.go`, `internal/platform/nodeid.go`, `internal/coordinator/nodes.go`, `internal/api/handlers.go`, `internal/config/node_config_test.go`, and `internal/api/nodes_test.go`:
     - `MINICLOUD_NODE_REPORTING_ENABLED` (default `false`, Worker, `getStrictBoolEnv`)
     - `MINICLOUD_NODE_STATE_DIR` (default `""` / `~/.minicloud`, Worker, absolute + `0700`, ignored with a warning when reporting is off)
     - `MINICLOUD_NODE_MAX_COUNT` (default `10000`, Coordinator, soft ceiling, HTTP 429 `NODE_LIMIT_REACHED` without `Retry-After` for new node IDs at ceiling, existing nodes still register and report telemetry, citing `TestAPI_RegisterNode_NodeLimitReached`)
 - `docs/roadmap.md`:
-  - Line 6: replaced `` `v1.2.0` is prepared (REL-3) and not yet tagged. `` with `` `v1.2.0` is released (tag on `ab7c921`, 2026-12-01). ``
+  - Line 6: replaced `` `v1.2.0` is prepared (REL-3) and not yet tagged. `` with `` `v1.2.0` is released (tag on `ab7c921`). ``
 - `docs/release/v1.2.0-notes.md`:
   - Line 40: replaced raw U+2028 and U+2029 characters with literal `\u2028` and `\u2029` using `sed`.
 - `docs/agents/TASKS.md`:
-  - Moved `REL-3` from Active to Done (`done: merge commit 1f32a25, audit merge commit ab7c921; released as v1.2.0 (tag on ab7c921, 2026-12-01)`) and updated the `Done task details` move note.
-  - Added `REL-4` to Active (`in progress (owner-approved 2026-11-30)`, auditor `orchestrator review`) and removed the `Planned` REL-4 bullet.
+  - Moved `REL-3` from Active to Done (`done: merge commit 1f32a25, audit merge commit ab7c921; released as v1.2.0 (tag on ab7c921)`) and updated the `Done task details` move note.
+  - Added `REL-4` to Active (`in progress (owner-approved)`, auditor `orchestrator review`) and removed the `Planned` REL-4 bullet.
 
 ## Design decisions and deviations from the design doc
 

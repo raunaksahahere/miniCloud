@@ -8,7 +8,7 @@
 - Branch inspected: `main`
 - Main commit inspected: `166c71998c6866418accccaa07df1dbeee069423`
 - Tree: `b689c1b1b852da550bf19e12d6bc7945e04e8569`
-- Release: `v1.0.0`, published 2026-11-15
+- Release: `v1.0.0`, published
 - Release notes identify the V1 code baseline as `d7a397c` and state that code was unchanged after that baseline; subsequent main changes include documentation/audit-report archival.
 - Module: `github.com/BlaZe08-Dev/MiniCloud` (renamed from `github.com/BlaZe08-Dev/Minicloud` by MOD-PATH)
 - Go version declared in `go.mod`: the baseline was `go1.22.2`; `main` is on `go1.27.4` since GO-127

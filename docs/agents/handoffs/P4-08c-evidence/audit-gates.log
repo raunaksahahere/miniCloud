@@ -1,12 +1,11 @@
-# P4-08c audit: gate outputs (auditor, 2026-10-31, tree at 8a2ce99)
+# P4-08c audit: gate outputs (auditor, tree at 8a2ce99)
 
 ## predictions (written before any gate)
-Predictions recorded 2026-10-31 before any gate run (auditor):
+Predictions recorded before any gate run (auditor):
 unset suite (go test -v -race -count=1 ./..., URL unset): PASS 322 SKIP 78 FAIL 0
 make test-security: PASS 54 SKIP 0 FAIL 0
 make test-db: PASS 131 SKIP 0 FAIL 0
 race on ./internal/coordinator ./internal/storage/... (URL unset): clean, no DATA RACE
-Saturday 31 October 2026 04:24:02 PM UTC
 
 ## static
 GOFMT_OK
@@ -56,7 +55,7 @@ FAIL
     assignment_test.go:812: delete rejected: ERROR: new row for relation "jobs" violates check constraint "chk_jobs_assignment_shape" (SQLSTATE 23514) (code 23514)
 
 ### external process observed after run 1 (ps, parent chain to a desktop terminal)
-416410  started Sat Oct 31 21:59:36 2026  make test-db  (cwd /home/blazeee/MiniCloud-claude, parent bash 406319 started 21:52:26, xfce4-terminal)
+416410  started 21:59:36  make test-db  (cwd /home/blazeee/MiniCloud-claude, parent bash 406319 started 21:52:26, xfce4-terminal)
 
 ## make test-db, run 2 (isolated; process watch showed only this run)
 rc=0

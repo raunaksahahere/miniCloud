@@ -1,7 +1,6 @@
 Task: V2-0b-audit
 Branch: agent/claude/V2-0b-audit
 Work tip (last commit before this report): 2cae65e
-Date: 2026-11-19
 
 V2-0b audit of b5aec6f: **APPROVE WITH FIXES**. No blocker or major finding, 5 minor. Review: docs/agents/reviews/V2-0b.md, evidence in docs/agents/reviews/V2-0b-evidence/.
 - Rule (executed): over HTTP against a real coordinator (re-register loops, flag flips, 30 parallel polls, 20 sybil IDs, total_slots 1024), a worker never held more than 8 reservations. A+R>S appeared only right after a re-register to S=1 (the FS-28 caveat).

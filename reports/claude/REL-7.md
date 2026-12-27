@@ -1,7 +1,6 @@
 Task: REL-7 (prepare release v1.4.0; the owner tags and publishes)
 Branch: agent/claude/REL-7
 Work tip (last commit before this report): f17edcc
-Date: 2026-12-08
 
 # Handoff REL-7
 
@@ -19,7 +18,7 @@ Everything below is **executed** unless it carries another label. Gate logs are 
 ## Commits
 ```
 63541ab chore(version): v1.4.0 (REL-7 item 1)
-7ef0a6e docs(changelog): [1.4.0] - 2026-12-08 from [Unreleased]; add V2-3a/b/c/d1, V2-3g, V2-3h, V2-3i, BENCH-FIX-2, GATE-3, FLAKY-5 (REL-7 item 2)
+7ef0a6e docs(changelog): [1.4.0] from [Unreleased]; add V2-3a/b/c/d1, V2-3g, V2-3h, V2-3i, BENCH-FIX-2, GATE-3, FLAKY-5 (REL-7 item 2)
 c3744e9 docs(release): v1.4.0 notes, checked live against v1.4.0 and the published v1.3.0 (REL-7 item 3)
 2196206 docs(release): checklist v1.4.0 examples; Step 1 adds make test-compat COMPAT_TAG=v1.3.0 and make test-stress (REL-7 item 4)
 70deb9c docs(adr): ADR-0004 2.2 amendment, what idempotent and non-blocking migrations mean in practice (REL-7 item 5)
@@ -31,7 +30,7 @@ f17edcc docs(release): checklist Step 1 chains the database gates with && (REL-7
 
 ## What changed, per item
 1. **`internal/version/version.go`:** `var Version = "v1.4.0"`.
-2. **`CHANGELOG.md`:** `[Unreleased]` is renamed `[1.4.0] - 2026-12-08`, with a new empty `[Unreleased]` above it and a summary paragraph.
+2. **`CHANGELOG.md`:** `[Unreleased]` is renamed `[1.4.0]`, with a new empty `[Unreleased]` above it and a summary paragraph.
    - I checked it against `git log --merges v1.3.0..origin/main`.
    - **Already listed:** V2-3d2a, V2-3d2b, V2-3e, BENCH-FIX-1, the V2-3d1 Part 0 fixes, the OV-12 edge, the submit lock fix, and V2-3f-investigate (as a known limitation).
    - **Added, because they were missing:**
@@ -58,7 +57,7 @@ f17edcc docs(release): checklist Step 1 chains the database gates with && (REL-7
    - **Added beyond the spec, in brackets:** `000002` also rebuilds `idx_attempts_active_per_job` on `attempts` the same way (`000002_schema_hardening.sql:7-10`). `grep -l "CREATE.*INDEX"` finds it. See open question 2.
 6. **Status docs:**
    - **`docs/PROJECT_STATE.md` §0:**
-     - The date is now 2026-12-08.
+     - The date is now.
      - New bullets: "Release prepared (v1.4.0)", the owner decisions, and the post-release queue (Proposed order, as in 108b).
      - Current milestone, current task (REL-7, plus the merges since v1.3.0 that were missing), Known flakes (what FLAKY-5 fixed) and the baseline are updated.
      - §1 has the milestone and release lines.
@@ -85,14 +84,14 @@ Setup:
 | 1 requirements accepted | POST /v1/jobs os=linux | 201 | requirements member: "requirements":{"os":"linux"} |
 | 2 memory_mb without memory settings | POST /v1/jobs | 400 | {"error":{"code":"INVALID_REQUEST","message":"invalid request payload or parameters: requirements.memory_mb needs the coordinator memory settings (MIN |
 | 3 malformed requirements (OV-12) | POST /v1/jobs | 400 | {"error":{"code":"MALFORMED_JSON","message":"malformed JSON request body"}} |
-| 4 unplaceable at submit | POST /v1/jobs os=windows | 201 | "unplaceable":{"reason":"no_node","detail":"no worker for task type echo reports node hardware","since":"2026-12-08T08:38:23.77675808Z","fails_at":"20 |
+| 4 unplaceable at submit | POST /v1/jobs os=windows | 201 | "unplaceable":{"reason":"no_node","detail":"no worker for task type echo reports node hardware","since":"08:38:23.77675808Z","fails_at":"20 |
 | 5 cancel an unplaceable job | POST cancel, GET | 200 | "state":"CANCELLED" |
 | 6 checks_resources in GET /v1/workers | register true, GET | 200 | "checks_resources":true |
 | 7 poll hands out | POST poll | 200 | job=the zero-requirement job |
 | 8 decline a job without memory_mb | POST decline | 409 | {"error":{"code":"DECLINE_NOT_ALLOWED","message":"decline not allowed: the job has no memory demand or the attempt has no node"}} |
 
 waiting 80 s for the unplaceable limit (1m) ...
-| 9 unplaceable job after 1m limit | GET /v1/jobs/{id} | 200 | "state":"FAILED" "unplaceable":{"reason":"no_node","detail":"no worker for task type echo reports node hardware","since":"2026-12-08T08:38:23.77675808 |
+| 9 unplaceable job after 1m limit | GET /v1/jobs/{id} | 200 | "state":"FAILED" "unplaceable":{"reason":"no_node","detail":"no worker for task type echo reports node hardware","since":"08:38:23.77675808 |
 
 coordinator ERROR lines: 0
       1 "msg":"unplaceable sweep: jobs failed at the placement time limit"
@@ -102,8 +101,8 @@ coordinator ERROR lines: 0
 | case | request | HTTP | response (first 150 bytes) |
 |---|---|---|---|
 | 1 requirements accepted | POST /v1/jobs os=linux | 201 | requirements member: absent |
-| 2 memory_mb without memory settings | POST /v1/jobs | 201 | {"id":"job_2_2495b34615f4","task_type":"echo","payload":{},"state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"2026-12-0 |
-| 3 malformed requirements (OV-12) | POST /v1/jobs | 201 | {"id":"job_3_9e327ecad43e","task_type":"echo","payload":{},"state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"2026-12-0 |
+| 2 memory_mb without memory settings | POST /v1/jobs | 201 | {"id":"job_2_2495b34615f4","task_type":"echo","payload":{},"state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"… |
+| 3 malformed requirements (OV-12) | POST /v1/jobs | 201 | {"id":"job_3_9e327ecad43e","task_type":"echo","payload":{},"state":"QUEUED","priority":0,"max_attempts":3,"timeout_seconds":60,"created_at":"… |
 | 4 unplaceable at submit | POST /v1/jobs os=windows | 201 | unplaceable absent |
 | 5 cancel an unplaceable job | POST cancel, GET | 200 | "state":"CANCELLED" |
 | 6 checks_resources in GET /v1/workers | register true, GET | 200 | checks_resources absent |
@@ -198,7 +197,7 @@ exists after drop: 0
 | `mcbench -scenario s6` exists, not in v1.3.0 | confirmed by code reading: `cmd/mcbench` on this tree has s6 and `git show v1.3.0` predates V2-3e; `mcbench` is not in the tarball (dry run contents) |
 | Index build about 0.1 s on about one million rows; indexes do not shrink | **not re-measured**: taken from the V2-3h and V2-3i reports and audits (63 to 106 ms; `F-V2-3h-audit-3`, 19.33 MiB). The write wait itself is executed in C1c step 3b |
 | Long waits under oscillating memory, `not_admitted` | **not re-run**: the after-fix s6 run on `62ef868` (ADR-0023 Section 25) |
-| No Redis transport | true by construction (no Redis code); owner decision 2026-12-06 |
+| No Redis transport | true by construction (no Redis code); owner decision |
 
 ## C2: checklist dry run, Steps 3 and 4, `RELEASE_TAG=v1.4.0`
 - On tip `607193f`, with a clean tree (`status lines: 0`, so no `+dirty`).
@@ -212,12 +211,12 @@ minicloud-v1.4.0-linux-amd64.tar.gz: OK
 -- SHA256SUMS.txt (1 line)
 55a07e18078d7a345273c2d9a4c9fe78e78a572532ea92d8622afb64c495e578  minicloud-v1.4.0-linux-amd64.tar.gz
 -- tar -tvzf
-drwxr-xr-x 0/0               0 2026-12-08 14:15 minicloud-v1.4.0-linux-amd64/
--rw-r--r-- 0/0            5922 2026-12-08 14:15 minicloud-v1.4.0-linux-amd64/README.md
--rwxr-xr-x 0/0        11935904 2026-12-08 14:15 minicloud-v1.4.0-linux-amd64/coordinator
--rwxr-xr-x 0/0         6725792 2026-12-08 14:15 minicloud-v1.4.0-linux-amd64/mc
--rwxr-xr-x 0/0        10092704 2026-12-08 14:15 minicloud-v1.4.0-linux-amd64/migrate
--rwxr-xr-x 0/0         7004320 2026-12-08 14:15 minicloud-v1.4.0-linux-amd64/worker
+drwxr-xr-x 0/0               0 14:15 minicloud-v1.4.0-linux-amd64/
+-rw-r--r-- 0/0            5922 14:15 minicloud-v1.4.0-linux-amd64/README.md
+-rwxr-xr-x 0/0        11935904 14:15 minicloud-v1.4.0-linux-amd64/coordinator
+-rwxr-xr-x 0/0         6725792 14:15 minicloud-v1.4.0-linux-amd64/mc
+-rwxr-xr-x 0/0        10092704 14:15 minicloud-v1.4.0-linux-amd64/migrate
+-rwxr-xr-x 0/0         7004320 14:15 minicloud-v1.4.0-linux-amd64/worker
 -- go version -m (go and mod lines)
 minicloud-v1.4.0-linux-amd64/coordinator: go1.27.4
 	mod	github.com/BlaZe08-Dev/MiniCloud	v1.4.0	
@@ -301,7 +300,7 @@ stress uptime after:  14:28:34 up 18:08,  1 user,  load average: 0.87, 0.77, 1.1
 - `make test-outage` was not run.
 
 ## Open questions for the owner and orchestrator
-1. **Release date:** CHANGELOG and notes say 2026-12-08. Change both if the tag is later.
+1. **Release date:** CHANGELOG and notes say. Change both if the tag is later.
 2. **ADR-0004 list:** the spec's list leaves out `000002`, which also rebuilt an index (on `attempts`). I added it in brackets. Remove the bracket if it is not wanted. `000001` to `000009` do not state the lock in their comments; the amendment applies the rule from now on and does not edit old files.
 3. **README line 69** still says "V2-3 in progress ... `V2-3g` stall fix [planned] ... `V2-4` and V2 gate remain". It is stale, but it is not a release or schema statement, so I did not touch it. Fix it in REL-8, the release-record task, together with the badge.
 4. **Test plan load-generator row** (§2.2, "Plain Go Load Generator") is left as "designed, not executed". `mcbench` (V2-2) and the results in `docs/benchmarks/` may count as evidence, but that is the orchestrator's call.

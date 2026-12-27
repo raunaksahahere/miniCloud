@@ -1,7 +1,7 @@
 # EGM review evidence for ADR-0023 (task V2-3-ADR)
 
 The reviewer agents were read-only, so the orchestrating Claude Code session saved each report in its session
-scratchpad. The files here are copied from there unchanged on 2026-12-03 (fix round 2). Each file is a summary of
+scratchpad. The files here are copied from there (fix round 2). Each file is a summary of
 the reviewer's findings, written by the orchestrating session from the reviewer's reply, not the reply verbatim.
 How each finding was handled is in [`../V2-3-ADR.md`](../V2-3-ADR.md) ("What the review changed", "EGM follow-up
 review", "Fix round 2").

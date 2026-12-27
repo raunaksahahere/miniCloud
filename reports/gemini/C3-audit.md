@@ -1,7 +1,6 @@
 Task: C3-audit
 Branch: agent/gemini/C3-audit
 Work tip (last commit before this report): 5cf7e49
-Date: 2026-12-03
 
 # Review C3
 
@@ -12,9 +11,9 @@ Verdict: APPROVE
 
 ### 1. Rule width (read only)
 - `AGENTS.md:63`:
-  `Exception (owner decision for OD-27, 2026-12-02; ADR-0004 amendment): `/v1` may reject a request body that is not exactly one JSON value with unique member names (trailing data, duplicate names including names equal under the existing case-insensitive matching, or trailing content past the body limit), only with an owner decision in an ADR and a CHANGELOG "Behaviour change" entry; no other request that is valid today may start failing.`
+  `Exception (owner decision for OD-27; ADR-0004 amendment): `/v1` may reject a request body that is not exactly one JSON value with unique member names (trailing data, duplicate names including names equal under the existing case-insensitive matching, or trailing content past the body limit), only with an owner decision in an ADR and a CHANGELOG "Behaviour change" entry; no other request that is valid today may start failing.`
 - `docs/adr/0004-version-boundaries-and-compatibility.md:72-80`:
-  `## Amendment 2026-12-02: request bodies must be exactly one JSON value with unique names (OD-27, C3) [Proposed until merged]`
+  `## Amendment: request bodies must be exactly one JSON value with unique names (OD-27, C3) [Proposed until merged]`
   `- **Exception to section 2, item 1:** `/v1` may reject a request body that is not exactly one JSON value with unique member names (trailing data, duplicate names including names equal under the existing case-insensitive matching, or trailing content past the body limit). It needs an owner decision in an ADR and a CHANGELOG "Behaviour change" entry. No other request that is valid today may start failing; C3 proves this with the characterization matrix in `internal/api/json_decode_characterization_test.go`.`
 - **Result:** No widening words. Both texts match the approved wording (one JSON value, unique names including case-equal names under existing case-insensitive matching, trailing content past the limit, owner decision in an ADR + CHANGELOG entry, and "no other request that is valid today may start failing").
 

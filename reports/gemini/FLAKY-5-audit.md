@@ -1,7 +1,6 @@
 Task: FLAKY-5-audit
 Branch: agent/gemini/FLAKY-5-audit
 Work tip (last commit before this report): 5af7318
-Date: 2026-12-08
 
 # Review FLAKY-5
 

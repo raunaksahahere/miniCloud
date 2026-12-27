@@ -1,5 +1,5 @@
 === COMMAND: env -u MINICLOUD_TEST_DATABASE_URL go test -v -race -count=1 ./internal/executor -run TestClampText ===
-=== TIMESTAMP: 2026-10-29T14:24:19Z ===
+=== TIMESTAMP: 14:24:19Z ===
 === RUN   TestClampText
 === RUN   TestClampText/short_unchanged
 === RUN   TestClampText/exactly_at_limit_unchanged

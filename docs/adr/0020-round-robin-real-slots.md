@@ -1,9 +1,9 @@
 # ADR 0020: Round-Robin Uses the Worker's Real Slots
 
 ## Status
-Accepted (2026-11-19, end of task V2-0b Stage B; merged in PR #63 and PR #64, released in `v1.1.0`). Proposed in Stage A; approved by the orchestrator ("ADR approved") with the decisions below (the record is `docs/agents/handoffs/V2-0b-orchestrator-decisions.md`); implemented in Stage B. Evidence: `docs/agents/handoffs/V2-0b.md` and `docs/agents/handoffs/V2-0b-evidence/`.
+Accepted (end of task V2-0b Stage B; merged in PR #63 and PR #64, released in `v1.1.0`). Proposed in Stage A; approved by the orchestrator ("ADR approved") with the decisions below (the record is `docs/agents/handoffs/V2-0b-orchestrator-decisions.md`); implemented in Stage B. Evidence: `docs/agents/handoffs/V2-0b.md` and `docs/agents/handoffs/V2-0b-evidence/`.
 
-**Decided (orchestrator, 2026-11-19; the owner can overrule):**
+**Decided (orchestrator; the owner can overrule):**
 - Q1: option A. Optional register field `executes_concurrently`, migration `000006`; V2-1 moves to `000007`.
 - Q2: a boolean named `executes_concurrently`; no integer count.
 - Q3: `domain.MaxReservationsPerWorker = 8`, a fixed constant in `internal/domain`; no setting.
@@ -290,7 +290,7 @@ Report for each: wall time, maximum concurrent attempts, attempts per job, lapse
 - **Q7.** Should the pass revoke at once a reservation whose worker re-registered without that task type or with fewer slots, instead of letting it lapse (FS-28)?
 - **Q8.** The per-wave overhead (about half an interval plus one idle poll sleep after a full worker frees slots) stays. Is a later slice wanted to trigger a pass when a full worker frees a slot?
 
-## Amendment 2026-12-05 (V2-3c)
+## Amendment (V2-3c)
 
 Applied by task V2-3c ([ADR-0023](0023-resource-aware-placement.md), merge `efcfb7b`, audit `1d16453`). The text above is unchanged and is read with this point.
 

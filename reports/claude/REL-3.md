@@ -1,7 +1,6 @@
 Task: REL-3 (prepare release v1.2.0: version, changelog, notes, rollback proof, stale docs)
 Branch: agent/claude/REL-3
 Work tip (last commit before this report): dbfd103
-Date: 2026-12-01
 
 # REL-3 final report
 
@@ -16,7 +15,7 @@ Everything below is **executed** unless it is labelled otherwise. Gate logs are 
 ## Commits
 ```
 d1b5f21 chore(version): v1.2.0 (REL-3 item 1)
-c160b26 docs(changelog): [1.2.0] - 2026-12-01 from [Unreleased] (REL-3 item 2)
+c160b26 docs(changelog): [1.2.0] from [Unreleased] (REL-3 item 2)
 e96b9c9 docs(release): v1.2.0 notes for v1.1.0 users, rollback as verified (REL-3 item 3)
 225c1e7 docs: stale V2-1, Go 1.22 and s5 text; schema 000008; README status v1.2.0 prepared (REL-3 item 4)
 260e73e docs(release): v1.2.0 notes name the node state directory default and mode check (REL-3 item 3)
@@ -28,7 +27,7 @@ dbfd103 docs(status): v1.2.0 prepared; REL-3 current; baseline c3ffd72 with coun
 
 ## What changed, per item
 1. **`internal/version/version.go`** is now `v1.2.0`. `version_test.go` checks only the format, not the value, so I left it unchanged.
-2. **`CHANGELOG.md`** has a new empty `[Unreleased]` and `## [1.2.0] - 2026-12-01`.
+2. **`CHANGELOG.md`** has a new empty `[Unreleased]` and `## [1.2.0]`.
    - The section starts with a summary paragraph and the **"Breaking for Go importers"** note.
    - The entries are grouped as Added (node model in slice order, s5, DEV-HOOKS-1, DEV-GOPIN-1), Changed (NODE-HARDEN B to E, stdlib behaviour), Changed (breaking for importers) (MOD-PATH), and Security (Go 1.27.4, dependencies, SEC-067 hardening).
    - Entry text is unchanged. `diff` of the sorted entry lines before and after shows exactly one added line.
@@ -55,7 +54,7 @@ dbfd103 docs(status): v1.2.0 prepared; REL-3 current; baseline c3ffd72 with coun
    - REL-4 is under "Planned".
    - The reserved migration row now reads "none, next free 000009".
 6. **`AGENTS.md` [Proposed]** (commit 38f184e): section 7 steps 1 to 4 and section 8 now say the following. The formats are unchanged and no other rule changed.
-   - Specs and decision logs are private since 2026-11-29.
+   - Specs and decision logs are private.
    - The handoff goes into `reports/<builder>/<TASK-ID>.md`, and follow-ups go in `-roundN`.
    - The review goes into `reports/<auditor>/<TASK-ID>-audit.md`.
    - The existing `docs/agents/handoffs/` and `docs/agents/reviews/` files are historical.
@@ -105,7 +104,7 @@ The tree was dirty during the build (the checklist edit and the owner's untracke
   - the worker string check;
   - `GET /v1/workers`;
   - a note that coordinator, mc and migrate carry no version;
-  - a note that the `mod` line shows a pseudo-version (`v1.1.1-0.20261201080650-38f184e60333+dirty`) because the tag is created after the build.
+  - a note that the `mod` line shows a pseudo-version (`v1.1.1-0.RUN-38f184e60333+dirty`) because the tag is created after the build.
 - Step 5: the notes file is `docs/release/${RELEASE_TAG}-notes.md` (it was hard-coded to v1.1.0).
 
 ## V3: rollback proof
@@ -269,7 +268,7 @@ I ran `git grep` for `1.22`, `BlaZe08-Dev/Minicloud` and `MIN_INTERVAL`, excludi
 - **Findings:** none.
 
 ## Fix round 1
-Owner decisions 2026-12-01 17:42 plus the REL-3 audit (`agent/gemini/REL-3-audit`, 2854aa7: approve, no findings). Docs only; no tag, no push of a tag.
+Owner decisions 17:42 plus the REL-3 audit (`agent/gemini/REL-3-audit`, 2854aa7: approve, no findings). Docs only; no tag, no push of a tag.
 
 What changed:
 1. `AGENTS.md` section 7 step 3: auditor branch is `agent/<auditor>/<task-id>-audit` (was `-review`). [Proposed]: takes effect when the owner merges.

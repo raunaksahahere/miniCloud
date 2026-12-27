@@ -289,12 +289,12 @@ internal/storage/inmemory.go:996:		att.ErrorClass = domain.ClassLeaseExpired
 469:| Priority | Condition | HTTP Status | Error Code | Diagnostic Event Written? | Worker Action |
 478:*Note on Diagnostic Events and Renewal Rejections*: Renewal rejections (`POST /renew`) write no event to `job_events` under any circumstance (confirmed by code reading in `internal/storage/postgres/leases.go` func `RenewLease` and `internal/storage/inmemory.go` func `RenewLease`); diagnostic events (`DIAGNOSTIC_LATE_RESULT`) are written exclusively on result commits (`POST /result`). An unknown attempt ID on renew under a real job returns 409 `STALE_ATTEMPT_REJECTED` (Priority 3), not 404 `ATTEMPT_NOT_FOUND`, exactly as for commit (orchestrator decision; see `docs/phase4-plan.md` section "Orchestrator decisions recorded for Phase 4 implementation" and test `TestAPI_RenewLease_SuccessAndStaleRejection`). Row 6 (`JOB_NOT_FOUND`) applies only when the target job itself does not exist.
 == run in-memory renew test
-2026/10/29 19:44:17 INFO job result committed job_id=job_1_5b9a303c38c7 attempt_id=att_1_97a8a3e58ec7 final_state=SUCCEEDED exit_code=0 error_class=""
-2026/10/29 19:44:17 WARN lease renewal rejected job_id=job_1_5b9a303c38c7 attempt_id=att_1_97a8a3e58ec7 reporting_worker=worker-1 reason="job is already in a terminal state"
+19:44:17 INFO job result committed job_id=job_1_5b9a303c38c7 attempt_id=att_1_97a8a3e58ec7 final_state=SUCCEEDED exit_code=0 error_class=""
+19:44:17 WARN lease renewal rejected job_id=job_1_5b9a303c38c7 attempt_id=att_1_97a8a3e58ec7 reporting_worker=worker-1 reason="job is already in a terminal state"
 === RUN   TestAPI_RenewLease_SuccessAndStaleRejection/swept_attempt
-2026/10/29 19:44:17 INFO job submitted and queued job_id=job_2_62bd0e99fe50 task_type=echo state=QUEUED max_attempts=3
-2026/10/29 19:44:17 INFO job dispatched to worker job_id=job_2_62bd0e99fe50 attempt_id=att_2_2b578dd14d6d attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/10/29 19:44:17 WARN lease renewal rejected job_id=job_2_62bd0e99fe50 attempt_id=att_2_2b578dd14d6d reporting_worker=worker-1 reason="attempt lease expired and was marked lost"
+19:44:17 INFO job submitted and queued job_id=job_2_62bd0e99fe50 task_type=echo state=QUEUED max_attempts=3
+19:44:17 INFO job dispatched to worker job_id=job_2_62bd0e99fe50 attempt_id=att_2_2b578dd14d6d attempt_no=1 worker_id=worker-1 policy=fifo_pull reason="claimed by polling worker with capacity"
+19:44:17 WARN lease renewal rejected job_id=job_2_62bd0e99fe50 attempt_id=att_2_2b578dd14d6d reporting_worker=worker-1 reason="attempt lease expired and was marked lost"
 --- PASS: TestAPI_RenewLease_SuccessAndStaleRejection (0.01s)
     --- PASS: TestAPI_RenewLease_SuccessAndStaleRejection/wrong_worker (0.00s)
     --- PASS: TestAPI_RenewLease_SuccessAndStaleRejection/wrong_token (0.00s)
@@ -372,8 +372,8 @@ Returns the complete attempt history for a job.
       "attempt_no": 1,
       "worker_id": "worker-1",
       "state": "COMPLETED",
-      "started_at": "2026-10-19T22:00:01Z",
-      "finished_at": "2026-10-19T22:00:04Z",
+      "started_at": "22:00:01Z",
+      "finished_at": "22:00:04Z",
       "exit_code": 0,
       "error": ""
     }

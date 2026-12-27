@@ -90,8 +90,8 @@ Job Details:
   Task:         echo
   State:        SUCCEEDED
   Attempt ID:   att_1_fb1db99a9e9e
-  Created At:   2026-10-28T12:04:23Z
-  Updated At:   2026-10-28T12:04:23Z
+  Created At:   12:04:23Z
+  Updated At:   12:04:23Z
   Result:
     Exit Code:  0
     Output:     {"echo":{"message":"hello minicloud"}}
@@ -116,20 +116,20 @@ ss 8080 rc=1 (1 = free)
 
 =================== 05-mistakes-help.txt ===================
 ### coordinator log head
-{"time":"2026-10-28T17:34:20.03317386+05:30","level":"INFO","msg":"starting MiniCloud coordinator..."}
-{"time":"2026-10-28T17:34:20.03334515+05:30","level":"INFO","msg":"using in-memory storage driver"}
-{"time":"2026-10-28T17:34:20.035040118+05:30","level":"INFO","msg":"coordinator listening for requests","addr":"127.0.0.1:8080"}
-{"time":"2026-10-28T17:34:21.537558087+05:30","level":"INFO","msg":"worker registered","worker_id":"worker-1","version":"v0.1.0","slots":2,"supported_tasks":["echo","sleep","sha256_loop"]}
-{"time":"2026-10-28T17:34:23.545808648+05:30","level":"INFO","msg":"job submitted and queued","job_id":"job_1_ea776f9a0bbd","task_type":"echo","state":"QUEUED","max_attempts":3}
-{"time":"2026-10-28T17:34:23.555217609+05:30","level":"INFO","msg":"job dispatched to worker","job_id":"job_1_ea776f9a0bbd","attempt_id":"att_1_fb1db99a9e9e","attempt_no":1,"worker_id":"worker-1","policy":"fifo_pull","reason":"claimed by polling worker with capacity"}
-{"time":"2026-10-28T17:34:23.557133413+05:30","level":"INFO","msg":"job result committed","job_id":"job_1_ea776f9a0bbd","attempt_id":"att_1_fb1db99a9e9e","final_state":"SUCCEEDED","exit_code":0}
-{"time":"2026-10-28T17:34:32.373027063+05:30","level":"INFO","msg":"received termination signal, initiating graceful shutdown","signal":"terminated"}
+{"time":"17:34:20.03317386+05:30","level":"INFO","msg":"starting MiniCloud coordinator..."}
+{"time":"17:34:20.03334515+05:30","level":"INFO","msg":"using in-memory storage driver"}
+{"time":"17:34:20.035040118+05:30","level":"INFO","msg":"coordinator listening for requests","addr":"127.0.0.1:8080"}
+{"time":"17:34:21.537558087+05:30","level":"INFO","msg":"worker registered","worker_id":"worker-1","version":"v0.1.0","slots":2,"supported_tasks":["echo","sleep","sha256_loop"]}
+{"time":"17:34:23.545808648+05:30","level":"INFO","msg":"job submitted and queued","job_id":"job_1_ea776f9a0bbd","task_type":"echo","state":"QUEUED","max_attempts":3}
+{"time":"17:34:23.555217609+05:30","level":"INFO","msg":"job dispatched to worker","job_id":"job_1_ea776f9a0bbd","attempt_id":"att_1_fb1db99a9e9e","attempt_no":1,"worker_id":"worker-1","policy":"fifo_pull","reason":"claimed by polling worker with capacity"}
+{"time":"17:34:23.557133413+05:30","level":"INFO","msg":"job result committed","job_id":"job_1_ea776f9a0bbd","attempt_id":"att_1_fb1db99a9e9e","final_state":"SUCCEEDED","exit_code":0}
+{"time":"17:34:32.373027063+05:30","level":"INFO","msg":"received termination signal, initiating graceful shutdown","signal":"terminated"}
 ### worker log head
-{"time":"2026-10-28T17:34:21.534977878+05:30","level":"INFO","msg":"starting MiniCloud worker process...","worker_id":"worker-1"}
-{"time":"2026-10-28T17:34:21.535309866+05:30","level":"INFO","msg":"starting worker agent","worker_id":"worker-1","coordinator_url":"http://127.0.0.1:8080","slots":2}
-{"time":"2026-10-28T17:34:21.538054489+05:30","level":"INFO","msg":"worker successfully registered with coordinator","worker_id":"worker-1"}
-{"time":"2026-10-28T17:34:23.556551569+05:30","level":"INFO","msg":"executing job assignment","job_id":"job_1_ea776f9a0bbd","attempt_id":"att_1_fb1db99a9e9e","task_type":"echo","timeout_seconds":60}
-{"time":"2026-10-28T17:34:23.557432372+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_1_ea776f9a0bbd","attempt_id":"att_1_fb1db99a9e9e","exit_code":0}
+{"time":"17:34:21.534977878+05:30","level":"INFO","msg":"starting MiniCloud worker process...","worker_id":"worker-1"}
+{"time":"17:34:21.535309866+05:30","level":"INFO","msg":"starting worker agent","worker_id":"worker-1","coordinator_url":"http://127.0.0.1:8080","slots":2}
+{"time":"17:34:21.538054489+05:30","level":"INFO","msg":"worker successfully registered with coordinator","worker_id":"worker-1"}
+{"time":"17:34:23.556551569+05:30","level":"INFO","msg":"executing job assignment","job_id":"job_1_ea776f9a0bbd","attempt_id":"att_1_fb1db99a9e9e","task_type":"echo","timeout_seconds":60}
+{"time":"17:34:23.557432372+05:30","level":"INFO","msg":"result successfully committed","job_id":"job_1_ea776f9a0bbd","attempt_id":"att_1_fb1db99a9e9e","exit_code":0}
 
 ### MISTAKE A: ./bin/mc workers with no coordinator running (cwd clone)
 Error querying workers: Get "http://127.0.0.1:8080/v1/workers": dial tcp 127.0.0.1:8080: connect: connection refused
@@ -141,22 +141,22 @@ rc=127
 make: *** No rule to make target 'build'.  Stop.
 rc=2
 ### MISTAKE C: port busy (python listener on 8080), then coordinator
-{"time":"2026-10-28T17:34:46.912185197+05:30","level":"INFO","msg":"starting MiniCloud coordinator..."}
-{"time":"2026-10-28T17:34:46.9123038+05:30","level":"INFO","msg":"using in-memory storage driver"}
-{"time":"2026-10-28T17:34:46.912644964+05:30","level":"INFO","msg":"coordinator listening for requests","addr":"127.0.0.1:8080"}
-{"time":"2026-10-28T17:34:46.912913576+05:30","level":"ERROR","msg":"http server failed","err":"listen tcp 127.0.0.1:8080: bind: address already in use"}
+{"time":"17:34:46.912185197+05:30","level":"INFO","msg":"starting MiniCloud coordinator..."}
+{"time":"17:34:46.9123038+05:30","level":"INFO","msg":"using in-memory storage driver"}
+{"time":"17:34:46.912644964+05:30","level":"INFO","msg":"coordinator listening for requests","addr":"127.0.0.1:8080"}
+{"time":"17:34:46.912913576+05:30","level":"ERROR","msg":"http server failed","err":"listen tcp 127.0.0.1:8080: bind: address already in use"}
 rc=1
 ### MISTAKE D: run worker without MINICLOUD_WORKER_ID (default id)
-{"time":"2026-10-28T17:34:46.919745923+05:30","level":"INFO","msg":"starting MiniCloud worker process...","worker_id":"worker_Neelesh-Laptop_177485"}
-{"time":"2026-10-28T17:34:46.920037868+05:30","level":"INFO","msg":"starting worker agent","worker_id":"worker_Neelesh-Laptop_177485","coordinator_url":"http://127.0.0.1:8080","slots":4}
-{"time":"2026-10-28T17:34:46.920507826+05:30","level":"ERROR","msg":"worker agent terminated with error","err":"failed to register worker: Post \"http://127.0.0.1:8080/v1/workers/register\": dial tcp 127.0.0.1:8080: connect: connection refused"}
+{"time":"17:34:46.919745923+05:30","level":"INFO","msg":"starting MiniCloud worker process...","worker_id":"worker_Neelesh-Laptop_177485"}
+{"time":"17:34:46.920037868+05:30","level":"INFO","msg":"starting worker agent","worker_id":"worker_Neelesh-Laptop_177485","coordinator_url":"http://127.0.0.1:8080","slots":4}
+{"time":"17:34:46.920507826+05:30","level":"ERROR","msg":"worker agent terminated with error","err":"failed to register worker: Post \"http://127.0.0.1:8080/v1/workers/register\": dial tcp 127.0.0.1:8080: connect: connection refused"}
 rc=1
 ### MISTAKE E: coordinator default driver
-{"time":"2026-10-28T17:34:46.928125154+05:30","level":"INFO","msg":"starting MiniCloud coordinator..."}
-{"time":"2026-10-28T17:34:46.92825221+05:30","level":"INFO","msg":"using in-memory storage driver"}
-{"time":"2026-10-28T17:34:46.928620601+05:30","level":"INFO","msg":"coordinator listening for requests","addr":"127.0.0.1:8080"}
-{"time":"2026-10-28T17:34:49.924546613+05:30","level":"INFO","msg":"received termination signal, initiating graceful shutdown","signal":"terminated"}
-{"time":"2026-10-28T17:34:49.924849454+05:30","level":"INFO","msg":"coordinator stopped cleanly"}
+{"time":"17:34:46.928125154+05:30","level":"INFO","msg":"starting MiniCloud coordinator..."}
+{"time":"17:34:46.92825221+05:30","level":"INFO","msg":"using in-memory storage driver"}
+{"time":"17:34:46.928620601+05:30","level":"INFO","msg":"coordinator listening for requests","addr":"127.0.0.1:8080"}
+{"time":"17:34:49.924546613+05:30","level":"INFO","msg":"received termination signal, initiating graceful shutdown","signal":"terminated"}
+{"time":"17:34:49.924849454+05:30","level":"INFO","msg":"coordinator stopped cleanly"}
 rc=124
 ### --help
 -- mc --help
@@ -184,16 +184,16 @@ Environment Variables:
   MINICLOUD_COORDINATOR_URL   Coordinator HTTP API base URL (default: http://127.0.0.1:8080)
 rc=1
 -- coordinator --help (timeout 3)
-{"time":"2026-10-28T17:34:49.940427145+05:30","level":"INFO","msg":"starting MiniCloud coordinator..."}
-{"time":"2026-10-28T17:34:49.940580715+05:30","level":"INFO","msg":"using in-memory storage driver"}
-{"time":"2026-10-28T17:34:49.940763613+05:30","level":"INFO","msg":"coordinator listening for requests","addr":"127.0.0.1:8080"}
-{"time":"2026-10-28T17:34:52.937301407+05:30","level":"INFO","msg":"received termination signal, initiating graceful shutdown","signal":"terminated"}
-{"time":"2026-10-28T17:34:52.937512597+05:30","level":"INFO","msg":"coordinator stopped cleanly"}
+{"time":"17:34:49.940427145+05:30","level":"INFO","msg":"starting MiniCloud coordinator..."}
+{"time":"17:34:49.940580715+05:30","level":"INFO","msg":"using in-memory storage driver"}
+{"time":"17:34:49.940763613+05:30","level":"INFO","msg":"coordinator listening for requests","addr":"127.0.0.1:8080"}
+{"time":"17:34:52.937301407+05:30","level":"INFO","msg":"received termination signal, initiating graceful shutdown","signal":"terminated"}
+{"time":"17:34:52.937512597+05:30","level":"INFO","msg":"coordinator stopped cleanly"}
 rc=124
 -- worker --help (timeout 3)
-{"time":"2026-10-28T17:34:52.94261164+05:30","level":"INFO","msg":"starting MiniCloud worker process...","worker_id":"worker_Neelesh-Laptop_177594"}
-{"time":"2026-10-28T17:34:52.942869338+05:30","level":"INFO","msg":"starting worker agent","worker_id":"worker_Neelesh-Laptop_177594","coordinator_url":"http://127.0.0.1:8080","slots":4}
-{"time":"2026-10-28T17:34:52.943274802+05:30","level":"ERROR","msg":"worker agent terminated with error","err":"failed to register worker: Post \"http://127.0.0.1:8080/v1/workers/register\": dial tcp 127.0.0.1:8080: connect: connection refused"}
+{"time":"17:34:52.94261164+05:30","level":"INFO","msg":"starting MiniCloud worker process...","worker_id":"worker_Neelesh-Laptop_177594"}
+{"time":"17:34:52.942869338+05:30","level":"INFO","msg":"starting worker agent","worker_id":"worker_Neelesh-Laptop_177594","coordinator_url":"http://127.0.0.1:8080","slots":4}
+{"time":"17:34:52.943274802+05:30","level":"ERROR","msg":"worker agent terminated with error","err":"failed to register worker: Post \"http://127.0.0.1:8080/v1/workers/register\": dial tcp 127.0.0.1:8080: connect: connection refused"}
 rc=1
 -- migrate --help (timeout 3, DB URL unset)
 Usage of ./bin/migrate:
@@ -866,8 +866,8 @@ Job Details:
   Task:         sleep
   State:        SUCCEEDED
   Attempt ID:   att_2_413638972397
-  Created At:   2026-10-28T12:05:41Z
-  Updated At:   2026-10-28T12:05:44Z
+  Created At:   12:05:41Z
+  Updated At:   12:05:44Z
   Result:
     Exit Code:  0
     Output:     {"slept_ms":3000}
@@ -878,7 +878,7 @@ rc=0
 
 =================== 10-migrate-step3.txt ===================
 ### migrate with .env not sourced, URL unset (README PG step 3 literally)
-2026/10/28 17:35:46 ERROR configuration error err="database URL must be provided via MINICLOUD_DATABASE_URL environment variable"
+17:35:46 ERROR configuration error err="database URL must be provided via MINICLOUD_DATABASE_URL environment variable"
 rc=1
 
 =================== 11-api.txt ===================
@@ -1334,7 +1334,7 @@ Submits a computational job for asynchronous execution.
   "job_id": "job_01j7xyz...",
   "state": "QUEUED",
   "task_type": "sha256_loop",
-  "created_at": "2026-10-19T22:00:00Z"
+  "created_at": "22:00:00Z"
 }
 ```
 
@@ -1755,8 +1755,8 @@ Job Details:
   Task:         echo
   State:        QUEUED
   Attempt ID:   
-  Created At:   2026-10-28T12:08:39Z
-  Updated At:   2026-10-28T12:08:39Z
+  Created At:   12:08:39Z
+  Updated At:   12:08:39Z
 ### attempts immediately
 Attempts for Job job_1_1d5bce1546ef (0 total):
 NO   ATTEMPT ID   WORKER   STATE   EXIT   STARTED
@@ -1774,16 +1774,16 @@ Job Details:
   Task:         sleep
   State:        CANCEL_REQUESTED
   Attempt ID:   att_2_941d0165d1ab
-  Created At:   2026-10-28T12:08:39Z
-  Updated At:   2026-10-28T12:08:40Z
+  Created At:   12:08:39Z
+  Updated At:   12:08:40Z
 -- after the sleep would have ended:
 Job Details:
   ID:           job_2_3be3076f7561
   Task:         sleep
   State:        SUCCEEDED
   Attempt ID:   att_2_941d0165d1ab
-  Created At:   2026-10-28T12:08:39Z
-  Updated At:   2026-10-28T12:08:45Z
+  Created At:   12:08:39Z
+  Updated At:   12:08:45Z
   Result:
     Exit Code:  0
     Output:     {"slept_ms":6000}

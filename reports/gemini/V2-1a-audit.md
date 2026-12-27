@@ -1,7 +1,6 @@
 Task: V2-1a-AUDIT: read-only audit of slice V2-1a (branch agent/claude/V2-1a, tip 9508293)
 Branch: agent/gemini/V2-1a-audit
 Work tip (last commit before this report): 9508293
-Date: 2026-11-21
 
 # Audit Report: Slice V2-1a (Node Capability Contract & Platform Probe)
 

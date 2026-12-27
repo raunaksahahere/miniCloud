@@ -1,7 +1,6 @@
 Task: REL-5 (prepare release v1.3.0; the owner tags and publishes)
 Branch: agent/claude/REL-5
 Work tip (last commit before this report): c1c96e2
-Date: 2026-12-03
 
 # Handoff REL-5
 
@@ -18,7 +17,7 @@ Everything below is **executed** unless it carries another label. Gate logs are 
 ## Commits
 ```
 0a050f8 chore(version): v1.3.0 (REL-5 item 1)
-41d99d1 docs(changelog): [1.3.0] - 2026-12-03 from [Unreleased]; add C4 and ADR-0023 (REL-5 item 2)
+41d99d1 docs(changelog): [1.3.0] from [Unreleased]; add C4 and ADR-0023 (REL-5 item 2)
 66a35eb docs(release): v1.3.0 notes from NEXT-notes, checked live; delete NEXT-notes (REL-5 item 3)
 bc6c3de docs(release): checklist uses make gate, an idle agent's .env, v1.3.0 examples (REL-5 item 4)
 d7c4693 docs(adr): ADR-0023 accepted at merge d6e7b7d; OV-5/7/9/10/13 Decided at acceptance (REL-5 item 5)
@@ -28,14 +27,14 @@ c1c96e2 docs(status): REL-5 baseline counts (REL-5 item 6)
 
 ## What changed, per item
 1. **`internal/version/version.go`:** `var Version = "v1.3.0"`. `version_test.go` checks the format only, so I left it unchanged.
-2. **`CHANGELOG.md`:** a new empty `[Unreleased]` above `## [1.3.0] - 2026-12-03`, with a summary paragraph in the `[1.2.0]` style.
+2. **`CHANGELOG.md`:** a new empty `[Unreleased]` above `## [1.3.0]`, with a summary paragraph in the `[1.2.0]` style.
    - **Completeness check** against `git log --merges v1.2.0..origin/main` and REL-5-PREP §2:
      - C1, C3, C3b, GATE-1 and GATE-2 were already listed.
      - **Added, because they were missing:** C4 part 1 (`make bench-db`, `36e0c84`; the test name `TestBenchDB` was checked with `go test -tags benchdb -list`) and ADR-0023 accepted (`d6e7b7d`, design only).
      - Not added: docs-only and test-only merges, as REL-5-PREP §2 lists them.
    - **One edit to existing entry text:** I removed ` [Proposed until merged]` from the three ADR-0004 amendment citations. ADR-0004 lines 66, 74 and 83 already say `Status: Accepted (... merged in ...)`. Gemini noted this label in REL-5-PREP §2 and left it.
 3. **`docs/release/v1.3.0-notes.md`:** made with `git mv` from `NEXT-notes.md`, then rewritten, so `NEXT-notes.md` is deleted.
-   - DRAFT status removed; release date 2026-12-03; it points to `[1.3.0]`. Highlights now include C4 and ADR-0023.
+   - DRAFT status removed; release date; it points to `[1.3.0]`. Highlights now include C4 and ADR-0023.
    - **Checked against the code** (confirmed by code reading):
      - seven `decodeJSONBody` call sites (`internal/api/handlers.go:216,389,456,517,583`, `internal/api/nodes.go:28,58`);
      - the options at `handlers.go:112`;
@@ -54,8 +53,8 @@ c1c96e2 docs(status): REL-5 baseline counts (REL-5 item 6)
    - The counting note says that `make gate` prints the counts.
    - Version examples: `v1.3.0` in steps 2 and 3, and the pseudo-version example `v1.2.1-0.<date>-<commit>` in step 4 (the dry run below shows exactly that prefix).
 5. **ADR-0023:**
-   - The status line now reads `Accepted (2026-12-03, owner decision; merged in d6e7b7d, audit fc62bac; design only, not yet implemented)` and names the five OVs.
-   - The Section 16 status sentence and the five OV rows (OV-5, OV-7, OV-9, OV-10, OV-13) now say "Decided at acceptance (merge `d6e7b7d`, 2026-12-03)".
+   - The status line now reads `Accepted (owner decision; merged in d6e7b7d, audit fc62bac; design only, not yet implemented)` and names the five OVs.
+   - The Section 16 status sentence and the five OV rows (OV-5, OV-7, OV-9, OV-10, OV-13) now say "Decided at acceptance (merge `d6e7b7d`)".
    - No design text changed (`git diff origin/main -- docs/adr/0023-resource-aware-placement.md` touches lines 5, 681, 689, 691, 693, 694 and 697 only).
 6. **Status docs:**
    - **`docs/PROJECT_STATE.md` §0:** a new "Release prepared (v1.3.0)" bullet; the milestone, current task and merged lists are updated; the baseline uses this branch's counts. §1 has the milestone and release lines.
@@ -119,16 +118,16 @@ minicloud-v1.3.0-linux-amd64/mc
 -- go version -m
 /tmp/minicloud-v1.3.0-linux-amd64/coordinator: go1.27.4
 	path	github.com/BlaZe08-Dev/MiniCloud/cmd/coordinator
-	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.20261203085354-68a8cc0e322c+dirty
+	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.RUN-68a8cc0e322c+dirty
 /tmp/minicloud-v1.3.0-linux-amd64/worker: go1.27.4
 	path	github.com/BlaZe08-Dev/MiniCloud/cmd/worker
-	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.20261203085354-68a8cc0e322c+dirty
+	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.RUN-68a8cc0e322c+dirty
 /tmp/minicloud-v1.3.0-linux-amd64/mc: go1.27.4
 	path	github.com/BlaZe08-Dev/MiniCloud/cmd/mc
-	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.20261203085354-68a8cc0e322c+dirty
+	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.RUN-68a8cc0e322c+dirty
 /tmp/minicloud-v1.3.0-linux-amd64/migrate: go1.27.4
 	path	github.com/BlaZe08-Dev/MiniCloud/cmd/migrate
-	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.20261203085354-68a8cc0e322c+dirty
+	mod	github.com/BlaZe08-Dev/MiniCloud	v1.2.1-0.RUN-68a8cc0e322c+dirty
 -- strings <bin> | grep -cx v1.3.0 (and v1.2.0)
 coordinator v1.3.0=0 v1.2.0=0
 worker v1.3.0=1 v1.2.0=0
@@ -323,7 +322,7 @@ None. This task changes docs and one version string.
 - **Findings:** none. No secret or `.env` value is in any committed file; the scratch database URL was derived from `.env` inside the script and never printed. SEC-004, SEC-069 (output part) and SEC-070 are unchanged.
 
 ## Fix round 1
-Date: 2026-12-03. Work tip before this section: `61ccf6b`. The inputs were the orchestrator's answers to my three open questions, plus an owner approval for three README corrections. Everything below is **executed** unless it carries another label. I did not tag or merge to `main`, and I did not run `make test-outage`.
+Work tip before this section: `61ccf6b`. The inputs were the orchestrator's answers to my three open questions, plus an owner approval for three README corrections. Everything below is **executed** unless it carries another label. I did not tag or merge to `main`, and I did not run `make test-outage`.
 
 ### Commits
 ```
@@ -337,7 +336,7 @@ fbab87f docs(release): reproducible tarball step in the checklist (REL-5 fix 1)
 ### 1. Merge of `origin/main` (`1327190`)
 - **Merge commit:** `45c7c53` (`--no-ff`, no rebase). It brought in `1802926`, `19fc9a1`, `fc940b4`, `8cc741e`, `406a2a9` and `1327190`. Those commits change only `README.md`, `.github/workflows/cli-walkthrough.yml`, `assets/readme/minicloud-cli.gif` and `scripts/render_cli_walkthrough.py`. `docs/roadmap.md` and `docs/PROJECT_STATE.md` did not change on `main`, so my wording there stands. The roadmap clarification `19fc9a1` is in README's Roadmap section.
 - **One conflict, unlike the spec's `merge-tree` note.** The conflict was in `README.md`, in the Status "Release" bullet: the owner rewrote the same line that REL-5 item 6 had changed.
-- **Resolution:** I kept the owner's bullet verbatim and put one clause in front of it: "v1.3.0 prepared, not yet tagged (REL-5, 2026-12-03): the C1, C3 and C3b `/v1` security fixes, no migration; [notes]". My earlier "Next: V2-3 ..." sentence is dropped in favour of the owner's text.
+- **Resolution:** I kept the owner's bullet verbatim and put one clause in front of it: "v1.3.0 prepared, not yet tagged (REL-5): the C1, C3 and C3b `/v1` security fixes, no migration; [notes]". My earlier "Next: V2-3 ..." sentence is dropped in favour of the owner's text.
 - My other README lines merged cleanly: the "Current release" table row and the `make bench-db` line.
 - The walkthrough GIF, its renderer and the workflow are untouched (they are not in `git diff --stat origin/main` above).
 
@@ -347,19 +346,19 @@ Before the approval I found three places where the owner's new README text contr
 2. In Roadmap (intro, `19fc9a1`), "V2-3 ADR work is in progress": the same fact. The V2 bullet's "its ADR is in progress after the owner decisions" also repeats it.
 3. In the Roadmap V2 bullet, "deterministic ranking": ADR-0023 OV-6 (option A) is a filter, then round-robin, with no ranking.
 
-**Owner approval (2026-12-03, in this session, verbatim):** "Owner approval: in README.md, correct only the three contradictions you listed: V2-3 ADR status → "ADR-0023 accepted (2026-12-03, merge d6e7b7d); V2-3 implementation not started" in Status and in Roadmap, and "deterministic ranking" → "a resource filter, then round-robin (ADR-0023 OV-6)". Keep all other owner text unchanged, and record this approval in the fix-round report."
+**Owner approval (in this session, verbatim):** "Owner approval: in README.md, correct only the three contradictions you listed: V2-3 ADR status → "ADR-0023 accepted (merge d6e7b7d); V2-3 implementation not started" in Status and in Roadmap, and "deterministic ranking" → "a resource filter, then round-robin (ADR-0023 OV-6)". Keep all other owner text unchanged, and record this approval in the fix-round report."
 
 **Applied in `61ccf6b`:** three README lines changed. Every other word of the owner's text is unchanged.
 ```
 Status (line 40)
   before: owner inputs OD-21, OD-22 and OD-24 have been answered, and its ADR is in progress.
-  after:  owner inputs OD-21, OD-22 and OD-24 have been answered; ADR-0023 accepted (2026-12-03, merge `d6e7b7d`); V2-3 implementation not started.
+  after:  owner inputs OD-21, OD-22 and OD-24 have been answered; ADR-0023 accepted (merge `d6e7b7d`); V2-3 implementation not started.
 Roadmap intro (line 384)
   before: V2-3 ADR work is in progress
-  after:  ADR-0023 accepted (2026-12-03, merge `d6e7b7d`); V2-3 implementation not started
+  after:  ADR-0023 accepted (merge `d6e7b7d`); V2-3 implementation not started
 Roadmap V2 bullet (line 387)
   before: hard constraints, deterministic ranking and auditable placement decisions; its ADR is in progress after the owner decisions.
-  after:  hard constraints, a resource filter, then round-robin (ADR-0023 OV-6) and auditable placement decisions; ADR-0023 accepted (2026-12-03, merge `d6e7b7d`); V2-3 implementation not started.
+  after:  hard constraints, a resource filter, then round-robin (ADR-0023 OV-6) and auditable placement decisions; ADR-0023 accepted (merge `d6e7b7d`); V2-3 implementation not started.
 `git diff --stat 45c7c53 61ccf6b -- README.md`: README.md | 6 +++---
 ```
 
@@ -391,22 +390,22 @@ Roadmap V2 bullet (line 387)
 base: /tmp/rel5-repro-7UGm6E  umask: 0002  SOURCE_DATE_EPOCH: 1796288657  built at: 09:04:41
 minicloud-v1.3.0-linux-amd64.tar.gz: OK
 45251f531c495270da0fa40e6a515efb485ed6a1783f1cffec38a23d817e507c  minicloud-v1.3.0-linux-amd64.tar.gz
-drwxr-xr-x 0/0               0 2026-12-03 14:34 minicloud-v1.3.0-linux-amd64/
--rw-r--r-- 0/0           34685 2026-12-03 14:34 minicloud-v1.3.0-linux-amd64/README.md
--rwxr-xr-x 0/0        11747488 2026-12-03 14:34 minicloud-v1.3.0-linux-amd64/coordinator
--rwxr-xr-x 0/0         6725792 2026-12-03 14:34 minicloud-v1.3.0-linux-amd64/mc
--rwxr-xr-x 0/0        10084512 2026-12-03 14:34 minicloud-v1.3.0-linux-amd64/migrate
--rwxr-xr-x 0/0         6979744 2026-12-03 14:34 minicloud-v1.3.0-linux-amd64/worker
+drwxr-xr-x 0/0               0 14:34 minicloud-v1.3.0-linux-amd64/
+-rw-r--r-- 0/0           34685 14:34 minicloud-v1.3.0-linux-amd64/README.md
+-rwxr-xr-x 0/0        11747488 14:34 minicloud-v1.3.0-linux-amd64/coordinator
+-rwxr-xr-x 0/0         6725792 14:34 minicloud-v1.3.0-linux-amd64/mc
+-rwxr-xr-x 0/0        10084512 14:34 minicloud-v1.3.0-linux-amd64/migrate
+-rwxr-xr-x 0/0         6979744 14:34 minicloud-v1.3.0-linux-amd64/worker
 
 base: /tmp/rel5-repro-leRcKD  umask: 0077  SOURCE_DATE_EPOCH: 1796288657  built at: 09:04:51
 minicloud-v1.3.0-linux-amd64.tar.gz: OK
 45251f531c495270da0fa40e6a515efb485ed6a1783f1cffec38a23d817e507c  minicloud-v1.3.0-linux-amd64.tar.gz
-drwxr-xr-x 0/0               0 2026-12-03 14:34 minicloud-v1.3.0-linux-amd64/
--rw-r--r-- 0/0           34685 2026-12-03 14:34 minicloud-v1.3.0-linux-amd64/README.md
--rwxr-xr-x 0/0        11747488 2026-12-03 14:34 minicloud-v1.3.0-linux-amd64/coordinator
--rwxr-xr-x 0/0         6725792 2026-12-03 14:34 minicloud-v1.3.0-linux-amd64/mc
--rwxr-xr-x 0/0        10084512 2026-12-03 14:34 minicloud-v1.3.0-linux-amd64/migrate
--rwxr-xr-x 0/0         6979744 2026-12-03 14:34 minicloud-v1.3.0-linux-amd64/worker
+drwxr-xr-x 0/0               0 14:34 minicloud-v1.3.0-linux-amd64/
+-rw-r--r-- 0/0           34685 14:34 minicloud-v1.3.0-linux-amd64/README.md
+-rwxr-xr-x 0/0        11747488 14:34 minicloud-v1.3.0-linux-amd64/coordinator
+-rwxr-xr-x 0/0         6725792 14:34 minicloud-v1.3.0-linux-amd64/mc
+-rwxr-xr-x 0/0        10084512 14:34 minicloud-v1.3.0-linux-amd64/migrate
+-rwxr-xr-x 0/0         6979744 14:34 minicloud-v1.3.0-linux-amd64/worker
 ```
 - **Both SHA-256 values are `45251f531c495270da0fa40e6a515efb485ed6a1783f1cffec38a23d817e507c`.** The two runs were built 10 s apart with umask `0002` and `0077`.
 - Every entry has owner `0/0`, mode 0755 or 0644, and mtime 14:34 local (the commit time `1796288657`).

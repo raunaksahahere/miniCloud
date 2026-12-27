@@ -1,5 +1,4 @@
 MiniCloud README Quick Start Verification Evidence
-Date: 2026-11-19 15:22:34 UTC
 Git tip: 26b440a8e6c358f76a0f306925a51305f10b8e90
 
 ================================================================================
@@ -39,8 +38,8 @@ Job Details:
   Task:         echo
   State:        SUCCEEDED
   Attempt ID:   att_1_88a8c75515ad
-  Created At:   2026-11-19T15:22:42Z
-  Updated At:   2026-11-19T15:22:42Z
+  Created At:   15:22:42Z
+  Updated At:   15:22:42Z
   Result:
     Exit Code:  0
     Output:     {"echo":{"message":"hello minicloud"}}
@@ -86,8 +85,8 @@ Job Details:
   Task:         echo
   State:        SUCCEEDED
   Attempt ID:   att_job_1_de4d2ca6ed26_1
-  Created At:   2026-11-19T20:52:48+05:30
-  Updated At:   2026-11-19T20:52:48+05:30
+  Created At:   20:52:48+05:30
+  Updated At:   20:52:48+05:30
   Result:
     Exit Code:  0
     Output:     {"echo":{"message":"hello postgres"}}
@@ -133,8 +132,8 @@ Job Details:
   Task:         echo
   State:        SUCCEEDED
   Attempt ID:   att_1_c498c2fc4b3c
-  Created At:   2026-11-19T15:23:03Z
-  Updated At:   2026-11-19T15:23:04Z
+  Created At:   15:23:03Z
+  Updated At:   15:23:04Z
   Result:
     Exit Code:  0
     Output:     {"echo":{"message":"hello from clone"}}

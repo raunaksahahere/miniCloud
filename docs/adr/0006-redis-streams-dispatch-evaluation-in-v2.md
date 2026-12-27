@@ -1,7 +1,7 @@
 # ADR 0006: Redis Streams Dispatch Evaluation in MiniCloud V2
 
 ## Status
-Accepted for evaluation by project owner (2026-10-20). Final transport decision pending benchmark results.
+Accepted for evaluation by project owner. Final transport decision pending benchmark results.
 
 ## Context
 MiniCloud V1 establishes a durable PostgreSQL pull-based dispatch baseline where workers poll the coordinator and claim jobs persisted in the database. In distributed architectures, dedicated message streams (like Redis Streams) are frequently adopted for job dispatch, offering consumer groups, pending-entry tracking (`XPENDING`), and event fanout.

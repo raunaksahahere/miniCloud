@@ -1,7 +1,6 @@
 Task: P4-08d audit (ADR-0017 slice 5c, part 1)
 Branch: agent/claude/P4-08d-review (based on agent/claude/P4-08d at b5ac949)
 Work tip (last commit before this report): ef7c041
-Date: 2026-11-01
 
 ## Verdict: CHANGES REQUIRED
 

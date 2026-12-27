@@ -1,13 +1,12 @@
 Task: V2-3-INPUTS
 Branch: agent/gemini/V2-3-INPUTS
 Work tip (last commit before this report): accb26b
-Date: 2026-12-03
 
 # V2-3 Design Inputs Brief (Read-Only Analysis)
 
 This brief collects every already-decided constraint, code plug-in point, D-1 mapping, OD-22 measurement hook, cross-document tension/gap, and open owner value for the V2-3 (resource-aware placement) ADR. Nothing here designs V2-3 or proposes values.
 
-## 0. Owner Answers to Build On (Decided, 2026-12-03)
+## 0. Owner Answers to Build On (Decided)
 
 - **OD-21** (`docs/post-v1/OPEN_DECISIONS.md:47`, **[Decided]**): capacity-only scoring (most free RAM/CPU headroom), with ties in ADR-0017 round-robin order. Speed comes later, once it is measured.
 - **OD-22** (`docs/post-v1/OPEN_DECISIONS.md:48`, **[Decided]**): measure first. No smoothing in the first V2-3 version: the latest fresh sample plus a fixed safety margin. A V2-3 benchmark measures flip-flopping, and smoothing is added only if needed.
@@ -116,9 +115,9 @@ A "declined" outcome touches:
 - **`/v1` additive-only rule and its three exceptions** (`AGENTS.md:60-64`):
   - `/v1` API changes must be additive-only (`ADR-0004`).
   - Recorded exceptions (all require owner decision in an ADR and a `CHANGELOG.md` "Behaviour change" entry):
-    1. `OD-28` (`2026-12-01`): removing an undocumented field exposing internal security material (`lease_token_hash`).
-    2. `OD-27` (`2026-12-02`): rejecting request bodies that are not a single JSON value with unique member names.
-    3. `2026-12-03`: rejecting invalid UTF-8 in `POST /v1/jobs` bodies.
+    1. `OD-28` (``): removing an undocumented field exposing internal security material (`lease_token_hash`).
+    2. `OD-27` (``): rejecting request bodies that are not a single JSON value with unique member names.
+    3. ``: rejecting invalid UTF-8 in `POST /v1/jobs` bodies.
 - **Migrations** (`AGENTS.md:60-61`, `docs/agents/TASKS.md:15`):
   - Forward-only migrations (`ADR-0010`).
   - `internal/storage/postgres/migrations/` currently contains `000001` through `000008` (`000008_node_telemetry_interval.sql`); the next free migration number is **`000009`**.
@@ -149,7 +148,7 @@ A "declined" outcome touches:
 
 ## 3. ADR-0022 §16 D-1 Questions Mapped to Code and Owner Answers
 
-| D-1 Question (`ADR-0022 §16:809`) | Existing Code / States / Events / Counters / Settings Touched | Addressed by Owner Answer (2026-12-03) | Remaining Gaps for V2-3 ADR |
+| D-1 Question (`ADR-0022 §16:809`) | Existing Code / States / Events / Counters / Settings Touched | Addressed by Owner Answer | Remaining Gaps for V2-3 ADR |
 |---|---|---|---|
 | **(1) Attempt state on decline; endpoint or field that reports it** | `internal/domain/state.go:20-29` (`AttemptState`), `000001_initial_schema.sql:96-97` (`chk_attempts_state`), `000002_schema_hardening.sql:7-8` (`idx_attempts_active_per_job`), `internal/domain/transition.go:13-23` (`StateRunning`, `StateCancelRequested`), `internal/worker/client.go:554-625` (`ReportResult` / `POST /v1/jobs/{id}/attempts/{attempt_id}/result`), `internal/api/handlers.go` (result/attempt routes). | **D-1 package:** "a refusal is not a failure... the job is requeued... the slot is freed and an event is recorded." | Exact attempt state name; whether decline uses a new endpoint or a new field/outcome on `/result`; whether `RUNNING -> QUEUED` (or `RETRYING`) is added to `allowedTransitions`; behaviour if `job.State == CANCEL_REQUESTED` when declined. |
 | **(2) Consume `max_attempts` or not; anti-starvation for a worker that declines every job** | `internal/domain/job.go` (`MaxAttempts`), `attempts.attempt_no` (`uq_attempts_job_attempt_no`, `000001_initial_schema.sql:92-93`), `internal/storage/postgres/repository.go:1236-1264` & `inmemory.go:720` (`CommitAttempt`). | **D-1 package:** "a refusal is not a failure (no retry used)... the refusing worker is skipped for that job during a cool-down; a per-job refusal cap ends an unplaceable job with a clear reason." | Does `attempt_no` still increment (monotonic per `000001_initial_schema.sql:92`) while `max_attempts` budget is not consumed (e.g. counting non-declined attempts)? Exact terminal state (`FAILED` vs `REJECTED` vs other) and reason when refusal cap is hit; cool-down length and refusal cap value. |
@@ -175,9 +174,9 @@ A "declined" outcome touches:
 
 ## 5. Tensions and Gaps
 
-1. **Speed & EMA smoothing in `NODE_CAPABILITIES.md` vs 2026-12-03 OD-21 / OD-22:**
+1. **Speed & EMA smoothing in `NODE_CAPABILITIES.md` vs OD-21 / OD-22:**
    - `docs/post-v1/NODE_CAPABILITIES.md:110` proposes scoring by "free capacity and measured speed", `:117` proposes "median of N runs", and `:118` proposes "exponential moving average plus hysteresis".
-   - `docs/post-v1/OPEN_DECISIONS.md:47-48` (**[Decided]** 2026-12-03) explicitly defers speed ("capacity-only scoring... Speed comes later, once it is measured") and rejects smoothing in the first V2-3 version ("No smoothing in the first V2-3 version: the latest fresh sample plus a fixed safety margin").
+   - `docs/post-v1/OPEN_DECISIONS.md:47-48` (**[Decided]**) explicitly defers speed ("capacity-only scoring... Speed comes later, once it is measured") and rejects smoothing in the first V2-3 version ("No smoothing in the first V2-3 version: the latest fresh sample plus a fixed safety margin").
 2. **`ADR-0022 §7.7` headroom formula/settings vs `OD-22` fixed safety margin:**
    - `docs/adr/0022-node-capability-model.md:466-467, 475-484` specifies `MINICLOUD_RESOURCE_MEMORY_STRATEGY=dynamic` (`max(min_free_reserve, ceil(total * percent / 100))`) and `MINICLOUD_RESOURCE_CPU_STRATEGY=pressure_aware` with no defaults.
    - `OD-22` (`docs/post-v1/OPEN_DECISIONS.md:48`) specifies "the latest fresh sample plus a fixed safety margin". The V2-3 ADR must reconcile whether the fixed safety margin uses `MINICLOUD_RESOURCE_MEMORY_MIN_FREE_RESERVE_MB` (with `RESERVE_PERCENT=0`) or introduces/replaces settings.

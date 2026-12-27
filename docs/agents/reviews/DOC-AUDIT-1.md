@@ -1,6 +1,6 @@
 # Documentation Accuracy and Consistency Audit (DOC-AUDIT-1)
 
-- **Audit Date:** 2026-11-19
+- **Audit Date:**
 - **Branch Audited:** `agent/gemini/DOC-AUDIT-1` (branched from `origin/main` at `26b440a`)
 - **Commit Audited:** `26b440a8e6c358f76a0f306925a51305f10b8e90`
 - **Agent:** Gemini (Antigravity)
@@ -22,12 +22,12 @@
 
 | ID | Severity | Location | What Document Says | What Evidence / Code Shows | Evidence Label | Smallest Proposed Fix |
 |---|---|---|---|---|---|---|
-| **DA-1** | Low | `docs/agents/TASKS.md:26,62`, `docs/PROJECT_STATE.md:9` | PV-02 is "complete on branch, awaiting owner merge". | Merged to `main` in PR #59 (`140be14`, 2026-11-18). | confirmed by code reading | Move PV-02 row to Done table in `TASKS.md` citing PR #59; update `PROJECT_STATE.md`. |
+| **DA-1** | Low | `docs/agents/TASKS.md:26,62`, `docs/PROJECT_STATE.md:9` | PV-02 is "complete on branch, awaiting owner merge". | Merged to `main` in PR #59 (`140be14`). | confirmed by code reading | Move PV-02 row to Done table in `TASKS.md` citing PR #59; update `PROJECT_STATE.md`. |
 | **DA-2** | Low | `docs/agents/TASKS.md:28,74`, `docs/PROJECT_STATE.md:8` | V1x-02 is "built, awaiting audit". | Merged to `main` in PR #60 (`73c21cd`) and PR #61 (`26b440a`). | confirmed by code reading | Move V1x-02 to Done table in `TASKS.md` citing PR #60/#61; update `PROJECT_STATE.md`. |
 | **DA-3** | Low | `docs/agents/TASKS.md:29,87`, `docs/PROJECT_STATE.md:7`, `docs/roadmap.md:29`, `docs/post-v1/ROADMAP.md:3,17` | V2-0 is "audited, fix round 1"; roadmap says "planned, not started / none is implemented". | V2-0 implementation was merged in PR #57 (`450aac7`) and fix round 1 audit in PR #58 (`28f5c61`). Concurrency is live. | confirmed by code reading | Update `TASKS.md`, `PROJECT_STATE.md`, and roadmaps to reflect V2-0 is merged; note V2-0b is the active task. |
 | **DA-4** | Minor | `docs/agents/TASKS.md:27` | O1-check is in Active tasks table. | Completed and merged to `main` in PR #56 (`7893aab`). | confirmed by code reading | Move O1-check row to Done table in `TASKS.md`. |
 | **DA-5** | Minor | `docs/agents/TASKS.md:32-52` | 21 closed Phase 4 tasks (`P4-19` to `P4-06b`) remain in the "Active and planned tasks" table. | These tasks were merged in PRs #31–#51 before V1 release and already exist in the Done table (`TASKS.md:316-337`). | confirmed by code reading | Delete the 21 duplicate rows from the Active table in `TASKS.md`. |
-| **DA-6** | Minor | `docs/PROJECT_STATE.md:20` | Section header reads "Target Release: MiniCloud V1...". | V1 is released (`v1.0.0` on `166c719`). | confirmed by code reading | Update line 20 header to "Release: MiniCloud V1 (`v1.0.0` released 2026-11-15)". |
+| **DA-6** | Minor | `docs/PROJECT_STATE.md:20` | Section header reads "Target Release: MiniCloud V1...". | V1 is released (`v1.0.0` on `166c719`). | confirmed by code reading | Update line 20 header to "Release: MiniCloud V1 (`v1.0.0` released)". |
 | **DA-7** | Low | `docs/security/field-limits.md:67-68` | Check failure errors are `"payload size exceeds maximum allowed 65536 bytes"` and `"output size exceeds maximum allowed 65536 bytes"`. | Code returns `domain.ErrPayloadTooLarge` (`"payload exceeds maximum allowed size"`) and `domain.ErrOutputTooLarge` (`"output exceeds maximum allowed size"`). | confirmed by code reading | Update error message strings in `field-limits.md:67-68` to match `internal/domain/errors.go:15-16`. |
 | **DA-8** | Minor | `docs/security/field-limits.md:73` | Error message reads `"supported_tasks cannot exceed 16 tasks"`. | Code formats as `"supported_tasks must contain at most 16 tasks"` in `internal/storage/postgres/repository.go:1613`. | confirmed by code reading | Align wording in `field-limits.md` to `"must contain at most 16 tasks"`. |
 | **DA-9** | Minor | `CHANGELOG.md:70` | Cites migration filename `000004_phase4_coordination.sql`. | Migration on disk is named `000004_leases_retries_cancellation.sql`. | confirmed by code reading | Correct migration filename in `CHANGELOG.md:70`. |

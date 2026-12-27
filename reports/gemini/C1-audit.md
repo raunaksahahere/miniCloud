@@ -1,7 +1,6 @@
 Task: C1-audit (audit of C1: remove `lease_token_hash` from public `/v1` attempt responses, OD-28)
 Branch: agent/gemini/C1-audit
 Work tip (last commit before this report): 9a6e707
-Date: 2026-12-01
 
 # Review C1
 
@@ -14,10 +13,10 @@ Verdict: APPROVE
 Both `AGENTS.md` (line 62) and `docs/adr/0004-version-boundaries-and-compatibility.md` (lines 64–70) restrict the `/v1` removal exception to the exact five conjunctive conditions. No wording widens it.
 
 Quoted from `AGENTS.md`:
-> Exception (owner decision for OD-28, 2026-12-01; ADR-0004 amendment): a field that `docs/protocol.md` never documented and that exposes internal security material may be removed from `/v1` responses, only with an owner decision in an ADR, a CHANGELOG "Behaviour change" entry and proof that first-party clients don't read it; `lease_token_hash` is the only recorded case.
+> Exception (owner decision for OD-28; ADR-0004 amendment): a field that `docs/protocol.md` never documented and that exposes internal security material may be removed from `/v1` responses, only with an owner decision in an ADR, a CHANGELOG "Behaviour change" entry and proof that first-party clients don't read it; `lease_token_hash` is the only recorded case.
 
 Quoted from `docs/adr/0004-version-boundaries-and-compatibility.md`:
-> ## Amendment 2026-12-01: narrow exception for undocumented security material (OD-28, C1) [Proposed until merged]
+> ## Amendment: narrow exception for undocumented security material (OD-28, C1) [Proposed until merged]
 >
 > Status: Proposed until the owner merges C1. Section 2, item 1 is left as written and still applies, except for this one case.
 >

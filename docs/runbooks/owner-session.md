@@ -76,7 +76,7 @@ Checklist:
 
 ## 5. Durgapur and a job over Tailscale ([two-place-network.md](two-place-network.md))
 
-Finishes the unrun half of `V3-5g` (`docs/runs/2026-12-23-two-places.md`): verifies Mint falls back from `192.168.1.25` to Tailscale (`100.80.20.31`) when away from home Wi-Fi, runs a real job over Tailscale, and verifies `/mnt/mint-ts` backup copy works.
+Finishes the unrun half of `V3-5g` (`docs/runs/two-places.md`): verifies Mint falls back from `192.168.1.25` to Tailscale (`100.80.20.31`) when away from home Wi-Fi, runs a real job over Tailscale, and verifies `/mnt/mint-ts` backup copy works.
 
 - **What is at risk:** temporary loss of connectivity to Mint if Tailscale or `/etc/hosts` order is wrong; stale offsite backup copies if `/mnt/mint-ts` fails to mount.
 - **What to back up first:** confirm a recent local dump exists on Zorin before travelling; keep a local copy of Mint's `/etc/hosts` and `/etc/fstab` (Zorin) for quick reference; confirm `ufw` allows `8443` on `tailscale0` from `100.86.149.114`.

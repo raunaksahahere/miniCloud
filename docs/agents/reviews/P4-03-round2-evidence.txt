@@ -674,12 +674,12 @@ $ git branch -r; git log -1 --format='%h %ci %s' origin/agent/claude/P4-4c-b; gi
   origin/milestone/3c-postgres-repository
   origin/milestone/3d-postgres-queue
   origin/milestone/3d-postgres-wiring
-6268073 2026-10-28 19:56:32 +0530 docs(handoff): P4-4c-b round 2 (interval ceiling, production wiring proof, real-binary smoke run)
+6268073 19:56:32 +0530 docs(handoff): P4-4c-b round 2 (interval ceiling, production wiring proof, real-binary smoke run)
 fatal: ambiguous argument 'origin/agent/claude/P4-4b': unknown revision or path not in the working tree.
 Use '--' to separate paths from revisions, like this:
 'git <command> [<revision>...] -- [<file>...]'
-e42acd0 2026-10-28 18:43:20 +0530 docs(handoff): update P0-03 handoff with review resolutions and execution evidence
-7c8f130 2026-10-28 19:00:47 +0530 docs(review): P0-03 round 2 audit of README refresh
+e42acd0 18:43:20 +0530 docs(handoff): update P0-03 handoff with review resolutions and execution evidence
+7c8f130 19:00:47 +0530 docs(review): P0-03 round 2 audit of README refresh
 (rc=0)
 
 === [t4-p003-r2] ===

@@ -2,7 +2,6 @@ Task: BENCH-FIX-1 (`idle_check` is always "passed")
 Branch: agent/claude/BENCH-FIX-1
 Base: `origin/main` at `f6571a0` (fetched at start; V2-3e merged, `cmd/mcbench/s6.go` is on `main`)
 Work tip (last commit before this report): 84f60cf
-Date: 2026-12-06
 
 # Handoff BENCH-FIX-1
 
@@ -29,7 +28,7 @@ Only the `idle_check` field changes, and only when `-max-load` is above 1.0. Wit
 
 - `TestIdleCheckFor`: the default and the boundary 1.0 give "passed"; 1.01 and 2.5 give "overridden"; 0.5 and 0 give "passed". It also checks that `DefaultMaxLoad` is 1.0.
 - `TestMaxLoadFlagDefaultIsTheConstant`: a source check on `main.go`. The flag default is `DefaultMaxLoad`, and `env.IdleCheck` is set from `IdleCheckFor(*maxLoad)`. [Proposed: a source check, because the flag set is local to `run` and the test needs no change to `run`.]
-- `TestS1EnvironmentUnchangedAtDefaultMaxLoad`: reads the `environment` object of the kept `docs/benchmarks/s1-20261119-deaa293.json` as raw bytes. It sets `idle_check` from `IdleCheckFor(DefaultMaxLoad)` and marshals the object the way the report writer does. The result must be byte-identical to the kept file. [Proposed: the kept s1 file is the "before" record. A live s1 run needs a database and a coordinator.]
+- `TestS1EnvironmentUnchangedAtDefaultMaxLoad`: reads the `environment` object of the kept `docs/benchmarks/s1-deaa293.json` as raw bytes. It sets `idle_check` from `IdleCheckFor(DefaultMaxLoad)` and marshals the object the way the report writer does. The result must be byte-identical to the kept file. [Proposed: the kept s1 file is the "before" record. A live s1 run needs a database and a coordinator.]
 
 ## Mutants (each applied alone, `go test ./cmd/mcbench`, then reverted)
 
@@ -48,14 +47,14 @@ I opened every `docs/benchmarks/*.json` and read `environment.max_load` and `env
 
 | file | max_load | idle_check |
 |---|---|---|
-| s1-20261119-deaa293.json | 1 | passed |
-| s2-20261119-d07c59e.json | 1 | passed |
-| s3-20261119-deaa293.json | 1 | passed |
-| s4-20261119-deaa293.json | 1 | passed |
-| s5-10s-jobs-20261130-a5192b1.json | 1 | passed |
-| s5-10s-none-20261130-a5192b1.json | 1 | passed |
-| s5-2s-jobs-20261130-a5192b1.json | 1 | passed |
-| s5-2s-none-20261130-a5192b1.json | 1 | passed |
+| s1-deaa293.json | 1 | passed |
+| s2-d07c59e.json | 1 | passed |
+| s3-deaa293.json | 1 | passed |
+| s4-deaa293.json | 1 | passed |
+| s5-10s-jobs-a5192b1.json | 1 | passed |
+| s5-10s-none-a5192b1.json | 1 | passed |
+| s5-2s-jobs-a5192b1.json | 1 | passed |
+| s5-2s-none-a5192b1.json | 1 | passed |
 
 None was made with `max_load` above 1.0, so none is affected. No result file was edited, and the README's "Kept results" section is unchanged.
 

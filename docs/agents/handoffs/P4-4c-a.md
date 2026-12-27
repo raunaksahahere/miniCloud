@@ -258,11 +258,11 @@ rc=1
 ```
 readyz=200
 exit=0
-{"time":"2026-10-28T18:52:26.692638757+05:30","level":"INFO","msg":"starting MiniCloud coordinator..."}
-{"time":"2026-10-28T18:52:26.692759223+05:30","level":"INFO","msg":"using in-memory storage driver"}
-{"time":"2026-10-28T18:52:26.693130219+05:30","level":"INFO","msg":"coordinator listening for requests","addr":"127.0.0.1:18089"}
-{"time":"2026-10-28T18:52:28.738536341+05:30","level":"INFO","msg":"received termination signal, initiating graceful shutdown","signal":"terminated"}
-{"time":"2026-10-28T18:52:28.7387248+05:30","level":"INFO","msg":"coordinator stopped cleanly"}
+{"time":"18:52:26.692638757+05:30","level":"INFO","msg":"starting MiniCloud coordinator..."}
+{"time":"18:52:26.692759223+05:30","level":"INFO","msg":"using in-memory storage driver"}
+{"time":"18:52:26.693130219+05:30","level":"INFO","msg":"coordinator listening for requests","addr":"127.0.0.1:18089"}
+{"time":"18:52:28.738536341+05:30","level":"INFO","msg":"received termination signal, initiating graceful shutdown","signal":"terminated"}
+{"time":"18:52:28.7387248+05:30","level":"INFO","msg":"coordinator stopped cleanly"}
 ```
 
 **Red before green** for the wiring tests (first run, before `startBackground` existed):

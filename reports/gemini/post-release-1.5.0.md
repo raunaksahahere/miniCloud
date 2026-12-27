@@ -1,7 +1,6 @@
 Task: POST-RELEASE-1.5.0
 Branch: agent/gemini/post-release-1.5.0
 Work tip (last commit before this report): 33e336f
-Date: 2026-12-24
 
 # Handoff POST-RELEASE-1.5.0
 
@@ -15,7 +14,7 @@ Branch / last commit: `agent/gemini/post-release-1.5.0` (branched from `origin/a
 - `git cat-file -p v1.5.0`: `object 0165f8a3fc6385325f6fd8d012b97b764326e6b0`, `type commit`, `tag v1.5.0`, message `MiniCloud v1.5.0: minor release`.
 - `gh release view v1.5.0 --json publishedAt,tagName,targetCommitish,url,assets`:
   - URL: `https://github.com/BlaZe08-Dev/MiniCloud/releases/tag/v1.5.0`
-  - Published: `2026-12-24T05:23:32Z`
+  - Published: `05:23:32Z`
   - Assets: `minicloud-v1.5.0-linux-amd64.tar.gz` (`14543440` bytes), `SHA256SUMS.txt` (`102` bytes)
 - Downloaded copy verified (`gh release download v1.5.0` into a temp directory, deleted after check):
   - `82ceaec515470f38ef3b3e3d5dc90a773a44cd0b20941ccf499a01a71fcdbdcb  minicloud-v1.5.0-linux-amd64.tar.gz`
@@ -24,16 +23,16 @@ Branch / last commit: `agent/gemini/post-release-1.5.0` (branched from `origin/a
 
 ## What changed (by file)
 
-- `docs/runs/2026-12-24-v3-gate-run.md`: marked all 12 steps passed on `0165f8a`; filled rows 10 to 12 in Section 1; updated Section 2 note about the three outage tests; added Section 6 recording the owner's runs on 2026-12-24 (IST) for steps 10, 11, and 12 (with `zorin-1` running jobs 1 and 3 marked `[inferred: it was the only other worker]`, `UNHEALTHY` during Wi-Fi cut not seen, and `worker distrust` tried on a copy with full re-enrollment not tried).
-- `docs/security/v3-gate.md`: marked V3 gate passed on `0165f8a` (2026-12-24); closed B6; updated all `run again` rows and owner rows only as far as the recorded facts prove (keeping disclosures on G-07, G-24 short check, G-31, G-32 `worker distrust` copy-only, G-34, G-37); updated Section 3 (ADR-0028 AM-8 part), Section 4 (`worker-distrust.md`), Section 6, and Section 7.
-- `docs/PROJECT_STATE.md`: updated heading to 2026-12-24; recorded released `v1.5.0` (tag, commit, timestamp, assets, checksum, build, gate counts, step 11 summary); moved `v1.4.0` to historical release; updated current milestone, task (next: V4-0), baseline, and Section 1.
+- `docs/runs/v3-gate-run.md`: marked all 12 steps passed on `0165f8a`; filled rows 10 to 12 in Section 1; updated Section 2 note about the three outage tests; added Section 6 recording the owner's runs (IST) for steps 10, 11, and 12 (with `zorin-1` running jobs 1 and 3 marked `[inferred: it was the only other worker]`, `UNHEALTHY` during Wi-Fi cut not seen, and `worker distrust` tried on a copy with full re-enrollment not tried).
+- `docs/security/v3-gate.md`: marked V3 gate passed on `0165f8a`; closed B6; updated all `run again` rows and owner rows only as far as the recorded facts prove (keeping disclosures on G-07, G-24 short check, G-31, G-32 `worker distrust` copy-only, G-34, G-37); updated Section 3 (ADR-0028 AM-8 part), Section 4 (`worker-distrust.md`), Section 6, and Section 7.
+- `docs/PROJECT_STATE.md`: updated heading to; recorded released `v1.5.0` (tag, commit, timestamp, assets, checksum, build, gate counts, step 11 summary); moved `v1.4.0` to historical release; updated current milestone, task (next: V4-0), baseline, and Section 1.
 - `README.md`: updated release badge, download link, release status line, and roadmap status line to `v1.5.0` (next: V4-0).
 - `docs/roadmap.md`: updated overview, Section 2a heading, V3-5 row (complete, Durgapur still not run), and V3 gate row (passed and released as `v1.5.0` on `0165f8a`).
-- `CHANGELOG.md`: updated `## [1.5.0] - 2026-12-24` and removed `(The owner changes the date at the tag.)`.
-- `docs/release/v1.5.0-notes.md`: updated `Release date: 2026-12-24.` and removed `(the owner changes it at the tag)`.
-- `docs/runbooks/worker-distrust.md`: noted owner step was tried on a copy of Mint's state directory on 2026-12-24 (live service, SSH over Tailscale, and full re-enrollment remain not run).
-- `docs/runbooks/remote-worker.md`: added `2026-12-24` to Part 3 upgrade notes.
-- `docs/runbooks/coordinator.md`: added `2026-12-24` upgrade note to Section 6 (`minicloud-20261224T051045Z-schema17.dump`, stop, migrate 0 applied, install, start, `/readyz` ready).
+- `CHANGELOG.md`: updated `## [1.5.0]` and removed `(The owner changes the date at the tag.)`.
+- `docs/release/v1.5.0-notes.md`: updated `Release date:.` and removed `(the owner changes it at the tag)`.
+- `docs/runbooks/worker-distrust.md`: noted owner step was tried on a copy of Mint's state directory (live service, SSH over Tailscale, and full re-enrollment remain not run).
+- `docs/runbooks/remote-worker.md`: added `` to Part 3 upgrade notes.
+- `docs/runbooks/coordinator.md`: added `` upgrade note to Section 6 (`minicloud-051045Z-schema17.dump`, stop, migrate 0 applied, install, start, `/readyz` ready).
 - `docs/agents/TASKS.md`: moved `V3-RELEASE-DOCS` and `V3-RELEASE-DOCS-audit` out of `Active` into the end of `Done` and `Done task details` (status updated to `done: PR #193, merge commit 0165f8a; released as v1.5.0`), and appended `V3-GATE-RUN` and `POST-RELEASE-1.5.0` at the end of `Done` and `Done task details`.
 - Did not touch `docs/post-v1/` or new V4 ADR files (Claude edits those in parallel).
 

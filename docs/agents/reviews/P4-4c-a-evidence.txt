@@ -1,6 +1,5 @@
 ================================================================================
 MiniCloud Audit Evidence: P4-4c-a
-Date: 2026-10-28
 Auditor: Gemini (agent/gemini/P4-4c-a-review)
 Commit Under Review: 85b2246
 ================================================================================
@@ -251,7 +250,7 @@ Mutation 3: Grace >= lease validation removed in internal/config/config.go
 Mutation 4: Poll assignment lease metadata dropped in internal/coordinator/service.go
 - Mutated: go test -run 'TestAPI_PollAssignment_CarriesLeaseMetadata' ./internal/api/... -> FAIL (rc=1)
   --- FAIL: TestAPI_PollAssignment_CarriesLeaseMetadata (0.00s)
-      api_test.go:1563: lease_expires_at = <nil>, want 2026-10-28 09:00:30 +0000 UTC
+      api_test.go:1563: lease_expires_at = <nil>, want 09:00:30 +0000 UTC
 - Restored: go test -run 'TestAPI_PollAssignment_CarriesLeaseMetadata' ./internal/api/... -> ok (rc=0)
 
 Mutation 5: Renew response status changed from "RENEWED" to "OK" in internal/api/handlers.go

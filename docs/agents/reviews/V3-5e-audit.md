@@ -2,7 +2,7 @@
 
 Audited: `origin/agent/gemini/V3-5e` at `aad0ad9`. `origin/main` was merged in and was already up to date.
 Spec: ADR-0028 Section 7, the V3-5e row in Section 8, and AM-6 in Section 13.
-Date: 2026-12-18. Auditor branch: `agent/claude/V3-5e-audit`.
+Auditor branch: `agent/claude/V3-5e-audit`.
 
 ## Verdict
 
@@ -124,7 +124,7 @@ $ make build
 Build complete. Executables located in bin/
 exit=0
 $ ./bin/migrate   (literal, env not exported)
-2026/12/18 19:32:42 ERROR configuration error err="database URL must be provided via MINICLOUD_DATABASE_URL environment variable"
+19:32:42 ERROR configuration error err="database URL must be provided via MINICLOUD_DATABASE_URL environment variable"
 exit=1
 $ set -a; . ./.env; set +a; ./bin/migrate   (throwaway DB on :55433)
 Successfully applied 16 migration(s).
@@ -153,7 +153,7 @@ compares the two clones with each other, not with `/tmp/minicloud-dist` (F1).
 - **F1 (major): `verify-release` does not check the published artefact.** It builds two `--depth 1` clones and compares
   them with each other. It never compares them with `$(DIST_DIR)/SHA256SUMS.txt` from the owner's `make release`, the
   file that Step 5 uploads. Executed example: tag `v9.9.9-audit`. The full clone stamped
-  `mod ... v1.4.1-0.20261218113610-aad0ad9aabfa`, and the shallow clones stamped `mod ... v0.0.0-20261218113610-aad0ad9aabfa`.
+  `mod ... v1.4.1-0.RUN-aad0ad9aabfa`, and the shallow clones stamped `mod ... v0.0.0-RUN-aad0ad9aabfa`.
   Result: release tarball `75e51a0d...` against verify `849c729f...`, and `verify-release` still printed `PASSED`.
   Any tag Go cannot use as this module's version does this. Major versions 2 and up need a `/vN` module path, so
   `v9.9.9` did the same (`ba979212...` against `9c28d785...`, PASSED). Any other difference in the owner's environment

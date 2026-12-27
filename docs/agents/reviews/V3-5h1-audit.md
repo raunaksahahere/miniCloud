@@ -43,7 +43,7 @@ Labels: **executed**, **confirmed by code reading**, **inferred**, **designed, n
   - Start and SIGTERM: both print `{"status":"ok"}` for `/healthz`, exit `0` and log `coordinator stopped cleanly`. The start line was `{"msg":"coordinator listening for requests","addr":"127.0.0.1:42999"}` and is now `…,"addr":"127.0.0.1:35339","addrs":["127.0.0.1:35339"]}`.
   - Port already in use: both exit `1`. Before: `coordinator listening for requests`, then `"msg":"http server failed","err":"listen tcp …: bind: address already in use"`. Now: no "listening" line, and `"msg":"failed to bind coordinator listener","err":"listen 127.0.0.1:39351: listen tcp …"`.
 - **Assessment**: the exit codes are the same and the new order is better (nothing claims to be listening before it binds), but it is not "exactly as before". Anyone matching `http server failed` for a bind failure must change. **Suggested fix**: none in code. Write the change down in the handoff and `docs/configuration.md` (I did not change these, because they are the builder's documents).
-- **Decision (orchestrator, 2026-12-23)**: accepted as it is; no change needed. The same decision accepts F1 to F3 as fixed. F6 is handled in V3-5k.
+- **Decision (orchestrator)**: accepted as it is; no change needed. The same decision accepts F1 to F3 as fixed. F6 is handled in V3-5k.
 
 ### F5 (minor, executed; fixed on this branch): `remote-access.md` left out two things an admin needs
 - I followed Sections 3–6 word for word against a real coordinator (`MINICLOUD_AUTH_MODE=on`, Postgres schema `ra2audit` in `minicloud_claude_test`, `MINICLOUD_HTTP_ADDR="127.0.0.1:P1, 127.0.0.1:P2"`, the admin on address 1 and the developer on address 2). Every command worked as written: client create, token create into a `0600` file (`600 48 bytes`), the developer's `mc.env` with `$HOME`, `mc submit` (`QUEUED`), enroll-token create, `worker enroll --token-file --display-name`, node list, node approve with `--fingerprint`, token list, client list, client revoke (`client disabled`). After that the developer's `mc submit` got `HTTP 401 … UNAUTHENTICATED` straight away. Node revoke and `audit --since 24h --limit 100` (8 events, `admin.bootstrap` … `node.revoked`) also worked. The rehearsal script was a throwaway in my session scratchpad (it ran in `~/mc-mut-claude/ra2.*`, which it removed, and it dropped the schema afterwards).
@@ -106,6 +106,6 @@ All three under `flock ~/.minicloud-heavy.lock`, one command per lock, on code t
 | `make test-security` | PASS 91 SKIP 0 FAIL 0 (`tests/faultinject` 274.1 s, `tests/abuse` 49.8 s) |
 | `make test-docs` | run last, before the push (see the report) |
 
-## Merge of `origin/main` (2026-12-23, `8a49a38`, V3-5b)
+## Merge of `origin/main` (`8a49a38`, V3-5b)
 - `docs/agents/TASKS.md` conflicted; both sides are kept.
 - `make gate` failed on `origin/main` itself (executed): `TestRestoreDrill_Audit_CountsOrderUnderParallelPlan` had a skip message that `scripts/check-db-coverage.sh` does not know, and it was not in `tests/db-integration-tests.list`, so no target ran it. Fixed here in a separate commit, with the owner's approval (the two files belong to V3-5b).

@@ -2,7 +2,7 @@
 
 ## Status
 
-**Accepted (2026-12-17; owner answers to OD-52 to OD-56 and on machine 2's readiness recorded in Section 14; design only, not implemented).** Task V3-4-ADR (branch `agent/claude/V3-4-ADR`, based on `origin/main` at `690879b`), fix round 1 V3-4-ADR-fix1 (audit `docs/agents/reviews/V3-4-ADR-audit.md`). Builder: Claude Code. Auditor: Gemini.
+**Accepted (owner answers to OD-52 to OD-56 and on machine 2's readiness recorded in Section 14; design only, not implemented).** Task V3-4-ADR (branch `agent/claude/V3-4-ADR`, based on `origin/main` at `690879b`), fix round 1 V3-4-ADR-fix1 (audit `docs/agents/reviews/V3-4-ADR-audit.md`). Builder: Claude Code. Auditor: Gemini.
 
 Design only. No Go code, no migration, no setting and no test ships with this ADR. It edits no other document: every change elsewhere is listed as AM-n (Section 13) and applied by the slice that implements it. Owner questions are OD-52 to OD-56 (Section 14). Accepted covers the owner's answers and the decisions they fix; every design detail still labelled [Proposed] stays a proposal the implementing slice may refine, and the items in Section 15 stay open.
 
@@ -10,7 +10,7 @@ Builds on [ADR 0012](0012-security-and-adversarial-testing-workflow.md) (fault e
 
 ### Labels
 
-- **[Decided: owner OD-n]** or **[Decided: owner, 2026-12-17]**: an owner answer recorded in Section 14.
+- **[Decided: owner OD-n]** or **[Decided: owner]**: an owner answer recorded in Section 14.
 - **[Decided: source]**: an accepted ADR, the roadmap, `AGENTS.md`, an owner answer, or merged code at `690879b` (confirmed by code reading unless marked otherwise).
 - **[Proposed]**: this ADR's design choice; the implementing slice may refine it and records any change in its report.
 - **[Proposed; placeholder]**: a number chosen for the design, not measured.
@@ -26,7 +26,7 @@ The only measurements in this ADR are those marked [Executed: probe]. Every othe
 - V3-4 is "Multi-machine networking and network fault tests"; its exit criterion is "partitions and reconnects tested" [Decided: `docs/roadmap.md` V3-4 row]. Its precondition, V3-1 and V3-2 passed, is met [Decided: `docs/roadmap.md` V3-1 and V3-2 rows].
 - No multi-machine claim may be made before mTLS and token authentication are validated with negative vectors [Decided: `docs/roadmap.md` section 6 item 3]. Those vectors are recorded as executed in `docs/security/test-plan.md` Section 3.2; its "Network Partition / Split-Brain" row is still "designed, not executed".
 - **Machine 1** is the owner's Zorin OS laptop: coordinator, PostgreSQL and the agents' worktrees [Decided: ADR-0024 Section 1.2 records the machine].
-- **Machine 2** is the owner's old Linux Mint laptop, intended as a worker [Decided: owner, task V3-4-ADR]. No committed document describes it, so its Mint release, CPU, memory, glibc, cgroup version and Wi-Fi are unknown here, and its readiness is not confirmed. The owner expects it on 2026-12-18 [Decided: owner, 2026-12-17, as an expectation].
+- **Machine 2** is the owner's old Linux Mint laptop, intended as a worker [Decided: owner, task V3-4-ADR]. No committed document describes it, so its Mint release, CPU, memory, glibc, cgroup version and Wi-Fi are unknown here, and its readiness is not confirmed. The owner expects it [Decided: owner, as an expectation].
 - Tailscale's package repository is configured on machine 1 [Decided: owner, task V3-4-ADR, as a fact]. No committed document mentions Tailscale, and it is not used in V3-4 [Decided: owner OD-52]. *(Amended, ADR-0028 AM-10, V3-5d: Tailscale is now used as the second network path for away-from-home operation; see ADR-0028 Sections 14 and 19.)*
 
 ## 2. Baseline
@@ -129,7 +129,7 @@ machine 1 (Zorin)                              machine 2 (Mint)
 
 Issue the certificate with every name that may be used, for example `--host 192.168.1.20 --host mc-coord --host 127.0.0.1`. Adding a name later needs `issue-server --force` and a coordinator restart. Workers need no change, because they trust the CA and not the server certificate.
 
-[Decided: V3-4e2] An address change needs no new certificate for the worker (it uses `mc-coord`, which T7 proved on 2026-12-18). `mc` on machine 1 does need a new server certificate if it uses the IP and the new address is not already in the certificate's SANs.
+[Decided: V3-4e2] An address change needs no new certificate for the worker (it uses `mc-coord`, which T7 proved). `mc` on machine 1 does need a new server certificate if it uses the IP and the new address is not already in the certificate's SANs.
 
 ## 4. Security
 
@@ -302,7 +302,7 @@ T3 needs a second worker, which runs on machine 1. All steps use in-process task
 
 T7 must force a change that the reservation normally prevents: the owner changes the reservation, restarts the coordinator with the new bind address, edits the hosts file on machine 2, and puts everything back afterwards.
 
-**Exit criterion.** "Partitions and reconnects tested" is met when Section 9.1 passes under `make test-security` **and** T0 to T5 have one recorded passing run with real output. Until then the claim is limited to "partitions and reconnects tested on one machine over mTLS". That narrower claim does not close V3-4: V3-4 waits for the real two-machine run [Decided: owner, 2026-12-17].
+**Exit criterion.** "Partitions and reconnects tested" is met when Section 9.1 passes under `make test-security` **and** T0 to T5 have one recorded passing run with real output. Until then the claim is limited to "partitions and reconnects tested on one machine over mTLS". That narrower claim does not close V3-4: V3-4 waits for the real two-machine run [Decided: owner].
 
 ## 10. Storage and compatibility
 
@@ -347,7 +347,7 @@ V3-4a, V3-4b and V3-4c can start now. V3-4a comes first because V3-4b keeps work
 
 ## 14. Owner questions
 
-The owner answered every question below on 2026-12-17. The options are kept as they were asked; the answer follows each recommendation.
+The owner answered every question below. The options are kept as they were asked; the answer follows each recommendation.
 
 ### OD-52: How machine 2 reaches machine 1
 
@@ -358,7 +358,7 @@ The owner answered every question below on 2026-12-17. The options are kept as t
 
 Recommendation: **B**, together with the router reservation if it is easy. It has no third party and the cheapest recovery. Changing to C later needs only a new certificate and URL.
 
-**Owner answer, 2026-12-17: A and B together.** The router reserves machine 1's address, and machine 2 uses the hosts-file name `mc-coord` (Section 3.3).
+**Owner answer: A and B together.** The router reserves machine 1's address, and machine 2 uses the hosts-file name `mc-coord` (Section 3.3).
 
 ### OD-53: What machine 2 runs first
 
@@ -368,7 +368,7 @@ Recommendation: **B**, together with the router reservation if it is easy. It ha
 
 Recommendation: **A**. The exit criterion is about the network, and containers are already proven on machine 1.
 
-**Owner answer, 2026-12-17: A.** In-process tasks only on machine 2 at first; containers later.
+**Owner answer: A.** In-process tasks only on machine 2 at first; containers later.
 
 ### OD-54: Which fault methods are allowed on machine 2
 
@@ -378,7 +378,7 @@ Recommendation: **A**. The exit criterion is about the network, and containers a
 
 Recommendation: **A**. Exact timing is already covered by the automated tests.
 
-**Owner answer, 2026-12-17: A.** Faults by hand on machine 2, no root.
+**Owner answer: A.** Faults by hand on machine 2, no root.
 
 ### OD-55: Container images on several machines
 
@@ -390,7 +390,7 @@ Matters only once a second node runs containers.
 
 Recommendation: **A**. The decline path already handles the mistake safely.
 
-**Owner answer, 2026-12-17: A.** The same images on every container node, by procedure.
+**Owner answer: A.** The same images on every container node, by procedure.
 
 **How big B would be** (the owner asked). [Proposed: future work, no decision; an estimate from code reading, nothing was built.] Medium: two slices, each with its own audit, roughly 300 to 500 lines of production code and 600 to 1000 lines of tests.
 
@@ -410,13 +410,13 @@ B is worth its cost only if container nodes must hold different images.
 
 Recommendation: **C**.
 
-**Owner answer, 2026-12-17: C.** By hand for the tests; a systemd service after the two-machine run passes (slice V3-4e).
+**Owner answer: C.** By hand for the tests; a systemd service after the two-machine run passes (slice V3-4e).
 
 ### If machine 2 is never ready
 
 Asked in Section 15 of the proposed version: does V3-4 close with the claim "tested on one machine over mTLS", or wait?
 
-**Owner answer, 2026-12-17: wait.** V3-4 stays open until the real two-machine run has passed (Section 9.2). Machine 2 is expected on 2026-12-18.
+**Owner answer: wait.** V3-4 stays open until the real two-machine run has passed (Section 9.2). Machine 2 is expected.
 
 ## 15. What this ADR could not decide
 
@@ -438,15 +438,15 @@ Asked in Section 15 of the proposed version: does V3-4 close with the claim "tes
 - **V3-4b** (PR #174 `4f18290`): one-machine network fault tests over mTLS (Section 9.1, F1–F6).
 - **V3-4e** (PR #175 `eb0d064`, [Decided: orchestrator]): `deployments/systemd/minicloud-worker.service` (`Restart=on-failure`, `RestartSec=30`, `StartLimitBurst=5`, `StartLimitIntervalSec=600`), two-machine run record, script fixes, and ADR-0027 Section 13 amendments.
 
-**Two-machine run (2026-12-18, `main` `4f18290`):** recorded in [2026-12-18-two-machine.md](../runs/2026-12-18-two-machine.md) (V3-4e1).
+**Two-machine run (`main` `4f18290`):** recorded in [two-machine.md](../runs/two-machine.md) (V3-4e1).
 
 - **PASS:** T0, T1, T2, T5a, T5b, T7, T8, T9.
 - **PASS on a later try:** T3 (try 2), T4 (try 3), T6b (try 2).
 - **FAIL:** T6a.
 
-**Owner decision 2026-12-18 (A):** accept the run. T6a is recorded as a hardware limit of machine 2: the Mint laptop rebooted instead of resuming. The first half of T6a (the job `LOST`, then finished once by machine 1) passed. Overall: no job failed, and none had two successful attempts, in any step.
+**Owner decision (A):** accept the run. T6a is recorded as a hardware limit of machine 2: the Mint laptop rebooted instead of resuming. The first half of T6a (the job `LOST`, then finished once by machine 1) passed. Overall: no job failed, and none had two successful attempts, in any step.
 
-**systemd service checks (2026-12-18, `main` `eb0d064`, owner-run, orchestrator-recorded; [2026-12-18-two-machine.md](../runs/2026-12-18-two-machine.md#systemd-service-checks-v3-4e-runbook-part-6)):** runbook Steps 2–16 and Part 6 all passed on Mint (`mint-1`):
+**systemd service checks (`main` `eb0d064`, owner-run, orchestrator-recorded; [two-machine.md](../runs/two-machine.md#systemd-service-checks-v3-4e-runbook-part-6)):** runbook Steps 2–16 and Part 6 all passed on Mint (`mint-1`):
 
 - **Boot:** PASS (`sudo reboot` without login; `mint-1` `HEALTHY` at 15:11:31).
 - **Late network:** PASS (Wi-Fi off, service restarted, Wi-Fi on after 90 s; `NRestarts=0`, `active`, `HEALTHY` later in the session).

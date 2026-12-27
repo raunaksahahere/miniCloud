@@ -1,99 +1,99 @@
 === RUN   TestPoll_AgeArm_AfterRestart_RefreshesFirst
-2026/11/16 01:45:01 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:01 INFO job submitted and queued job_id=job_1_dc46e8048fe3 task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:45:01 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:01 INFO job dispatched to worker job_id=job_1_dc46e8048fe3 attempt_id=att_job_1_dc46e8048fe3_1 attempt_no=1 worker_id=w_1 policy=round_robin fallback_reason=""
+01:45:01 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:01 INFO job submitted and queued job_id=job_1_dc46e8048fe3 task_type=echo state=QUEUED max_attempts=3
+01:45:01 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:01 INFO job dispatched to worker job_id=job_1_dc46e8048fe3 attempt_id=att_job_1_dc46e8048fe3_1 attempt_no=1 worker_id=w_1 policy=round_robin fallback_reason=""
 --- PASS: TestPoll_AgeArm_AfterRestart_RefreshesFirst (1.04s)
 === RUN   TestPoll_AgeArm_AfterOutage_RefreshesFirst
-2026/11/16 01:45:01 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:01 INFO job submitted and queued job_id=job_2_d24881ff0c3f task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:45:01 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:01 INFO job dispatched to worker job_id=job_2_d24881ff0c3f attempt_id=att_job_2_d24881ff0c3f_1 attempt_no=1 worker_id=w_1 policy=round_robin fallback_reason=""
+01:45:01 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:01 INFO job submitted and queued job_id=job_2_d24881ff0c3f task_type=echo state=QUEUED max_attempts=3
+01:45:01 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:01 INFO job dispatched to worker job_id=job_2_d24881ff0c3f attempt_id=att_job_2_d24881ff0c3f_1 attempt_no=1 worker_id=w_1 policy=round_robin fallback_reason=""
 --- PASS: TestPoll_AgeArm_AfterOutage_RefreshesFirst (0.56s)
 === RUN   TestPoll_RateLimitedPoll_NoAgeClaim
-2026/11/16 01:45:02 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:02 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:02 INFO job submitted and queued job_id=job_3_adca99d5e07d task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:45:02 INFO job submitted and queued job_id=job_4_d063ba1ad2de task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:45:02 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:02 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:02 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:02 INFO job dispatched to worker job_id=job_3_adca99d5e07d attempt_id=att_job_3_adca99d5e07d_1 attempt_no=1 worker_id=w_1 policy=round_robin_fallback fallback_reason=age
-2026/11/16 01:45:02 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:02 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:02 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:02 INFO job submitted and queued job_id=job_3_adca99d5e07d task_type=echo state=QUEUED max_attempts=3
+01:45:02 INFO job submitted and queued job_id=job_4_d063ba1ad2de task_type=echo state=QUEUED max_attempts=3
+01:45:02 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:02 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:02 WARN assignment pass refresh failed err=unclassified
+01:45:02 INFO job dispatched to worker job_id=job_3_adca99d5e07d attempt_id=att_job_3_adca99d5e07d_1 attempt_no=1 worker_id=w_1 policy=round_robin_fallback fallback_reason=age
+01:45:02 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
 --- PASS: TestPoll_RateLimitedPoll_NoAgeClaim (0.50s)
 === RUN   TestPoll_FirstPollAfterOutage_AttemptsAndCloses
-2026/11/16 01:45:02 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:02 INFO job submitted and queued job_id=job_5_e155ec0b0cb1 task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:45:02 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 INFO job dispatched to worker job_id=job_5_e155ec0b0cb1 attempt_id=att_job_5_e155ec0b0cb1_1 attempt_no=1 worker_id=w_1 policy=round_robin fallback_reason=""
+01:45:02 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:02 INFO job submitted and queued job_id=job_5_e155ec0b0cb1 task_type=echo state=QUEUED max_attempts=3
+01:45:02 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 INFO job dispatched to worker job_id=job_5_e155ec0b0cb1 attempt_id=att_job_5_e155ec0b0cb1_1 attempt_no=1 worker_id=w_1 policy=round_robin fallback_reason=""
 --- PASS: TestPoll_FirstPollAfterOutage_AttemptsAndCloses (0.67s)
 === RUN   TestFault_AssignmentPassStalled_JobRunsWithinBound
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 INFO job submitted and queued job_id=job_6_84ea90ca85b3 task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:03 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:04 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:04 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:04 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:04 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:04 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:04 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:04 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:04 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:04 WARN assignment pass refresh failed err=unclassified
-2026/11/16 01:45:04 INFO job dispatched to worker job_id=job_6_84ea90ca85b3 attempt_id=att_job_6_84ea90ca85b3_1 attempt_no=1 worker_id=w_1 policy=round_robin_fallback fallback_reason=age
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 INFO job submitted and queued job_id=job_6_84ea90ca85b3 task_type=echo state=QUEUED max_attempts=3
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:03 WARN assignment pass refresh failed err=unclassified
+01:45:03 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:04 WARN assignment pass refresh failed err=unclassified
+01:45:04 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:04 WARN assignment pass refresh failed err=unclassified
+01:45:04 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:04 WARN assignment pass refresh failed err=unclassified
+01:45:04 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:04 WARN assignment pass refresh failed err=unclassified
+01:45:04 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:04 WARN assignment pass refresh failed err=unclassified
+01:45:04 INFO job dispatched to worker job_id=job_6_84ea90ca85b3 attempt_id=att_job_6_84ea90ca85b3_1 attempt_no=1 worker_id=w_1 policy=round_robin_fallback fallback_reason=age
 --- PASS: TestFault_AssignmentPassStalled_JobRunsWithinBound (0.98s)
 === RUN   TestPoll_RefreshThreshold_TwiceInterval
-2026/11/16 01:45:04 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:04 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
 --- PASS: TestPoll_RefreshThreshold_TwiceInterval (0.56s)
 === RUN   TestConformance_Assign_CreatesNoAttempt
 --- PASS: TestConformance_Assign_CreatesNoAttempt (0.48s)
@@ -585,28 +585,28 @@
 PASS
 ok  	github.com/BlaZe08-Dev/Minicloud/internal/storage/postgres	108.370s
 === RUN   TestCoordinator_AssignmentLoop_PendingGraceEndsAtCap
-2026/11/16 01:45:00 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:00 INFO job submitted and queued job_id=job_1_e619d0399663 task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:45:00 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:00 INFO job dispatched to worker job_id=job_1_e619d0399663 attempt_id=att_1_9c439cb69e01 attempt_no=1 worker_id=w_2 policy=round_robin_fallback fallback_reason=lapses
-2026/11/16 01:45:00 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:00 INFO job submitted and queued job_id=job_2_5f6d00ba69d6 task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:45:00 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:00 INFO job dispatched to worker job_id=job_2_5f6d00ba69d6 attempt_id=att_1_b347ef8c0e26 attempt_no=1 worker_id=w_2 policy=round_robin_fallback fallback_reason=lapses
-2026/11/16 01:45:00 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:00 INFO job submitted and queued job_id=job_3_70503730dc40 task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:45:00 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:00 INFO job dispatched to worker job_id=job_3_70503730dc40 attempt_id=att_1_8dcc69d0acb3 attempt_no=1 worker_id=w_2 policy=round_robin_fallback fallback_reason=lapses
+01:45:00 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:00 INFO job submitted and queued job_id=job_1_e619d0399663 task_type=echo state=QUEUED max_attempts=3
+01:45:00 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:00 INFO job dispatched to worker job_id=job_1_e619d0399663 attempt_id=att_1_9c439cb69e01 attempt_no=1 worker_id=w_2 policy=round_robin_fallback fallback_reason=lapses
+01:45:00 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:00 INFO job submitted and queued job_id=job_2_5f6d00ba69d6 task_type=echo state=QUEUED max_attempts=3
+01:45:00 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:00 INFO job dispatched to worker job_id=job_2_5f6d00ba69d6 attempt_id=att_1_b347ef8c0e26 attempt_no=1 worker_id=w_2 policy=round_robin_fallback fallback_reason=lapses
+01:45:00 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:00 INFO job submitted and queued job_id=job_3_70503730dc40 task_type=echo state=QUEUED max_attempts=3
+01:45:00 INFO worker registered worker_id=w_2 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:00 INFO job dispatched to worker job_id=job_3_70503730dc40 attempt_id=att_1_8dcc69d0acb3 attempt_no=1 worker_id=w_2 policy=round_robin_fallback fallback_reason=lapses
 --- PASS: TestCoordinator_AssignmentLoop_PendingGraceEndsAtCap (0.01s)
 === RUN   TestCoordinator_AssignmentLoop_FailedSweepMarksGracePending
 --- PASS: TestCoordinator_AssignmentLoop_FailedSweepMarksGracePending (0.00s)
 === RUN   TestCoordinator_AssignmentLoop_SubmitBurstAddsOneRound
-2026/11/16 01:45:00 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
-2026/11/16 01:45:00 INFO job submitted and queued job_id=job_4_e4aeaf35293d task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:45:00 INFO job submitted and queued job_id=job_5_fdc6a92a4270 task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:45:00 INFO job submitted and queued job_id=job_6_766bec553a73 task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:45:00 INFO job submitted and queued job_id=job_7_633f79456147 task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:45:00 INFO job submitted and queued job_id=job_8_970910b5722b task_type=echo state=QUEUED max_attempts=3
+01:45:00 INFO worker registered worker_id=w_1 version=v1.0.0 slots=1 supported_tasks=[echo]
+01:45:00 INFO job submitted and queued job_id=job_4_e4aeaf35293d task_type=echo state=QUEUED max_attempts=3
+01:45:00 INFO job submitted and queued job_id=job_5_fdc6a92a4270 task_type=echo state=QUEUED max_attempts=3
+01:45:00 INFO job submitted and queued job_id=job_6_766bec553a73 task_type=echo state=QUEUED max_attempts=3
+01:45:00 INFO job submitted and queued job_id=job_7_633f79456147 task_type=echo state=QUEUED max_attempts=3
+01:45:00 INFO job submitted and queued job_id=job_8_970910b5722b task_type=echo state=QUEUED max_attempts=3
 --- PASS: TestCoordinator_AssignmentLoop_SubmitBurstAddsOneRound (0.20s)
 === RUN   TestCoordinator_AssignmentLoop_StaleHeartbeatWindowIsOneMinute
 --- PASS: TestCoordinator_AssignmentLoop_StaleHeartbeatWindowIsOneMinute (0.00s)
@@ -813,20 +813,20 @@ PASS
 ok  	github.com/BlaZe08-Dev/Minicloud/internal/coordinator	9.144s
 === RUN   TestPostgresWiring_CoordinatorRestartGrace_SurvivingCommit
 === RUN   TestPostgresWiring_CoordinatorRestartGrace_SurvivingCommit/startup_grace_protects_the_surviving_worker
-2026/11/16 01:46:50 INFO worker registered worker_id=survivor version=v slots=1 supported_tasks=[echo]
-2026/11/16 01:46:50 INFO job submitted and queued job_id=job_1_f10245a5b78e task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:46:50 INFO job dispatched to worker job_id=job_1_f10245a5b78e attempt_id=att_job_1_f10245a5b78e_1 attempt_no=1 worker_id=survivor policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/16 01:46:50 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/16 01:46:50 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/16 01:46:50 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/16 01:46:50 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/16 01:46:50 INFO lease sweeper: expired attempts held back by grace suppressed=1
-2026/11/16 01:46:50 INFO job result committed job_id=job_1_f10245a5b78e attempt_id=att_job_1_f10245a5b78e_1 final_state=SUCCEEDED exit_code=0 error_class=""
+01:46:50 INFO worker registered worker_id=survivor version=v slots=1 supported_tasks=[echo]
+01:46:50 INFO job submitted and queued job_id=job_1_f10245a5b78e task_type=echo state=QUEUED max_attempts=3
+01:46:50 INFO job dispatched to worker job_id=job_1_f10245a5b78e attempt_id=att_job_1_f10245a5b78e_1 attempt_no=1 worker_id=survivor policy=fifo_pull reason="claimed by polling worker with capacity"
+01:46:50 INFO lease sweeper: expired attempts held back by grace suppressed=1
+01:46:50 INFO lease sweeper: expired attempts held back by grace suppressed=1
+01:46:50 INFO lease sweeper: expired attempts held back by grace suppressed=1
+01:46:50 INFO lease sweeper: expired attempts held back by grace suppressed=1
+01:46:50 INFO lease sweeper: expired attempts held back by grace suppressed=1
+01:46:50 INFO job result committed job_id=job_1_f10245a5b78e attempt_id=att_job_1_f10245a5b78e_1 final_state=SUCCEEDED exit_code=0 error_class=""
 === RUN   TestPostgresWiring_CoordinatorRestartGrace_SurvivingCommit/control_without_grace_reaps_and_rejects_the_late_commit
-2026/11/16 01:46:51 INFO worker registered worker_id=survivor version=v slots=1 supported_tasks=[echo]
-2026/11/16 01:46:51 INFO job submitted and queued job_id=job_2_2b95cddf3b7a task_type=echo state=QUEUED max_attempts=3
-2026/11/16 01:46:51 INFO job dispatched to worker job_id=job_2_2b95cddf3b7a attempt_id=att_job_2_2b95cddf3b7a_1 attempt_no=1 worker_id=survivor policy=fifo_pull reason="claimed by polling worker with capacity"
-2026/11/16 01:46:51 INFO lease sweeper closed an expired attempt job_id=job_2_2b95cddf3b7a attempt_id=att_job_2_2b95cddf3b7a_1 attempt_state=LOST job_state=RETRYING
+01:46:51 INFO worker registered worker_id=survivor version=v slots=1 supported_tasks=[echo]
+01:46:51 INFO job submitted and queued job_id=job_2_2b95cddf3b7a task_type=echo state=QUEUED max_attempts=3
+01:46:51 INFO job dispatched to worker job_id=job_2_2b95cddf3b7a attempt_id=att_job_2_2b95cddf3b7a_1 attempt_no=1 worker_id=survivor policy=fifo_pull reason="claimed by polling worker with capacity"
+01:46:51 INFO lease sweeper closed an expired attempt job_id=job_2_2b95cddf3b7a attempt_id=att_job_2_2b95cddf3b7a_1 attempt_state=LOST job_state=RETRYING
 --- PASS: TestPostgresWiring_CoordinatorRestartGrace_SurvivingCommit (1.01s)
     --- PASS: TestPostgresWiring_CoordinatorRestartGrace_SurvivingCommit/startup_grace_protects_the_surviving_worker (0.50s)
     --- PASS: TestPostgresWiring_CoordinatorRestartGrace_SurvivingCommit/control_without_grace_reaps_and_rejects_the_late_commit (0.51s)

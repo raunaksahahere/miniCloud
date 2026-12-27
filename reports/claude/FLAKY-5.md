@@ -2,7 +2,6 @@ Task: FLAKY-5 (fix the three worker flakes from `reports/gemini/FLAKY-5-investig
 Branch: agent/claude/FLAKY-5
 Base: `origin/main` at `a76cff8` (PR #117, GATE-3; contains the FLAKY-5-investigate merge `6e89147`, PR #116). `origin/main` at `66e834e` (PR #118, GATE-3-followups) merged in at `e674d2e`.
 Work tip (last commit before this report): ab1bbf0
-Date: 2026-12-08
 
 # Handoff FLAKY-5
 
@@ -70,7 +69,7 @@ What the test proves is kept and slightly tightened: the lease lapses and the sw
 
 ## 5. Proof runs [Decided]
 
-Each run: `go test -race [-cpu 1] -count=500 -v -run '^<name>$' <pkg>`, counts from `--- PASS` / `--- FAIL` lines, machine otherwise idle (runs one after another, 2026-12-08 12:58–13:03 +05:30).
+Each run: `go test -race [-cpu 1] -count=500 -v -run '^<name>$' <pkg>`, counts from `--- PASS` / `--- FAIL` lines, machine otherwise idle (runs one after another, 12:58–13:03 +05:30).
 
 | Test | Before (Gemini, idle / `-cpu 1`) | After idle | After `-cpu 1` |
 |---|---|---|---|

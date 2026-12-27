@@ -176,7 +176,7 @@ Compatibility rules for every slice:
 
 ## 12. Heterogeneous devices (proposed plan)
 
-Status: **[Proposed]**, designed, not executed. Recorded by PV-02 (owner question of 2026-11-17). Honest status: V1 is a Linux program; nothing here adds platform support.
+Status: **[Proposed]**, designed, not executed. Recorded by PV-02 (owner question). Honest status: V1 is a Linux program; nothing here adds platform support.
 
 | Platform | Status | Label |
 |---|---|---|

@@ -1,7 +1,6 @@
 Task: DOC-AUDIT-2
 Branch: agent/gemini/DOC-AUDIT-2
 Work tip (last commit before this report): 98ad488ca14af333580f36558a3381665f9c866d
-Date: 2026-12-03
 
 # DOC-AUDIT-2: Read-Only Docs Drift Audit After v1.2.0
 
@@ -48,7 +47,7 @@ Audited on `origin/main` at `98ad488` (C3-PROBE merged; C3 in progress on Claude
 | DA2-35 | `docs/security/findings.md:50-51` | `SEC-038` and `SEC-039`: `"implementation not authorized yet"` **(C3 may change this)** | `git show 7f8cc1e --stat` (`98ad488`) shows `C3-PROBE` merged; C3 is in progress | stale | Update to reflect `C3-PROBE` merged / C3 in progress **(C3 may change this)** |
 | DA2-36 | `docs/security/findings.md:81` | `SEC-069` cites `internal/api/handlers.go:251` for `HandleListAttempts` | `grep -n "HandleListAttempts" internal/api/handlers.go` -> `258` | cosmetic | Update line citation to `:258` |
 | DA2-37 | `docs/adr/0004-version-boundaries-and-compatibility.md:66` | OD-28 amendment: `"Status: Proposed until the owner merges C1."` | `git log --oneline b55a1d8..HEAD` shows C1 merged (`6dd1cc8`) | stale | Update to `"Status: Accepted (C1 merged in 6dd1cc8)."` |
-| DA2-38 | `docs/adr/0009-postgres-persistence-and-driver.md:91, 93` | `"Amendment 2026-11-30: Go 1.27.4 (GO-127) [Proposed]"` / `"Status: Proposed. It takes effect when the owner merges GO-127."` | `go.mod:3` (`go 1.27.4`), `git log --oneline b55a1d8..HEAD` (`0510405`) | stale | Update to Accepted / effective (GO-127 merged in `0510405`) |
+| DA2-38 | `docs/adr/0009-postgres-persistence-and-driver.md:91, 93` | `"Amendment: Go 1.27.4 (GO-127) [Proposed]"` / `"Status: Proposed. It takes effect when the owner merges GO-127."` | `go.mod:3` (`go 1.27.4`), `git log --oneline b55a1d8..HEAD` (`0510405`) | stale | Update to Accepted / effective (GO-127 merged in `0510405`) |
 | DA2-39 | `docs/adr/0014-lease-model-and-expiry.md:266` | OD-28 amendment: `"Status: Proposed until the owner merges C1."` | `git log --oneline b55a1d8..HEAD` shows C1 merged (`6dd1cc8`) | stale | Update to `"Status: Accepted (C1 merged in 6dd1cc8)."` |
 | DA2-40 | `docs/adr/0019-worker-concurrency-semantics.md:4` | Status says `"awaiting merge"` | `git log --oneline b55a1d8..HEAD` / `docs/PROJECT_STATE.md:8` show V2-0 merged (PR #57, #58) and released in `v1.1.0` | stale | Update Status to note merged (PR #57, #58) and released in `v1.1.0` |
 | DA2-41 | `docs/adr/0020-round-robin-real-slots.md:4, 281` | Status says `"awaiting audit and merge"`; line 281 says `[Proposed]` | `git log --oneline b55a1d8..HEAD` shows V2-0b merged (PR #63, #64) and released in `v1.1.0` | stale | Update Status to note merged (PR #63, #64) and released in `v1.1.0`; mark line 281 Decided |
